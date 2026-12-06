@@ -1,0 +1,62 @@
+Mon Nov 23 18:38:18 UTC 2026
+COMMAND: ip netns exec sg-backend /opt/venv/bin/uvicorn backend.app:app --host 10.10.4.10 --port 9000 --no-proxy-headers --workers 1
+INFO:     Started server process [117]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://10.10.4.10:9000 (Press CTRL+C to quit)
+{"request_id": null, "peer": "10.10.4.10", "method": "GET", "path": "/health", "status": 200, "duration_ms": 0.5071870036772452}
+INFO:     10.10.4.10:36244 - "GET /health HTTP/1.1" 200 OK
+{"request_id": null, "peer": "10.10.4.10", "method": "GET", "path": "/health", "status": 200, "duration_ms": 2.059352002106607}
+INFO:     10.10.4.10:36254 - "GET /health HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0001", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.862289999029599}
+INFO:     10.10.4.1:47557 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0002", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 4.486163998080883}
+INFO:     10.10.4.1:34467 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0003", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.5661069996422157}
+INFO:     10.10.4.1:57367 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0004", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.4192109995055944}
+INFO:     10.10.4.1:43889 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0005", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.489227998012211}
+INFO:     10.10.4.1:34867 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0006", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 0.7968369973241352}
+INFO:     10.10.4.1:34311 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0007", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.3849870014819317}
+INFO:     10.10.4.1:54519 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0008", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.2126570004038513}
+INFO:     10.10.4.1:51785 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0009", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.107791998947505}
+INFO:     10.10.4.1:59441 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0010", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.118337001069449}
+INFO:     10.10.4.1:55557 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0011", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.3120619991677813}
+INFO:     10.10.4.1:53375 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0012", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 4.318032995797694}
+INFO:     10.10.4.1:35359 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0013", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.3246939963428304}
+INFO:     10.10.4.1:48547 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0014", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.0575480011757463}
+INFO:     10.10.4.1:32867 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0015", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.3204229981056415}
+INFO:     10.10.4.1:48749 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0016", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 0.8218380025937222}
+INFO:     10.10.4.1:46223 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0017", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.6015700020943768}
+INFO:     10.10.4.1:49703 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0018", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.623671000241302}
+INFO:     10.10.4.1:34097 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0019", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.150989999587182}
+INFO:     10.10.4.1:58237 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0020", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.4271000002045184}
+INFO:     10.10.4.1:42729 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0021", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.585361998877488}
+INFO:     10.10.4.1:55655 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0022", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 0.8053359997575171}
+INFO:     10.10.4.1:34453 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0023", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.3264239969430491}
+INFO:     10.10.4.1:44213 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-02-baseline-0024", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.6153470025747083}
+INFO:     10.10.4.1:60317 - "POST /api/echo HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [117]

@@ -1,0 +1,24 @@
++ date -u
+Mon Nov 23 18:29:04 UTC 2026
++ python -m pytest -q
+........................................................................ [ 52%]
+................................................................         [100%]
+136 passed in 3.57s
++ ip netns list
++ ip -o link show
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
++ ip -o addr show
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+1: lo    inet6 ::1/128 scope host \       valid_lft forever preferred_lft forever
++ tc -s qdisc show
+qdisc noqueue 0: dev lo root refcnt 2 
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
++ ps -eo pid,comm
+    PID COMMAND
+      1 bash
+     10 bash
+     11 tee
+     18 ps
++ date -u
+Mon Nov 23 18:29:09 UTC 2026

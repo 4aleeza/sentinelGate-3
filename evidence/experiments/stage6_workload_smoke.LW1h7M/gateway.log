@@ -1,0 +1,18 @@
+COMMAND: date -u
+Mon Nov 23 18:27:21 UTC 2026
+COMMAND: ip netns exec sg-gateway /opt/venv/bin/uvicorn gateway.app:app --host 10.10.3.10 --port 8000 --no-proxy-headers --workers 1
+INFO:     Started server process [86]
+INFO:     Waiting for application startup.
+{"event": "security_config", "config": {"bucket_capacity": 20.0, "bucket_refill_per_second": 10.0, "elevated_factor": 0.5, "elevated_threshold": 40.0, "ban_threshold": 70.0, "score_max": 100.0, "decay_per_second": 0.5, "ban_base_seconds": 30.0, "ban_max_seconds": 240.0, "offence_memory_seconds": 600.0, "probation_score": 30.0, "max_ips": 10000, "idle_seconds": 900.0, "max_token_bytes": 4096, "max_claim_bytes": 256, "max_path_bytes": 256, "max_query_bytes": 512, "max_query_params": 20, "max_headers": 50, "max_header_value_bytes": 2048, "max_body_bytes": 65536, "max_path_pattern_chars": 200, "jwt_leeway_seconds": 5.0, "issuer": "sentinelgate-lab", "audience": "sentinelgate-api", "points_rate_limited": 5.0, "points_missing_token": 5.0, "points_malformed_token": 10.0, "points_expired_token": 5.0, "points_bad_claims": 10.0, "points_insufficient_scope": 5.0, "points_bad_request": 10.0, "points_bad_method": 10.0, "points_bad_path": 10.0, "points_bad_content_type": 10.0, "points_body_too_large": 10.0, "points_suspicious_pattern": 15.0, "points_bad_signature": 20.0, "points_bad_algorithm": 40.0}, "secret": "[redacted]"}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://10.10.3.10:8000 (Press CTRL+C to quit)
+{"timestamp": "2026-11-23T18:27:24.144134+00:00", "request_id": "smoke-0001", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "smoke-0001", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 81.74898300057976}
+INFO:     10.10.1.200:57138 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:27:29.362191+00:00", "request_id": "smoke-0002", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "smoke-0002", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 40.834432998963166}
+INFO:     10.10.1.200:42486 - "POST /api/echo HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [86]

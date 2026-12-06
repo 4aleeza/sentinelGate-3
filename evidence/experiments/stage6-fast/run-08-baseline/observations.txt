@@ -1,0 +1,6 @@
+Mon Nov 23 18:50:37 UTC 2026
+COMMAND: python scripts/stage6_aggregate.py --observe evidence/experiments/stage6-fast/run-08-baseline
+Running as user "root" and group "root". This could be dangerous.
+Running as user "root" and group "root". This could be dangerous.
+Running as user "root" and group "root". This could be dangerous.
+Running as user "root" and group "root". This could be dangerous.

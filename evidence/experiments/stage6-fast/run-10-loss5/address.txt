@@ -1,0 +1,2 @@
+Mon Nov 23 18:52:25 UTC 2026
+COMMAND: bash scripts/sg-stage6-address.sh up

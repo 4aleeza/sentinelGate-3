@@ -1,0 +1,3 @@
+Mon Nov 23 18:52:23 UTC 2026
+COMMAND: bash scripts/stage6_run.sh loss2 09 full
+exit=0 wall_seconds=102

@@ -1,0 +1,4693 @@
+{
+  "summary": {
+    "source": "results/summary.csv",
+    "timestamp": "2026-11-23T18:57:34.859557+00:00",
+    "value": [
+      {
+        "condition": "baseline",
+        "metric": "configured_loss_percent",
+        "n": "3",
+        "mean": "0",
+        "sample_sd": "0.0",
+        "min": "0",
+        "max": "0"
+      },
+      {
+        "condition": "baseline",
+        "metric": "requests",
+        "n": "3",
+        "mean": "100",
+        "sample_sd": "0.0",
+        "min": "100",
+        "max": "100"
+      },
+      {
+        "condition": "baseline",
+        "metric": "successes",
+        "n": "3",
+        "mean": "100",
+        "sample_sd": "0.0",
+        "min": "100",
+        "max": "100"
+      },
+      {
+        "condition": "baseline",
+        "metric": "timeouts",
+        "n": "3",
+        "mean": "0",
+        "sample_sd": "0.0",
+        "min": "0",
+        "max": "0"
+      },
+      {
+        "condition": "baseline",
+        "metric": "rate_limited",
+        "n": "3",
+        "mean": "0",
+        "sample_sd": "0.0",
+        "min": "0",
+        "max": "0"
+      },
+      {
+        "condition": "baseline",
+        "metric": "errors",
+        "n": "3",
+        "mean": "0",
+        "sample_sd": "0.0",
+        "min": "0",
+        "max": "0"
+      },
+      {
+        "condition": "baseline",
+        "metric": "success_rate",
+        "n": "3",
+        "mean": "1.0",
+        "sample_sd": "0.0",
+        "min": "1.0",
+        "max": "1.0"
+      },
+      {
+        "condition": "baseline",
+        "metric": "workload_seconds",
+        "n": "3",
+        "mean": "24.969889232666667",
+        "sample_sd": "0.013372110044479473",
+        "min": "24.957350418",
+        "max": "24.983962288"
+      },
+      {
+        "condition": "baseline",
+        "metric": "goodput_bytes_per_second",
+        "n": "3",
+        "mean": "33580.45173885237",
+        "sample_sd": "17.981686383887165",
+        "min": "33561.530006100686",
+        "max": "33597.31646013386"
+      },
+      {
+        "condition": "baseline",
+        "metric": "latency_mean_ms",
+        "n": "3",
+        "mean": "68.31492485",
+        "sample_sd": "2.8947839628550316",
+        "min": "65.0238554",
+        "max": "70.46683947"
+      },
+      {
+        "condition": "baseline",
+        "metric": "latency_median_ms",
+        "n": "3",
+        "mean": "73.99639716666667",
+        "sample_sd": "1.2457694209124714",
+        "min": "72.9825805",
+        "max": "75.387089"
+      },
+      {
+        "condition": "baseline",
+        "metric": "latency_p95_ms",
+        "n": "3",
+        "mean": "83.22098818333333",
+        "sample_sd": "2.904002356755281",
+        "min": "80.3917594",
+        "max": "86.19439315000001"
+      },
+      {
+        "condition": "baseline",
+        "metric": "latency_p99_ms",
+        "n": "3",
+        "mean": "90.14865976000006",
+        "sample_sd": "3.5197379365653543",
+        "min": "86.12863755000014",
+        "max": "92.67647509000001"
+      },
+      {
+        "condition": "baseline",
+        "metric": "latency_max_ms",
+        "n": "3",
+        "mean": "101.678473",
+        "sample_sd": "10.6916534075974",
+        "min": "93.96289",
+        "max": "113.882748"
+      },
+      {
+        "condition": "baseline",
+        "metric": "sent",
+        "n": "3",
+        "mean": "1299",
+        "sample_sd": "1.0",
+        "min": "1298",
+        "max": "1300"
+      },
+      {
+        "condition": "baseline",
+        "metric": "dropped",
+        "n": "3",
+        "mean": "0",
+        "sample_sd": "0.0",
+        "min": "0",
+        "max": "0"
+      },
+      {
+        "condition": "baseline",
+        "metric": "p1_forward",
+        "n": "3",
+        "mean": "898",
+        "sample_sd": "1.0",
+        "min": "897",
+        "max": "899"
+      },
+      {
+        "condition": "baseline",
+        "metric": "p2_forward",
+        "n": "3",
+        "mean": "898",
+        "sample_sd": "1.0",
+        "min": "897",
+        "max": "899"
+      },
+      {
+        "condition": "baseline",
+        "metric": "p1_retrans_data",
+        "n": "3",
+        "mean": "0",
+        "sample_sd": "0.0",
+        "min": "0",
+        "max": "0"
+      },
+      {
+        "condition": "baseline",
+        "metric": "p1_data",
+        "n": "3",
+        "mean": "500",
+        "sample_sd": "0.0",
+        "min": "500",
+        "max": "500"
+      },
+      {
+        "condition": "baseline",
+        "metric": "sg-client_TcpRetransSegs",
+        "n": "3",
+        "mean": "0",
+        "sample_sd": "0.0",
+        "min": "0",
+        "max": "0"
+      },
+      {
+        "condition": "baseline",
+        "metric": "sg-client_TcpExtTCPTimeouts",
+        "n": "3",
+        "mean": "0",
+        "sample_sd": "0.0",
+        "min": "0",
+        "max": "0"
+      },
+      {
+        "condition": "baseline",
+        "metric": "sg-gateway_TcpRetransSegs",
+        "n": "3",
+        "mean": "0",
+        "sample_sd": "0.0",
+        "min": "0",
+        "max": "0"
+      },
+      {
+        "condition": "baseline",
+        "metric": "sg-gateway_TcpExtTCPTimeouts",
+        "n": "3",
+        "mean": "0",
+        "sample_sd": "0.0",
+        "min": "0",
+        "max": "0"
+      },
+      {
+        "condition": "baseline",
+        "metric": "qdisc_loss",
+        "n": "3",
+        "mean": "0.0",
+        "sample_sd": "0.0",
+        "min": "0.0",
+        "max": "0.0"
+      },
+      {
+        "condition": "baseline",
+        "metric": "capture_loss",
+        "n": "3",
+        "mean": "0.0",
+        "sample_sd": "0.0",
+        "min": "0.0",
+        "max": "0.0"
+      },
+      {
+        "condition": "baseline",
+        "metric": "p1_retransmission_fraction",
+        "n": "3",
+        "mean": "0.0",
+        "sample_sd": "0.0",
+        "min": "0.0",
+        "max": "0.0"
+      },
+      {
+        "condition": "loss2",
+        "metric": "configured_loss_percent",
+        "n": "3",
+        "mean": "2",
+        "sample_sd": "0.0",
+        "min": "2",
+        "max": "2"
+      },
+      {
+        "condition": "loss2",
+        "metric": "requests",
+        "n": "3",
+        "mean": "100",
+        "sample_sd": "0.0",
+        "min": "100",
+        "max": "100"
+      },
+      {
+        "condition": "loss2",
+        "metric": "successes",
+        "n": "3",
+        "mean": "100",
+        "sample_sd": "0.0",
+        "min": "100",
+        "max": "100"
+      },
+      {
+        "condition": "loss2",
+        "metric": "timeouts",
+        "n": "3",
+        "mean": "0",
+        "sample_sd": "0.0",
+        "min": "0",
+        "max": "0"
+      },
+      {
+        "condition": "loss2",
+        "metric": "rate_limited",
+        "n": "3",
+        "mean": "0",
+        "sample_sd": "0.0",
+        "min": "0",
+        "max": "0"
+      },
+      {
+        "condition": "loss2",
+        "metric": "errors",
+        "n": "3",
+        "mean": "0",
+        "sample_sd": "0.0",
+        "min": "0",
+        "max": "0"
+      },
+      {
+        "condition": "loss2",
+        "metric": "success_rate",
+        "n": "3",
+        "mean": "1.0",
+        "sample_sd": "0.0",
+        "min": "1.0",
+        "max": "1.0"
+      },
+      {
+        "condition": "loss2",
+        "metric": "workload_seconds",
+        "n": "3",
+        "mean": "25.928832643666667",
+        "sample_sd": "0.892272406922779",
+        "min": "25.060938697",
+        "max": "26.843633151"
+      },
+      {
+        "condition": "loss2",
+        "metric": "goodput_bytes_per_second",
+        "n": "3",
+        "mean": "32352.429390456266",
+        "sample_sd": "1110.9655749047058",
+        "min": "31225.281439549653",
+        "max": "33446.47262156782"
+      },
+      {
+        "condition": "loss2",
+        "metric": "latency_mean_ms",
+        "n": "3",
+        "mean": "82.22504714",
+        "sample_sd": "14.051626390524852",
+        "min": "67.95292659",
+        "max": "96.04527793"
+      },
+      {
+        "condition": "loss2",
+        "metric": "latency_median_ms",
+        "n": "3",
+        "mean": "73.74305650000001",
+        "sample_sd": "1.987983629812568",
+        "min": "72.585442",
+        "max": "76.038554"
+      },
+      {
+        "condition": "loss2",
+        "metric": "latency_p95_ms",
+        "n": "3",
+        "mean": "90.91745569999999",
+        "sample_sd": "8.5665667961155",
+        "min": "85.36516354999999",
+        "max": "100.78339059999999"
+      },
+      {
+        "condition": "loss2",
+        "metric": "latency_p99_ms",
+        "n": "3",
+        "mean": "559.8610860633348",
+        "sample_sd": "469.1293298145918",
+        "min": "288.23618369000417",
+        "max": "1101.5642397800002"
+      },
+      {
+        "condition": "loss2",
+        "metric": "latency_max_ms",
+        "n": "3",
+        "mean": "832.4002053333334",
+        "sample_sd": "466.4275291482116",
+        "min": "293.904375",
+        "max": "1110.093266"
+      },
+      {
+        "condition": "loss2",
+        "metric": "sent",
+        "n": "3",
+        "mean": "1293.3333333333333",
+        "sample_sd": "2.0816659994661326",
+        "min": "1291",
+        "max": "1295"
+      },
+      {
+        "condition": "loss2",
+        "metric": "dropped",
+        "n": "3",
+        "mean": "16",
+        "sample_sd": "2.0",
+        "min": "14",
+        "max": "18"
+      },
+      {
+        "condition": "loss2",
+        "metric": "p1_forward",
+        "n": "3",
+        "mean": "911",
+        "sample_sd": "6.082762530298219",
+        "min": "907",
+        "max": "918"
+      },
+      {
+        "condition": "loss2",
+        "metric": "p2_forward",
+        "n": "3",
+        "mean": "895",
+        "sample_sd": "4.358898943540674",
+        "min": "892",
+        "max": "900"
+      },
+      {
+        "condition": "loss2",
+        "metric": "p1_retrans_data",
+        "n": "3",
+        "mean": "6",
+        "sample_sd": "4.58257569495584",
+        "min": "2",
+        "max": "11"
+      },
+      {
+        "condition": "loss2",
+        "metric": "p1_data",
+        "n": "3",
+        "mean": "506",
+        "sample_sd": "4.58257569495584",
+        "min": "502",
+        "max": "511"
+      },
+      {
+        "condition": "loss2",
+        "metric": "sg-client_TcpRetransSegs",
+        "n": "3",
+        "mean": "11.666666666666666",
+        "sample_sd": "9.29157324317757",
+        "min": "4",
+        "max": "22"
+      },
+      {
+        "condition": "loss2",
+        "metric": "sg-client_TcpExtTCPTimeouts",
+        "n": "3",
+        "mean": "1",
+        "sample_sd": "1.0",
+        "min": "0",
+        "max": "2"
+      },
+      {
+        "condition": "loss2",
+        "metric": "sg-gateway_TcpRetransSegs",
+        "n": "3",
+        "mean": "2",
+        "sample_sd": "0.0",
+        "min": "2",
+        "max": "2"
+      },
+      {
+        "condition": "loss2",
+        "metric": "sg-gateway_TcpExtTCPTimeouts",
+        "n": "3",
+        "mean": "0",
+        "sample_sd": "0.0",
+        "min": "0",
+        "max": "0"
+      },
+      {
+        "condition": "loss2",
+        "metric": "qdisc_loss",
+        "n": "3",
+        "mean": "0.012218067395256705",
+        "sample_sd": "0.0015029898901515143",
+        "min": "0.010703363914373088",
+        "max": "0.013709063214013708"
+      },
+      {
+        "condition": "loss2",
+        "metric": "capture_loss",
+        "n": "3",
+        "mean": "0.017554830055169335",
+        "sample_sd": "0.002086961105246202",
+        "min": "0.015435501653803696",
+        "max": "0.019607843137254943"
+      },
+      {
+        "condition": "loss2",
+        "metric": "p1_retransmission_fraction",
+        "n": "3",
+        "mean": "0.01180382421024086",
+        "sample_sd": "0.008924636594459977",
+        "min": "0.00398406374501992",
+        "max": "0.021526418786692758"
+      },
+      {
+        "condition": "loss5",
+        "metric": "configured_loss_percent",
+        "n": "3",
+        "mean": "5",
+        "sample_sd": "0.0",
+        "min": "5",
+        "max": "5"
+      },
+      {
+        "condition": "loss5",
+        "metric": "requests",
+        "n": "3",
+        "mean": "100",
+        "sample_sd": "0.0",
+        "min": "100",
+        "max": "100"
+      },
+      {
+        "condition": "loss5",
+        "metric": "successes",
+        "n": "3",
+        "mean": "100",
+        "sample_sd": "0.0",
+        "min": "100",
+        "max": "100"
+      },
+      {
+        "condition": "loss5",
+        "metric": "timeouts",
+        "n": "3",
+        "mean": "0",
+        "sample_sd": "0.0",
+        "min": "0",
+        "max": "0"
+      },
+      {
+        "condition": "loss5",
+        "metric": "rate_limited",
+        "n": "3",
+        "mean": "0",
+        "sample_sd": "0.0",
+        "min": "0",
+        "max": "0"
+      },
+      {
+        "condition": "loss5",
+        "metric": "errors",
+        "n": "3",
+        "mean": "0",
+        "sample_sd": "0.0",
+        "min": "0",
+        "max": "0"
+      },
+      {
+        "condition": "loss5",
+        "metric": "success_rate",
+        "n": "3",
+        "mean": "1.0",
+        "sample_sd": "0.0",
+        "min": "1.0",
+        "max": "1.0"
+      },
+      {
+        "condition": "loss5",
+        "metric": "workload_seconds",
+        "n": "3",
+        "mean": "27.068744903333332",
+        "sample_sd": "2.100256379117375",
+        "min": "25.063486887",
+        "max": "29.252594498"
+      },
+      {
+        "condition": "loss5",
+        "metric": "goodput_bytes_per_second",
+        "n": "3",
+        "mean": "31089.400744772607",
+        "sample_sd": "2395.650940742128",
+        "min": "28653.868635731018",
+        "max": "33443.07213832884"
+      },
+      {
+        "condition": "loss5",
+        "metric": "latency_mean_ms",
+        "n": "3",
+        "mean": "100.18136034999999",
+        "sample_sd": "24.718587801900963",
+        "min": "74.46604239",
+        "max": "123.76517426"
+      },
+      {
+        "condition": "loss5",
+        "metric": "latency_median_ms",
+        "n": "3",
+        "mean": "74.66598866666666",
+        "sample_sd": "1.1982408160108429",
+        "min": "73.850787",
+        "max": "76.041766"
+      },
+      {
+        "condition": "loss5",
+        "metric": "latency_p95_ms",
+        "n": "3",
+        "mean": "233.96043568333258",
+        "sample_sd": "124.26226378524964",
+        "min": "92.62760979999999",
+        "max": "326.07176519999774"
+      },
+      {
+        "condition": "loss5",
+        "metric": "latency_p99_ms",
+        "n": "3",
+        "mean": "825.7105055666667",
+        "sample_sd": "476.7408456825064",
+        "min": "275.22841883000007",
+        "max": "1103.94121089"
+      },
+      {
+        "condition": "loss5",
+        "metric": "latency_max_ms",
+        "n": "3",
+        "mean": "831.8068496666667",
+        "sample_sd": "478.3744658347827",
+        "min": "279.429665",
+        "max": "1109.304624"
+      },
+      {
+        "condition": "loss5",
+        "metric": "sent",
+        "n": "3",
+        "mean": "1277.6666666666667",
+        "sample_sd": "9.073771725877465",
+        "min": "1271",
+        "max": "1288"
+      },
+      {
+        "condition": "loss5",
+        "metric": "dropped",
+        "n": "3",
+        "mean": "41",
+        "sample_sd": "6.082762530298219",
+        "min": "37",
+        "max": "48"
+      },
+      {
+        "condition": "loss5",
+        "metric": "p1_forward",
+        "n": "3",
+        "mean": "925",
+        "sample_sd": "9.539392014169456",
+        "min": "914",
+        "max": "931"
+      },
+      {
+        "condition": "loss5",
+        "metric": "p2_forward",
+        "n": "3",
+        "mean": "884",
+        "sample_sd": "9.16515138991168",
+        "min": "876",
+        "max": "894"
+      },
+      {
+        "condition": "loss5",
+        "metric": "p1_retrans_data",
+        "n": "3",
+        "mean": "13.333333333333334",
+        "sample_sd": "2.8867513459481287",
+        "min": "10",
+        "max": "15"
+      },
+      {
+        "condition": "loss5",
+        "metric": "p1_data",
+        "n": "3",
+        "mean": "513.3333333333334",
+        "sample_sd": "2.8867513459481287",
+        "min": "510",
+        "max": "515"
+      },
+      {
+        "condition": "loss5",
+        "metric": "sg-client_TcpRetransSegs",
+        "n": "3",
+        "mean": "27",
+        "sample_sd": "4.0",
+        "min": "23",
+        "max": "31"
+      },
+      {
+        "condition": "loss5",
+        "metric": "sg-client_TcpExtTCPTimeouts",
+        "n": "3",
+        "mean": "3",
+        "sample_sd": "1.7320508075688772",
+        "min": "2",
+        "max": "5"
+      },
+      {
+        "condition": "loss5",
+        "metric": "sg-gateway_TcpRetransSegs",
+        "n": "3",
+        "mean": "5.666666666666667",
+        "sample_sd": "3.511884584284246",
+        "min": "2",
+        "max": "9"
+      },
+      {
+        "condition": "loss5",
+        "metric": "sg-gateway_TcpExtTCPTimeouts",
+        "n": "3",
+        "mean": "0.6666666666666666",
+        "sample_sd": "0.5773502691896257",
+        "min": "0",
+        "max": "1"
+      },
+      {
+        "condition": "loss5",
+        "metric": "qdisc_loss",
+        "n": "3",
+        "mean": "0.03108764844519872",
+        "sample_sd": "0.004555143985674933",
+        "min": "0.027924528301886794",
+        "max": "0.036308623298033284"
+      },
+      {
+        "condition": "loss5",
+        "metric": "capture_loss",
+        "n": "3",
+        "mean": "0.04431020274723555",
+        "sample_sd": "0.006390407208776109",
+        "min": "0.039742212674543476",
+        "max": "0.05161290322580647"
+      },
+      {
+        "condition": "loss5",
+        "metric": "p1_retransmission_fraction",
+        "n": "3",
+        "mean": "0.02595342344057364",
+        "sample_sd": "0.005495433744428192",
+        "min": "0.0196078431372549",
+        "max": "0.02912621359223301"
+      }
+    ]
+  },
+  "topology": {
+    "source": "docs/facts_sheet.md",
+    "timestamp": "2026-11-24T03:27:27.719381+00:00",
+    "value": [
+      [
+        "sg-client",
+        "sg-c0 10.10.1.10/24, 10.10.1.11/24, 10.10.1.12/24, 10.10.1.13/24, 10.10.1.14/24, 10.10.1.15/24, 10.10.1.16/24, 10.10.1.17/24, 10.10.1.18/24, 10.10.1.19/24, 10.10.1.20/24, 10.10.1.21/24, 10.10.1.22/24, 10.10.1.23/24, 10.10.1.24/24, 10.10.1.25/24, 10.10.1.250/24",
+        "default via 10.10.1.1 dev sg-c0",
+        "0"
+      ],
+      [
+        "sg-r1",
+        "sg-r10 10.10.1.1/24; sg-r11 10.10.2.1/24",
+        "10.10.3.0/24 via 10.10.2.2 dev sg-r11",
+        "1"
+      ],
+      [
+        "sg-r2",
+        "sg-r20 10.10.2.2/24; sg-r21 10.10.3.1/24",
+        "10.10.1.0/24 via 10.10.2.1 dev sg-r20",
+        "1"
+      ],
+      [
+        "sg-gateway",
+        "sg-g0 10.10.3.10/24; sg-g1 10.10.4.1/24",
+        "10.10.1.0/24 via 10.10.3.1 dev sg-g0",
+        "0"
+      ],
+      [
+        "sg-backend",
+        "sg-b0 10.10.4.10/24",
+        "default via 10.10.4.1 dev sg-b0",
+        "0"
+      ]
+    ]
+  },
+  "runs": {
+    "source": "results/per_run.csv",
+    "timestamp": "2026-11-23T18:57:34.822380+00:00",
+    "value": [
+      {
+        "run": "run-04-baseline",
+        "condition": "baseline",
+        "configured_loss_percent": "0",
+        "requests": "100",
+        "successes": "100",
+        "timeouts": "0",
+        "rate_limited": "0",
+        "errors": "0",
+        "success_rate": "1.0",
+        "workload_seconds": "24.983962288",
+        "goodput_bytes_per_second": "33561.530006100686",
+        "latency_mean_ms": "65.0238554",
+        "latency_median_ms": "73.61952199999999",
+        "latency_p95_ms": "83.076812",
+        "latency_p99_ms": "92.67647509000001",
+        "latency_max_ms": "93.96289",
+        "sent": "1298",
+        "dropped": "0",
+        "p1_forward": "897",
+        "p2_forward": "897",
+        "p1_retrans_data": "0",
+        "p1_data": "500",
+        "sg-client_TcpRetransSegs": "0",
+        "sg-client_TcpExtTCPTimeouts": "0",
+        "sg-gateway_TcpRetransSegs": "0",
+        "sg-gateway_TcpExtTCPTimeouts": "0",
+        "qdisc_loss": "0.0",
+        "capture_loss": "0.0",
+        "p1_retransmission_fraction": "0.0"
+      },
+      {
+        "run": "run-05-loss2",
+        "condition": "loss2",
+        "configured_loss_percent": "2",
+        "requests": "100",
+        "successes": "100",
+        "timeouts": "0",
+        "rate_limited": "0",
+        "errors": "0",
+        "success_rate": "1.0",
+        "workload_seconds": "25.060938697",
+        "goodput_bytes_per_second": "33446.47262156782",
+        "latency_mean_ms": "67.95292659",
+        "latency_median_ms": "72.6051735",
+        "latency_p95_ms": "86.60381294999999",
+        "latency_p99_ms": "289.78283472",
+        "latency_max_ms": "293.904375",
+        "sent": "1294",
+        "dropped": "14",
+        "p1_forward": "907",
+        "p2_forward": "893",
+        "p1_retrans_data": "2",
+        "p1_data": "502",
+        "sg-client_TcpRetransSegs": "4",
+        "sg-client_TcpExtTCPTimeouts": "0",
+        "sg-gateway_TcpRetransSegs": "2",
+        "sg-gateway_TcpExtTCPTimeouts": "0",
+        "qdisc_loss": "0.010703363914373088",
+        "capture_loss": "0.015435501653803696",
+        "p1_retransmission_fraction": "0.00398406374501992"
+      },
+      {
+        "run": "run-06-loss5",
+        "condition": "loss5",
+        "configured_loss_percent": "5",
+        "requests": "100",
+        "successes": "100",
+        "timeouts": "0",
+        "rate_limited": "0",
+        "errors": "0",
+        "success_rate": "1.0",
+        "workload_seconds": "25.063486887",
+        "goodput_bytes_per_second": "33443.07213832884",
+        "latency_mean_ms": "74.46604239",
+        "latency_median_ms": "74.105413",
+        "latency_p95_ms": "92.62760979999999",
+        "latency_p99_ms": "275.22841883000007",
+        "latency_max_ms": "279.429665",
+        "sent": "1274",
+        "dropped": "48",
+        "p1_forward": "930",
+        "p2_forward": "882",
+        "p1_retrans_data": "15",
+        "p1_data": "515",
+        "sg-client_TcpRetransSegs": "31",
+        "sg-client_TcpExtTCPTimeouts": "2",
+        "sg-gateway_TcpRetransSegs": "6",
+        "sg-gateway_TcpExtTCPTimeouts": "1",
+        "qdisc_loss": "0.036308623298033284",
+        "capture_loss": "0.05161290322580647",
+        "p1_retransmission_fraction": "0.02912621359223301"
+      },
+      {
+        "run": "run-07-loss5",
+        "condition": "loss5",
+        "configured_loss_percent": "5",
+        "requests": "100",
+        "successes": "100",
+        "timeouts": "0",
+        "rate_limited": "0",
+        "errors": "0",
+        "success_rate": "1.0",
+        "workload_seconds": "29.252594498",
+        "goodput_bytes_per_second": "28653.868635731018",
+        "latency_mean_ms": "123.76517426",
+        "latency_median_ms": "76.041766",
+        "latency_p95_ms": "326.07176519999774",
+        "latency_p99_ms": "1103.94121089",
+        "latency_max_ms": "1109.304624",
+        "sent": "1271",
+        "dropped": "38",
+        "p1_forward": "914",
+        "p2_forward": "876",
+        "p1_retrans_data": "10",
+        "p1_data": "510",
+        "sg-client_TcpRetransSegs": "23",
+        "sg-client_TcpExtTCPTimeouts": "5",
+        "sg-gateway_TcpRetransSegs": "2",
+        "sg-gateway_TcpExtTCPTimeouts": "0",
+        "qdisc_loss": "0.029029793735676088",
+        "capture_loss": "0.04157549234135671",
+        "p1_retransmission_fraction": "0.0196078431372549"
+      },
+      {
+        "run": "run-08-baseline",
+        "condition": "baseline",
+        "configured_loss_percent": "0",
+        "requests": "100",
+        "successes": "100",
+        "timeouts": "0",
+        "rate_limited": "0",
+        "errors": "0",
+        "success_rate": "1.0",
+        "workload_seconds": "24.957350418",
+        "goodput_bytes_per_second": "33597.31646013386",
+        "latency_mean_ms": "70.46683947",
+        "latency_median_ms": "75.387089",
+        "latency_p95_ms": "86.19439315000001",
+        "latency_p99_ms": "91.64086664000003",
+        "latency_max_ms": "97.189781",
+        "sent": "1300",
+        "dropped": "0",
+        "p1_forward": "899",
+        "p2_forward": "899",
+        "p1_retrans_data": "0",
+        "p1_data": "500",
+        "sg-client_TcpRetransSegs": "0",
+        "sg-client_TcpExtTCPTimeouts": "0",
+        "sg-gateway_TcpRetransSegs": "0",
+        "sg-gateway_TcpExtTCPTimeouts": "0",
+        "qdisc_loss": "0.0",
+        "capture_loss": "0.0",
+        "p1_retransmission_fraction": "0.0"
+      },
+      {
+        "run": "run-09-loss2",
+        "condition": "loss2",
+        "configured_loss_percent": "2",
+        "requests": "100",
+        "successes": "100",
+        "timeouts": "0",
+        "rate_limited": "0",
+        "errors": "0",
+        "success_rate": "1.0",
+        "workload_seconds": "26.843633151",
+        "goodput_bytes_per_second": "31225.281439549653",
+        "latency_mean_ms": "96.04527793",
+        "latency_median_ms": "76.038554",
+        "latency_p95_ms": "100.78339059999999",
+        "latency_p99_ms": "1101.5642397800002",
+        "latency_max_ms": "1110.093266",
+        "sent": "1295",
+        "dropped": "18",
+        "p1_forward": "918",
+        "p2_forward": "900",
+        "p1_retrans_data": "11",
+        "p1_data": "511",
+        "sg-client_TcpRetransSegs": "22",
+        "sg-client_TcpExtTCPTimeouts": "2",
+        "sg-gateway_TcpRetransSegs": "2",
+        "sg-gateway_TcpExtTCPTimeouts": "0",
+        "qdisc_loss": "0.013709063214013708",
+        "capture_loss": "0.019607843137254943",
+        "p1_retransmission_fraction": "0.021526418786692758"
+      },
+      {
+        "run": "run-10-loss5",
+        "condition": "loss5",
+        "configured_loss_percent": "5",
+        "requests": "100",
+        "successes": "100",
+        "timeouts": "0",
+        "rate_limited": "0",
+        "errors": "0",
+        "success_rate": "1.0",
+        "workload_seconds": "26.890153325",
+        "goodput_bytes_per_second": "31171.261460257963",
+        "latency_mean_ms": "102.3128644",
+        "latency_median_ms": "73.850787",
+        "latency_p95_ms": "283.18193205",
+        "latency_p99_ms": "1097.96188698",
+        "latency_max_ms": "1106.68626",
+        "sent": "1288",
+        "dropped": "37",
+        "p1_forward": "931",
+        "p2_forward": "894",
+        "p1_retrans_data": "15",
+        "p1_data": "515",
+        "sg-client_TcpRetransSegs": "27",
+        "sg-client_TcpExtTCPTimeouts": "2",
+        "sg-gateway_TcpRetransSegs": "9",
+        "sg-gateway_TcpExtTCPTimeouts": "1",
+        "qdisc_loss": "0.027924528301886794",
+        "capture_loss": "0.039742212674543476",
+        "p1_retransmission_fraction": "0.02912621359223301"
+      },
+      {
+        "run": "run-11-loss2",
+        "condition": "loss2",
+        "configured_loss_percent": "2",
+        "requests": "100",
+        "successes": "100",
+        "timeouts": "0",
+        "rate_limited": "0",
+        "errors": "0",
+        "success_rate": "1.0",
+        "workload_seconds": "25.881926083",
+        "goodput_bytes_per_second": "32385.534110251327",
+        "latency_mean_ms": "82.6769369",
+        "latency_median_ms": "72.585442",
+        "latency_p95_ms": "85.36516354999999",
+        "latency_p99_ms": "288.23618369000417",
+        "latency_max_ms": "1093.202975",
+        "sent": "1291",
+        "dropped": "16",
+        "p1_forward": "908",
+        "p2_forward": "892",
+        "p1_retrans_data": "5",
+        "p1_data": "505",
+        "sg-client_TcpRetransSegs": "9",
+        "sg-client_TcpExtTCPTimeouts": "1",
+        "sg-gateway_TcpRetransSegs": "2",
+        "sg-gateway_TcpExtTCPTimeouts": "0",
+        "qdisc_loss": "0.01224177505738332",
+        "capture_loss": "0.017621145374449365",
+        "p1_retransmission_fraction": "0.009900990099009901"
+      },
+      {
+        "run": "run-12-baseline",
+        "condition": "baseline",
+        "configured_loss_percent": "0",
+        "requests": "100",
+        "successes": "100",
+        "timeouts": "0",
+        "rate_limited": "0",
+        "errors": "0",
+        "success_rate": "1.0",
+        "workload_seconds": "24.968354992",
+        "goodput_bytes_per_second": "33582.508750322566",
+        "latency_mean_ms": "69.45407968",
+        "latency_median_ms": "72.9825805",
+        "latency_p95_ms": "80.3917594",
+        "latency_p99_ms": "86.12863755000014",
+        "latency_max_ms": "113.882748",
+        "sent": "1299",
+        "dropped": "0",
+        "p1_forward": "898",
+        "p2_forward": "898",
+        "p1_retrans_data": "0",
+        "p1_data": "500",
+        "sg-client_TcpRetransSegs": "0",
+        "sg-client_TcpExtTCPTimeouts": "0",
+        "sg-gateway_TcpRetransSegs": "0",
+        "sg-gateway_TcpExtTCPTimeouts": "0",
+        "qdisc_loss": "0.0",
+        "capture_loss": "0.0",
+        "p1_retransmission_fraction": "0.0"
+      }
+    ]
+  },
+  "verification": {
+    "source": "evidence/captures/stage5/20261123T040252Z/verification.csv",
+    "timestamp": "2026-11-23T04:04:07.050196+00:00",
+    "value": [
+      {
+        "check": "full frame lengths",
+        "result": "PASS",
+        "details": "truncated: []"
+      },
+      {
+        "check": "kernel and capture drops",
+        "result": "PASS",
+        "details": "nonzero or unavailable: []"
+      },
+      {
+        "check": "P-01 P1-P3 packets",
+        "result": "PASS",
+        "details": "P1/P2/P3/P4=[12, 12, 12, 9]"
+      },
+      {
+        "check": "P-02 P1-P3 packets",
+        "result": "PASS",
+        "details": "P1/P2/P3/P4=[12, 12, 12, 13]"
+      },
+      {
+        "check": "P-03 P1-P3 packets",
+        "result": "PASS",
+        "details": "P1/P2/P3/P4=[12, 12, 12, 0]"
+      },
+      {
+        "check": "P-04 P1-P3 packets",
+        "result": "PASS",
+        "details": "P1/P2/P3/P4=[12, 12, 12, 0]"
+      },
+      {
+        "check": "P-05 P1-P3 packets",
+        "result": "PASS",
+        "details": "P1/P2/P3/P4=[12, 12, 12, 0]"
+      },
+      {
+        "check": "P-06 P1-P3 packets",
+        "result": "PASS",
+        "details": "P1/P2/P3/P4=[12, 12, 12, 0]"
+      },
+      {
+        "check": "P-07 P1-P3 packets",
+        "result": "PASS",
+        "details": "P1/P2/P3/P4=[252, 252, 252, 87]"
+      },
+      {
+        "check": "P-08 P1-P3 packets",
+        "result": "PASS",
+        "details": "P1/P2/P3/P4=[12, 12, 12, 2]"
+      },
+      {
+        "check": "P-09 P1-P3 packets",
+        "result": "PASS",
+        "details": "P1/P2/P3/P4=[4, 0, 0, 0]"
+      },
+      {
+        "check": "P-10 P1-P3 packets",
+        "result": "PASS",
+        "details": "P1/P2/P3/P4=[16, 16, 16, 15]"
+      },
+      {
+        "check": "P-01 TTL ladder",
+        "result": "PASS",
+        "details": "P1/P2/P3/P4: ['64', '63', '62', '64']"
+      },
+      {
+        "check": "P-01 request ID",
+        "result": "PASS",
+        "details": "common ['sg-p-01-4372485690c1']"
+      },
+      {
+        "check": "proxy boundary",
+        "result": "PASS",
+        "details": "P1 10.10.1.11:36792 -> 10.10.3.10:8000 stream 0; P4 10.10.4.1:60281 -> 10.10.4.10:9000 stream 0; stream IDs are local"
+      },
+      {
+        "check": "forwarded identity",
+        "result": "PASS",
+        "details": "P4 request 4"
+      },
+      {
+        "check": "backend Authorization",
+        "result": "PASS",
+        "details": "P4 request 4"
+      },
+      {
+        "check": "P-03 rejected ID absent at P4",
+        "result": "PASS",
+        "details": "request IDs ['sg-p-03-d013ae5d06f9']; P4 captured packets 0; HTTP ID match []"
+      },
+      {
+        "check": "P-04 rejected ID absent at P4",
+        "result": "PASS",
+        "details": "request IDs ['sg-p-04-5e4ef6bde738']; P4 captured packets 0; HTTP ID match []"
+      },
+      {
+        "check": "P-05 rejected ID absent at P4",
+        "result": "PASS",
+        "details": "request IDs ['sg-p-05-ca7d12c7c52a']; P4 captured packets 0; HTTP ID match []"
+      },
+      {
+        "check": "P-06 rejected ID absent at P4",
+        "result": "PASS",
+        "details": "request IDs ['sg-p-06-6abe69877d92']; P4 captured packets 0; HTTP ID match []"
+      },
+      {
+        "check": "P-07 rejected ID absent at P4",
+        "result": "PASS",
+        "details": "request IDs ['sg-p07-767c7a3b952a']; P4 captured packets 87; HTTP ID match []"
+      },
+      {
+        "check": "P-08 rejected ID absent at P4",
+        "result": "PASS",
+        "details": "request IDs ['sg-p08-5dca987d519e']; P4 captured packets 2; HTTP ID match []"
+      },
+      {
+        "check": "no client IP at P4",
+        "result": "PASS",
+        "details": "[]"
+      },
+      {
+        "check": "P-09 ICMP unreachable",
+        "result": "PASS",
+        "details": "[('2', '10.10.1.1,10.10.1.19', '3,8', '0,0'), ('4', '10.10.1.1,10.10.1.19', '3', '0')]"
+      },
+      {
+        "check": "P-10 upstream reuse",
+        "result": "PASS",
+        "details": "upstream request frames/streams [('6', '1', '55867'), ('12', '1', '55867')]"
+      }
+    ]
+  },
+  "tests": {
+    "source": "evidence/experiments/stage6-fast/final_pytest.txt",
+    "timestamp": "2026-11-23T18:57:41.246318+00:00",
+    "value": [
+      "136 passed in 4.37s"
+    ]
+  },
+  "coverage": {
+    "source": "evidence/logs/stage4_coverage.txt",
+    "timestamp": "2026-11-21T21:45:23.506571+00:00",
+    "value": [
+      "TOTAL                             1171     19    188      5    98%"
+    ]
+  },
+  "packet_1": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-01/P1_summary.csv",
+    "timestamp": "2026-11-23T04:03:13.791524+00:00",
+    "value": {
+      "ip.src": "10.10.1.11",
+      "ip.dst": "10.10.3.10",
+      "ip.ttl": "64",
+      "tcp.srcport": "36792",
+      "tcp.dstport": "8000",
+      "tcp.stream": "0",
+      "X-Request-ID": "sg-p-01-4372485690c1",
+      "X-Forwarded-For": null
+    }
+  },
+  "packet_2": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-01/P2_summary.csv",
+    "timestamp": "2026-11-23T04:03:15.863641+00:00",
+    "value": {
+      "ip.src": "10.10.1.11",
+      "ip.dst": "10.10.3.10",
+      "ip.ttl": "63",
+      "tcp.srcport": "36792",
+      "tcp.dstport": "8000",
+      "tcp.stream": "0",
+      "X-Request-ID": "sg-p-01-4372485690c1",
+      "X-Forwarded-For": null
+    }
+  },
+  "packet_3": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-01/P3_summary.csv",
+    "timestamp": "2026-11-23T04:03:16.815837+00:00",
+    "value": {
+      "ip.src": "10.10.1.11",
+      "ip.dst": "10.10.3.10",
+      "ip.ttl": "62",
+      "tcp.srcport": "36792",
+      "tcp.dstport": "8000",
+      "tcp.stream": "0",
+      "X-Request-ID": "sg-p-01-4372485690c1",
+      "X-Forwarded-For": null
+    }
+  },
+  "packet_4": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-01/P4_summary.csv",
+    "timestamp": "2026-11-23T04:03:18.012563+00:00",
+    "value": {
+      "ip.src": "10.10.4.1",
+      "ip.dst": "10.10.4.10",
+      "ip.ttl": "64",
+      "tcp.srcport": "60281",
+      "tcp.dstport": "9000",
+      "tcp.stream": "0",
+      "X-Request-ID": "sg-p-01-4372485690c1",
+      "X-Forwarded-For": "10.10.1.11"
+    }
+  },
+  "cases_run-04-baseline": {
+    "source": "evidence/experiments/stage6-fast/run-04-baseline/security_cases.csv",
+    "timestamp": "2026-11-23T18:42:52.219377+00:00",
+    "value": [
+      {
+        "case": "SC-01",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-02",
+        "status": "401",
+        "reason": "missing_token",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-03",
+        "status": "401",
+        "reason": "expired_token",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-04",
+        "status": "401",
+        "reason": "bad_signature",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-05",
+        "status": "401",
+        "reason": "bad_algorithm",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-06",
+        "status": "401",
+        "reason": "bad_claims",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-07",
+        "status": "403",
+        "reason": "insufficient_scope",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-08",
+        "status": "400",
+        "reason": "bad_path",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-09",
+        "status": "415",
+        "reason": "bad_content_type",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-10",
+        "status": "413",
+        "reason": "body_too_large",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-11",
+        "status": "429",
+        "reason": "rate_limited",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-12",
+        "status": "403",
+        "reason": "banned",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-13",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-14",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-15",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      }
+    ]
+  },
+  "cases_run-05-loss2": {
+    "source": "evidence/experiments/stage6-fast/run-05-loss2/security_cases.csv",
+    "timestamp": "2026-11-23T18:45:05.599529+00:00",
+    "value": [
+      {
+        "case": "SC-01",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-02",
+        "status": "401",
+        "reason": "missing_token",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-03",
+        "status": "401",
+        "reason": "expired_token",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-04",
+        "status": "401",
+        "reason": "bad_signature",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-05",
+        "status": "401",
+        "reason": "bad_algorithm",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-06",
+        "status": "401",
+        "reason": "bad_claims",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-07",
+        "status": "403",
+        "reason": "insufficient_scope",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-08",
+        "status": "400",
+        "reason": "bad_path",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-09",
+        "status": "415",
+        "reason": "bad_content_type",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-10",
+        "status": "413",
+        "reason": "body_too_large",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-11",
+        "status": "429",
+        "reason": "rate_limited",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-12",
+        "status": "403",
+        "reason": "banned",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-13",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-14",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-15",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      }
+    ]
+  },
+  "cases_run-06-loss5": {
+    "source": "evidence/experiments/stage6-fast/run-06-loss5/security_cases.csv",
+    "timestamp": "2026-11-23T18:46:50.098414+00:00",
+    "value": [
+      {
+        "case": "SC-01",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-02",
+        "status": "401",
+        "reason": "missing_token",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-03",
+        "status": "401",
+        "reason": "expired_token",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-04",
+        "status": "401",
+        "reason": "bad_signature",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-05",
+        "status": "401",
+        "reason": "bad_algorithm",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-06",
+        "status": "401",
+        "reason": "bad_claims",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-07",
+        "status": "403",
+        "reason": "insufficient_scope",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-08",
+        "status": "400",
+        "reason": "bad_path",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-09",
+        "status": "415",
+        "reason": "bad_content_type",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-10",
+        "status": "413",
+        "reason": "body_too_large",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-11",
+        "status": "429",
+        "reason": "rate_limited",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-12",
+        "status": "403",
+        "reason": "banned",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-13",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-14",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-15",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      }
+    ]
+  },
+  "cases_run-07-loss5": {
+    "source": "evidence/experiments/stage6-fast/run-07-loss5/security_cases.csv",
+    "timestamp": "2026-11-23T18:48:55.777149+00:00",
+    "value": [
+      {
+        "case": "SC-01",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-02",
+        "status": "401",
+        "reason": "missing_token",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-03",
+        "status": "401",
+        "reason": "expired_token",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-04",
+        "status": "401",
+        "reason": "bad_signature",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-05",
+        "status": "401",
+        "reason": "bad_algorithm",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-06",
+        "status": "401",
+        "reason": "bad_claims",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-07",
+        "status": "403",
+        "reason": "insufficient_scope",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-08",
+        "status": "400",
+        "reason": "bad_path",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-09",
+        "status": "415",
+        "reason": "bad_content_type",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-10",
+        "status": "413",
+        "reason": "body_too_large",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-11",
+        "status": "429",
+        "reason": "rate_limited",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-12",
+        "status": "403",
+        "reason": "banned",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-13",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-14",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-15",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      }
+    ]
+  },
+  "cases_run-08-baseline": {
+    "source": "evidence/experiments/stage6-fast/run-08-baseline/security_cases.csv",
+    "timestamp": "2026-11-23T18:50:37.022915+00:00",
+    "value": [
+      {
+        "case": "SC-01",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-02",
+        "status": "401",
+        "reason": "missing_token",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-03",
+        "status": "401",
+        "reason": "expired_token",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-04",
+        "status": "401",
+        "reason": "bad_signature",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-05",
+        "status": "401",
+        "reason": "bad_algorithm",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-06",
+        "status": "401",
+        "reason": "bad_claims",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-07",
+        "status": "403",
+        "reason": "insufficient_scope",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-08",
+        "status": "400",
+        "reason": "bad_path",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-09",
+        "status": "415",
+        "reason": "bad_content_type",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-10",
+        "status": "413",
+        "reason": "body_too_large",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-11",
+        "status": "429",
+        "reason": "rate_limited",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-12",
+        "status": "403",
+        "reason": "banned",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-13",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-14",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-15",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      }
+    ]
+  },
+  "cases_run-09-loss2": {
+    "source": "evidence/experiments/stage6-fast/run-09-loss2/security_cases.csv",
+    "timestamp": "2026-11-23T18:52:20.544161+00:00",
+    "value": [
+      {
+        "case": "SC-01",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-02",
+        "status": "401",
+        "reason": "missing_token",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-03",
+        "status": "401",
+        "reason": "expired_token",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-04",
+        "status": "401",
+        "reason": "bad_signature",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-05",
+        "status": "401",
+        "reason": "bad_algorithm",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-06",
+        "status": "401",
+        "reason": "bad_claims",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-07",
+        "status": "403",
+        "reason": "insufficient_scope",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-08",
+        "status": "400",
+        "reason": "bad_path",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-09",
+        "status": "415",
+        "reason": "bad_content_type",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-10",
+        "status": "413",
+        "reason": "body_too_large",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-11",
+        "status": "429",
+        "reason": "rate_limited",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-12",
+        "status": "403",
+        "reason": "banned",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-13",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-14",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-15",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      }
+    ]
+  },
+  "cases_run-10-loss5": {
+    "source": "evidence/experiments/stage6-fast/run-10-loss5/security_cases.csv",
+    "timestamp": "2026-11-23T18:54:07.405180+00:00",
+    "value": [
+      {
+        "case": "SC-01",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-02",
+        "status": "401",
+        "reason": "missing_token",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-03",
+        "status": "401",
+        "reason": "expired_token",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-04",
+        "status": "401",
+        "reason": "bad_signature",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-05",
+        "status": "401",
+        "reason": "bad_algorithm",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-06",
+        "status": "401",
+        "reason": "bad_claims",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-07",
+        "status": "403",
+        "reason": "insufficient_scope",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-08",
+        "status": "400",
+        "reason": "bad_path",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-09",
+        "status": "415",
+        "reason": "bad_content_type",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-10",
+        "status": "413",
+        "reason": "body_too_large",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-11",
+        "status": "429",
+        "reason": "rate_limited",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-12",
+        "status": "403",
+        "reason": "banned",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-13",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-14",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-15",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      }
+    ]
+  },
+  "cases_run-11-loss2": {
+    "source": "evidence/experiments/stage6-fast/run-11-loss2/security_cases.csv",
+    "timestamp": "2026-11-23T18:55:49.870180+00:00",
+    "value": [
+      {
+        "case": "SC-01",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-02",
+        "status": "401",
+        "reason": "missing_token",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-03",
+        "status": "401",
+        "reason": "expired_token",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-04",
+        "status": "401",
+        "reason": "bad_signature",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-05",
+        "status": "401",
+        "reason": "bad_algorithm",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-06",
+        "status": "401",
+        "reason": "bad_claims",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-07",
+        "status": "403",
+        "reason": "insufficient_scope",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-08",
+        "status": "400",
+        "reason": "bad_path",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-09",
+        "status": "415",
+        "reason": "bad_content_type",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-10",
+        "status": "413",
+        "reason": "body_too_large",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-11",
+        "status": "429",
+        "reason": "rate_limited",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-12",
+        "status": "403",
+        "reason": "banned",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-13",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-14",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-15",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      }
+    ]
+  },
+  "cases_run-12-baseline": {
+    "source": "evidence/experiments/stage6-fast/run-12-baseline/security_cases.csv",
+    "timestamp": "2026-11-23T18:57:29.833360+00:00",
+    "value": [
+      {
+        "case": "SC-01",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-02",
+        "status": "401",
+        "reason": "missing_token",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-03",
+        "status": "401",
+        "reason": "expired_token",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-04",
+        "status": "401",
+        "reason": "bad_signature",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-05",
+        "status": "401",
+        "reason": "bad_algorithm",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-06",
+        "status": "401",
+        "reason": "bad_claims",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-07",
+        "status": "403",
+        "reason": "insufficient_scope",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-08",
+        "status": "400",
+        "reason": "bad_path",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-09",
+        "status": "415",
+        "reason": "bad_content_type",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-10",
+        "status": "413",
+        "reason": "body_too_large",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-11",
+        "status": "429",
+        "reason": "rate_limited",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-12",
+        "status": "403",
+        "reason": "banned",
+        "backend_reached": "False",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-13",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-14",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      },
+      {
+        "case": "SC-15",
+        "status": "200",
+        "reason": "allowed",
+        "backend_reached": "True",
+        "client_outcome": "response",
+        "classification": "as expected"
+      }
+    ]
+  },
+  "frames_01_1": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-01/P1_summary.csv",
+    "timestamp": "2026-11-23T04:03:13.791524+00:00",
+    "value": [
+      {
+        "frame": "1",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7S\u00b7",
+        "relativeMs": "0E-9"
+      },
+      {
+        "frame": "2",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.11",
+        "ttl": "62",
+        "sourcePort": "8000",
+        "destinationPort": "36792",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7S\u00b7",
+        "relativeMs": "0.058906000"
+      },
+      {
+        "frame": "3",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "0.071907000"
+      },
+      {
+        "frame": "4",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "method": "GET",
+        "relativeMs": "0.207619000",
+        "path": "/api/info",
+        "requestId": "sg-p-01-4372485690c1"
+      },
+      {
+        "frame": "5",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.11",
+        "ttl": "62",
+        "sourcePort": "8000",
+        "destinationPort": "36792",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "0.228521000"
+      },
+      {
+        "frame": "6",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.11",
+        "ttl": "62",
+        "sourcePort": "8000",
+        "destinationPort": "36792",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "relativeMs": "48.470523000"
+      },
+      {
+        "frame": "7",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "48.502025000"
+      },
+      {
+        "frame": "8",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.11",
+        "ttl": "62",
+        "sourcePort": "8000",
+        "destinationPort": "36792",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "status": "200",
+        "relativeMs": "48.699543000"
+      },
+      {
+        "frame": "9",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "48.724145000"
+      },
+      {
+        "frame": "10",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F",
+        "relativeMs": "48.936264000"
+      },
+      {
+        "frame": "11",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.11",
+        "ttl": "62",
+        "sourcePort": "8000",
+        "destinationPort": "36792",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F",
+        "relativeMs": "49.114280000"
+      },
+      {
+        "frame": "12",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "49.120181000"
+      }
+    ]
+  },
+  "frames_01_2": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-01/P2_summary.csv",
+    "timestamp": "2026-11-23T04:03:15.863641+00:00",
+    "value": [
+      {
+        "frame": "1",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "63",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7S\u00b7",
+        "relativeMs": "0E-9"
+      },
+      {
+        "frame": "2",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.11",
+        "ttl": "63",
+        "sourcePort": "8000",
+        "destinationPort": "36792",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7S\u00b7",
+        "relativeMs": "0.028002000"
+      },
+      {
+        "frame": "3",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "63",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "0.057705000"
+      },
+      {
+        "frame": "4",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "63",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "method": "GET",
+        "relativeMs": "0.197417000",
+        "path": "/api/info",
+        "requestId": "sg-p-01-4372485690c1"
+      },
+      {
+        "frame": "5",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.11",
+        "ttl": "63",
+        "sourcePort": "8000",
+        "destinationPort": "36792",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "0.210519000"
+      },
+      {
+        "frame": "6",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.11",
+        "ttl": "63",
+        "sourcePort": "8000",
+        "destinationPort": "36792",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "relativeMs": "48.448720000"
+      },
+      {
+        "frame": "7",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "63",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "48.490724000"
+      },
+      {
+        "frame": "8",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.11",
+        "ttl": "63",
+        "sourcePort": "8000",
+        "destinationPort": "36792",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "status": "200",
+        "relativeMs": "48.681241000"
+      },
+      {
+        "frame": "9",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "63",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "48.712244000"
+      },
+      {
+        "frame": "10",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "63",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F",
+        "relativeMs": "48.929963000"
+      },
+      {
+        "frame": "11",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.11",
+        "ttl": "63",
+        "sourcePort": "8000",
+        "destinationPort": "36792",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F",
+        "relativeMs": "49.095578000"
+      },
+      {
+        "frame": "12",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "63",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "49.116380000"
+      }
+    ]
+  },
+  "frames_01_3": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-01/P3_summary.csv",
+    "timestamp": "2026-11-23T04:03:16.815837+00:00",
+    "value": [
+      {
+        "frame": "1",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7S\u00b7",
+        "relativeMs": "0E-9"
+      },
+      {
+        "frame": "2",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.11",
+        "ttl": "64",
+        "sourcePort": "8000",
+        "destinationPort": "36792",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7S\u00b7",
+        "relativeMs": "0.014701000"
+      },
+      {
+        "frame": "3",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "0.051404000"
+      },
+      {
+        "frame": "4",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "method": "GET",
+        "relativeMs": "0.192617000",
+        "path": "/api/info",
+        "requestId": "sg-p-01-4372485690c1"
+      },
+      {
+        "frame": "5",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.11",
+        "ttl": "64",
+        "sourcePort": "8000",
+        "destinationPort": "36792",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "0.198917000"
+      },
+      {
+        "frame": "6",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.11",
+        "ttl": "64",
+        "sourcePort": "8000",
+        "destinationPort": "36792",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "relativeMs": "48.422318000"
+      },
+      {
+        "frame": "7",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "48.486223000"
+      },
+      {
+        "frame": "8",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.11",
+        "ttl": "64",
+        "sourcePort": "8000",
+        "destinationPort": "36792",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "status": "200",
+        "relativeMs": "48.666339000"
+      },
+      {
+        "frame": "9",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "48.706143000"
+      },
+      {
+        "frame": "10",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F",
+        "relativeMs": "48.926163000"
+      },
+      {
+        "frame": "11",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.11",
+        "ttl": "64",
+        "sourcePort": "8000",
+        "destinationPort": "36792",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F",
+        "relativeMs": "49.080076000"
+      },
+      {
+        "frame": "12",
+        "source": "10.10.1.11",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "36792",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "49.109879000"
+      }
+    ]
+  },
+  "frames_01_4": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-01/P4_summary.csv",
+    "timestamp": "2026-11-23T04:03:18.012563+00:00",
+    "value": [
+      {
+        "frame": "1",
+        "source": "10.10.4.1",
+        "destination": "10.10.4.10",
+        "ttl": "64",
+        "sourcePort": "60281",
+        "destinationPort": "9000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7S\u00b7",
+        "relativeMs": "0E-9"
+      },
+      {
+        "frame": "2",
+        "source": "10.10.4.10",
+        "destination": "10.10.4.1",
+        "ttl": "64",
+        "sourcePort": "9000",
+        "destinationPort": "60281",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7S\u00b7",
+        "relativeMs": "0.020502000"
+      },
+      {
+        "frame": "3",
+        "source": "10.10.4.1",
+        "destination": "10.10.4.10",
+        "ttl": "64",
+        "sourcePort": "60281",
+        "destinationPort": "9000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "0.034303000"
+      },
+      {
+        "frame": "4",
+        "source": "10.10.4.1",
+        "destination": "10.10.4.10",
+        "ttl": "64",
+        "sourcePort": "60281",
+        "destinationPort": "9000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "method": "GET",
+        "relativeMs": "2.614133000",
+        "path": "/api/info",
+        "requestId": "sg-p-01-4372485690c1",
+        "forwardedFor": "10.10.1.11"
+      },
+      {
+        "frame": "5",
+        "source": "10.10.4.10",
+        "destination": "10.10.4.1",
+        "ttl": "64",
+        "sourcePort": "9000",
+        "destinationPort": "60281",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "2.681839000"
+      },
+      {
+        "frame": "6",
+        "source": "10.10.4.10",
+        "destination": "10.10.4.1",
+        "ttl": "64",
+        "sourcePort": "9000",
+        "destinationPort": "60281",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "relativeMs": "28.517643000"
+      },
+      {
+        "frame": "7",
+        "source": "10.10.4.1",
+        "destination": "10.10.4.10",
+        "ttl": "64",
+        "sourcePort": "60281",
+        "destinationPort": "9000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "28.561547000"
+      },
+      {
+        "frame": "8",
+        "source": "10.10.4.10",
+        "destination": "10.10.4.1",
+        "ttl": "64",
+        "sourcePort": "9000",
+        "destinationPort": "60281",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "status": "200",
+        "relativeMs": "28.744563000"
+      },
+      {
+        "frame": "9",
+        "source": "10.10.4.1",
+        "destination": "10.10.4.10",
+        "ttl": "64",
+        "sourcePort": "60281",
+        "destinationPort": "9000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "28.750064000"
+      }
+    ]
+  },
+  "frames_03_1": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-03/P1_summary.csv",
+    "timestamp": "2026-11-23T04:03:26.185969+00:00",
+    "value": [
+      {
+        "frame": "1",
+        "source": "10.10.1.13",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "59870",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7S\u00b7",
+        "relativeMs": "0E-9"
+      },
+      {
+        "frame": "2",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.13",
+        "ttl": "62",
+        "sourcePort": "8000",
+        "destinationPort": "59870",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7S\u00b7",
+        "relativeMs": "0.261104000"
+      },
+      {
+        "frame": "3",
+        "source": "10.10.1.13",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "59870",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "0.288104000"
+      },
+      {
+        "frame": "4",
+        "source": "10.10.1.13",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "59870",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "method": "GET",
+        "relativeMs": "0.573909000",
+        "path": "/api/info",
+        "requestId": "sg-p-03-d013ae5d06f9"
+      },
+      {
+        "frame": "5",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.13",
+        "ttl": "62",
+        "sourcePort": "8000",
+        "destinationPort": "59870",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "0.609809000"
+      },
+      {
+        "frame": "6",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.13",
+        "ttl": "62",
+        "sourcePort": "8000",
+        "destinationPort": "59870",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "relativeMs": "9.670250000"
+      },
+      {
+        "frame": "7",
+        "source": "10.10.1.13",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "59870",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "9.762751000"
+      },
+      {
+        "frame": "8",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.13",
+        "ttl": "62",
+        "sourcePort": "8000",
+        "destinationPort": "59870",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "status": "401",
+        "relativeMs": "9.939954000"
+      },
+      {
+        "frame": "9",
+        "source": "10.10.1.13",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "59870",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "9.950154000"
+      },
+      {
+        "frame": "10",
+        "source": "10.10.1.13",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "59870",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F",
+        "relativeMs": "10.210758000"
+      },
+      {
+        "frame": "11",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.13",
+        "ttl": "62",
+        "sourcePort": "8000",
+        "destinationPort": "59870",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F",
+        "relativeMs": "10.812668000"
+      },
+      {
+        "frame": "12",
+        "source": "10.10.1.13",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "59870",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "10.831968000"
+      }
+    ]
+  },
+  "frames_03_3": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-03/P3_summary.csv",
+    "timestamp": "2026-11-23T04:03:27.400749+00:00",
+    "value": [
+      {
+        "frame": "1",
+        "source": "10.10.1.13",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "59870",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7S\u00b7",
+        "relativeMs": "0E-9"
+      },
+      {
+        "frame": "2",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.13",
+        "ttl": "64",
+        "sourcePort": "8000",
+        "destinationPort": "59870",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7S\u00b7",
+        "relativeMs": "0.023301000"
+      },
+      {
+        "frame": "3",
+        "source": "10.10.1.13",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "59870",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "0.260504000"
+      },
+      {
+        "frame": "4",
+        "source": "10.10.1.13",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "59870",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "method": "GET",
+        "relativeMs": "0.552709000",
+        "path": "/api/info",
+        "requestId": "sg-p-03-d013ae5d06f9"
+      },
+      {
+        "frame": "5",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.13",
+        "ttl": "64",
+        "sourcePort": "8000",
+        "destinationPort": "59870",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "0.562709000"
+      },
+      {
+        "frame": "6",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.13",
+        "ttl": "64",
+        "sourcePort": "8000",
+        "destinationPort": "59870",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "relativeMs": "9.574249000"
+      },
+      {
+        "frame": "7",
+        "source": "10.10.1.13",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "59870",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "9.748152000"
+      },
+      {
+        "frame": "8",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.13",
+        "ttl": "64",
+        "sourcePort": "8000",
+        "destinationPort": "59870",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "status": "401",
+        "relativeMs": "9.882954000"
+      },
+      {
+        "frame": "9",
+        "source": "10.10.1.13",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "59870",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "9.920354000"
+      },
+      {
+        "frame": "10",
+        "source": "10.10.1.13",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "59870",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F",
+        "relativeMs": "10.213859000"
+      },
+      {
+        "frame": "11",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.13",
+        "ttl": "64",
+        "sourcePort": "8000",
+        "destinationPort": "59870",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F",
+        "relativeMs": "10.746067000"
+      },
+      {
+        "frame": "12",
+        "source": "10.10.1.13",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "59870",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "10.830969000"
+      }
+    ]
+  },
+  "frames_03_4": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-03/P4_summary.csv",
+    "timestamp": "2026-11-23T04:03:27.949413+00:00",
+    "value": []
+  },
+  "reason_03": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-03/client.txt",
+    "timestamp": "2026-11-23T04:03:23.827287+00:00",
+    "value": "missing_token"
+  },
+  "frames_04_1": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-04/P1_summary.csv",
+    "timestamp": "2026-11-23T04:03:30.984070+00:00",
+    "value": [
+      {
+        "frame": "1",
+        "source": "10.10.1.14",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "56178",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7S\u00b7",
+        "relativeMs": "0E-9"
+      },
+      {
+        "frame": "2",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.14",
+        "ttl": "62",
+        "sourcePort": "8000",
+        "destinationPort": "56178",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7S\u00b7",
+        "relativeMs": "0.117610000"
+      },
+      {
+        "frame": "3",
+        "source": "10.10.1.14",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "56178",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "0.146012000"
+      },
+      {
+        "frame": "4",
+        "source": "10.10.1.14",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "56178",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "method": "GET",
+        "relativeMs": "0.521742000",
+        "path": "/api/info",
+        "requestId": "sg-p-04-5e4ef6bde738"
+      },
+      {
+        "frame": "5",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.14",
+        "ttl": "62",
+        "sourcePort": "8000",
+        "destinationPort": "56178",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "0.571046000"
+      },
+      {
+        "frame": "6",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.14",
+        "ttl": "62",
+        "sourcePort": "8000",
+        "destinationPort": "56178",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "relativeMs": "11.300906000"
+      },
+      {
+        "frame": "7",
+        "source": "10.10.1.14",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "56178",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "11.390613000"
+      },
+      {
+        "frame": "8",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.14",
+        "ttl": "62",
+        "sourcePort": "8000",
+        "destinationPort": "56178",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "status": "401",
+        "relativeMs": "11.563727000"
+      },
+      {
+        "frame": "9",
+        "source": "10.10.1.14",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "56178",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "11.573228000"
+      },
+      {
+        "frame": "10",
+        "source": "10.10.1.14",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "56178",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F",
+        "relativeMs": "11.918955000"
+      },
+      {
+        "frame": "11",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.14",
+        "ttl": "62",
+        "sourcePort": "8000",
+        "destinationPort": "56178",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F",
+        "relativeMs": "12.364891000"
+      },
+      {
+        "frame": "12",
+        "source": "10.10.1.14",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "56178",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "12.380092000"
+      }
+    ]
+  },
+  "frames_04_3": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-04/P3_summary.csv",
+    "timestamp": "2026-11-23T04:03:32.821705+00:00",
+    "value": [
+      {
+        "frame": "1",
+        "source": "10.10.1.14",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "56178",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7S\u00b7",
+        "relativeMs": "0E-9"
+      },
+      {
+        "frame": "2",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.14",
+        "ttl": "64",
+        "sourcePort": "8000",
+        "destinationPort": "56178",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7S\u00b7",
+        "relativeMs": "0.027702000"
+      },
+      {
+        "frame": "3",
+        "source": "10.10.1.14",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "56178",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "0.109709000"
+      },
+      {
+        "frame": "4",
+        "source": "10.10.1.14",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "56178",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "method": "GET",
+        "relativeMs": "0.500540000",
+        "path": "/api/info",
+        "requestId": "sg-p-04-5e4ef6bde738"
+      },
+      {
+        "frame": "5",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.14",
+        "ttl": "64",
+        "sourcePort": "8000",
+        "destinationPort": "56178",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "0.514141000"
+      },
+      {
+        "frame": "6",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.14",
+        "ttl": "64",
+        "sourcePort": "8000",
+        "destinationPort": "56178",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "relativeMs": "11.203698000"
+      },
+      {
+        "frame": "7",
+        "source": "10.10.1.14",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "56178",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "11.368211000"
+      },
+      {
+        "frame": "8",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.14",
+        "ttl": "64",
+        "sourcePort": "8000",
+        "destinationPort": "56178",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "status": "401",
+        "relativeMs": "11.499522000"
+      },
+      {
+        "frame": "9",
+        "source": "10.10.1.14",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "56178",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "11.535424000"
+      },
+      {
+        "frame": "10",
+        "source": "10.10.1.14",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "56178",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F",
+        "relativeMs": "11.911655000"
+      },
+      {
+        "frame": "11",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.14",
+        "ttl": "64",
+        "sourcePort": "8000",
+        "destinationPort": "56178",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F",
+        "relativeMs": "12.295585000"
+      },
+      {
+        "frame": "12",
+        "source": "10.10.1.14",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "56178",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "12.365991000"
+      }
+    ]
+  },
+  "frames_04_4": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-04/P4_summary.csv",
+    "timestamp": "2026-11-23T04:03:33.366924+00:00",
+    "value": []
+  },
+  "reason_04": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-04/client.txt",
+    "timestamp": "2026-11-23T04:03:28.436456+00:00",
+    "value": "bad_signature"
+  },
+  "frames_05_1": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-05/P1_summary.csv",
+    "timestamp": "2026-11-23T04:03:36.653979+00:00",
+    "value": [
+      {
+        "frame": "1",
+        "source": "10.10.1.15",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "43058",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7S\u00b7",
+        "relativeMs": "0E-9"
+      },
+      {
+        "frame": "2",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.15",
+        "ttl": "62",
+        "sourcePort": "8000",
+        "destinationPort": "43058",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7S\u00b7",
+        "relativeMs": "0.119909000"
+      },
+      {
+        "frame": "3",
+        "source": "10.10.1.15",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "43058",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "0.149312000"
+      },
+      {
+        "frame": "4",
+        "source": "10.10.1.15",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "43058",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "method": "GET",
+        "relativeMs": "0.534043000",
+        "path": "/api/info",
+        "requestId": "sg-p-05-ca7d12c7c52a"
+      },
+      {
+        "frame": "5",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.15",
+        "ttl": "62",
+        "sourcePort": "8000",
+        "destinationPort": "43058",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "0.600648000"
+      },
+      {
+        "frame": "6",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.15",
+        "ttl": "62",
+        "sourcePort": "8000",
+        "destinationPort": "43058",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "relativeMs": "13.324368000"
+      },
+      {
+        "frame": "7",
+        "source": "10.10.1.15",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "43058",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "13.418475000"
+      },
+      {
+        "frame": "8",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.15",
+        "ttl": "62",
+        "sourcePort": "8000",
+        "destinationPort": "43058",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "status": "403",
+        "relativeMs": "13.599790000"
+      },
+      {
+        "frame": "9",
+        "source": "10.10.1.15",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "43058",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "13.633793000"
+      },
+      {
+        "frame": "10",
+        "source": "10.10.1.15",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "43058",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F",
+        "relativeMs": "14.055726000"
+      },
+      {
+        "frame": "11",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.15",
+        "ttl": "62",
+        "sourcePort": "8000",
+        "destinationPort": "43058",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F",
+        "relativeMs": "14.537465000"
+      },
+      {
+        "frame": "12",
+        "source": "10.10.1.15",
+        "destination": "10.10.3.10",
+        "ttl": "64",
+        "sourcePort": "43058",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "14.555066000"
+      }
+    ]
+  },
+  "frames_05_3": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-05/P3_summary.csv",
+    "timestamp": "2026-11-23T04:03:38.141729+00:00",
+    "value": [
+      {
+        "frame": "1",
+        "source": "10.10.1.15",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "43058",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7S\u00b7",
+        "relativeMs": "0E-9"
+      },
+      {
+        "frame": "2",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.15",
+        "ttl": "64",
+        "sourcePort": "8000",
+        "destinationPort": "43058",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7S\u00b7",
+        "relativeMs": "0.027002000"
+      },
+      {
+        "frame": "3",
+        "source": "10.10.1.15",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "43058",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "0.112009000"
+      },
+      {
+        "frame": "4",
+        "source": "10.10.1.15",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "43058",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "method": "GET",
+        "relativeMs": "0.524342000",
+        "path": "/api/info",
+        "requestId": "sg-p-05-ca7d12c7c52a"
+      },
+      {
+        "frame": "5",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.15",
+        "ttl": "64",
+        "sourcePort": "8000",
+        "destinationPort": "43058",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "0.540743000"
+      },
+      {
+        "frame": "6",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.15",
+        "ttl": "64",
+        "sourcePort": "8000",
+        "destinationPort": "43058",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "relativeMs": "13.223460000"
+      },
+      {
+        "frame": "7",
+        "source": "10.10.1.15",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "43058",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "13.396173000"
+      },
+      {
+        "frame": "8",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.15",
+        "ttl": "64",
+        "sourcePort": "8000",
+        "destinationPort": "43058",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7AP\u00b7\u00b7\u00b7",
+        "status": "403",
+        "relativeMs": "13.535085000"
+      },
+      {
+        "frame": "9",
+        "source": "10.10.1.15",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "43058",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "13.627992000"
+      },
+      {
+        "frame": "10",
+        "source": "10.10.1.15",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "43058",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F",
+        "relativeMs": "14.030124000"
+      },
+      {
+        "frame": "11",
+        "source": "10.10.3.10",
+        "destination": "10.10.1.15",
+        "ttl": "64",
+        "sourcePort": "8000",
+        "destinationPort": "43058",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F",
+        "relativeMs": "14.460859000"
+      },
+      {
+        "frame": "12",
+        "source": "10.10.1.15",
+        "destination": "10.10.3.10",
+        "ttl": "62",
+        "sourcePort": "43058",
+        "destinationPort": "8000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7",
+        "relativeMs": "14.550766000"
+      }
+    ]
+  },
+  "frames_05_4": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-05/P4_summary.csv",
+    "timestamp": "2026-11-23T04:03:38.786742+00:00",
+    "value": []
+  },
+  "reason_05": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-05/client.txt",
+    "timestamp": "2026-11-23T04:03:33.925723+00:00",
+    "value": "insufficient_scope"
+  },
+  "frames_09_1": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-09/P1_summary.csv",
+    "timestamp": "2026-11-23T04:03:57.786481+00:00",
+    "value": [
+      {
+        "frame": "1",
+        "source": "10.10.1.19",
+        "destination": "10.10.4.10",
+        "ttl": "64",
+        "icmpType": "8",
+        "icmpCode": "0",
+        "relativeMs": "0E-9"
+      },
+      {
+        "frame": "2",
+        "source": "10.10.1.1,10.10.1.19",
+        "destination": "10.10.1.19,10.10.4.10",
+        "ttl": "64,64",
+        "icmpType": "3,8",
+        "icmpCode": "0,0",
+        "relativeMs": "2.392922000"
+      },
+      {
+        "frame": "3",
+        "source": "10.10.1.19",
+        "destination": "10.10.4.10",
+        "ttl": "64",
+        "sourcePort": "45446",
+        "destinationPort": "9000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7S\u00b7",
+        "relativeMs": "21.359984000"
+      },
+      {
+        "frame": "4",
+        "source": "10.10.1.1,10.10.1.19",
+        "destination": "10.10.1.19,10.10.4.10",
+        "ttl": "64,64",
+        "sourcePort": "45446",
+        "destinationPort": "9000",
+        "flags": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7S\u00b7",
+        "icmpType": "3",
+        "icmpCode": "0",
+        "relativeMs": "21.966740000"
+      }
+    ]
+  },
+  "frames_09_2": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-09/P2_summary.csv",
+    "timestamp": "2026-11-23T04:03:58.509965+00:00",
+    "value": []
+  },
+  "frames_09_3": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-09/P3_summary.csv",
+    "timestamp": "2026-11-23T04:03:59.072402+00:00",
+    "value": []
+  },
+  "frames_09_4": {
+    "source": "evidence/captures/stage5/20261123T040252Z/P-09/P4_summary.csv",
+    "timestamp": "2026-11-23T04:03:59.783199+00:00",
+    "value": []
+  },
+  "control_thresholds": {
+    "source": "evidence/logs/stage4_summary.json",
+    "timestamp": "2026-11-21T21:45:39.902990+00:00",
+    "value": {
+      "bucket_capacity": 20.0,
+      "bucket_refill_per_second": 0.001,
+      "elevated_factor": 0.5,
+      "elevated_threshold": 40.0,
+      "ban_threshold": 70.0,
+      "score_max": 100.0,
+      "decay_per_second": 0.5,
+      "ban_base_seconds": 2.0,
+      "ban_max_seconds": 240.0,
+      "offence_memory_seconds": 600.0,
+      "probation_score": 30.0,
+      "max_ips": 10000,
+      "idle_seconds": 900.0,
+      "max_token_bytes": 4096,
+      "max_claim_bytes": 256,
+      "max_path_bytes": 256,
+      "max_query_bytes": 512,
+      "max_query_params": 20,
+      "max_headers": 50,
+      "max_header_value_bytes": 2048,
+      "max_body_bytes": 65536,
+      "max_path_pattern_chars": 200,
+      "jwt_leeway_seconds": 5.0,
+      "issuer": "sentinelgate-lab",
+      "audience": "sentinelgate-api",
+      "points_rate_limited": 5.0,
+      "points_missing_token": 5.0,
+      "points_malformed_token": 10.0,
+      "points_expired_token": 5.0,
+      "points_bad_claims": 10.0,
+      "points_insufficient_scope": 5.0,
+      "points_bad_request": 10.0,
+      "points_bad_method": 10.0,
+      "points_bad_path": 10.0,
+      "points_bad_content_type": 10.0,
+      "points_body_too_large": 10.0,
+      "points_suspicious_pattern": 15.0,
+      "points_bad_signature": 20.0,
+      "points_bad_algorithm": 40.0
+    }
+  },
+  "scenes": {
+    "source": null,
+    "timestamp": null,
+    "value": {
+      "end-to-end": {
+        "title": "One request, end to end",
+        "badge": "Replay of recorded capture",
+        "nodes": [
+          "Client",
+          "R1",
+          "R2",
+          "Gateway",
+          "Backend"
+        ],
+        "links": [
+          [
+            "Client",
+            "R1"
+          ],
+          [
+            "R1",
+            "R2"
+          ],
+          [
+            "R2",
+            "Gateway"
+          ],
+          [
+            "Gateway",
+            "Backend"
+          ]
+        ],
+        "steps": [
+          {
+            "node": "Client",
+            "caption": "The client starts the TCP handshake.",
+            "tone": "info",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_01_1",
+              "match": "syn"
+            }
+          },
+          {
+            "node": "Gateway",
+            "caption": "The gateway acknowledges the connection.",
+            "tone": "info",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_01_1",
+              "match": "synAck"
+            }
+          },
+          {
+            "node": "Client",
+            "caption": "The client completes the handshake.",
+            "tone": "info",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_01_1",
+              "match": "ack"
+            }
+          },
+          {
+            "node": "Client",
+            "caption": "The client sends the API request.",
+            "tone": "info",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_01_1",
+              "match": "method"
+            }
+          },
+          {
+            "node": "R1",
+            "caption": "The first router forwards the request.",
+            "tone": "info",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_01_2",
+              "match": "method"
+            }
+          },
+          {
+            "node": "R2",
+            "caption": "The second router forwards the request to the gateway.",
+            "tone": "info",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_01_3",
+              "match": "method"
+            }
+          },
+          {
+            "node": "Gateway",
+            "caption": "The request passes this illustrated check.",
+            "tone": "allowed",
+            "duration": 1250,
+            "checkLabel": "Ban"
+          },
+          {
+            "node": "Gateway",
+            "caption": "The request passes this illustrated check.",
+            "tone": "allowed",
+            "duration": 1250,
+            "checkLabel": "Rate"
+          },
+          {
+            "node": "Gateway",
+            "caption": "The request passes this illustrated check.",
+            "tone": "allowed",
+            "duration": 1250,
+            "checkLabel": "Request structure"
+          },
+          {
+            "node": "Gateway",
+            "caption": "The request passes this illustrated check.",
+            "tone": "allowed",
+            "duration": 1250,
+            "checkLabel": "Token and permissions"
+          },
+          {
+            "node": "Gateway",
+            "caption": "The request passes this illustrated check.",
+            "tone": "allowed",
+            "duration": 1250,
+            "checkLabel": "Forward"
+          },
+          {
+            "node": "Gateway",
+            "caption": "The gateway accepts the recorded request.",
+            "tone": "allowed",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_01_3",
+              "match": "method"
+            }
+          },
+          {
+            "node": "Gateway",
+            "caption": "The gateway starts a separate backend handshake.",
+            "tone": "allowed",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_01_4",
+              "match": "syn"
+            }
+          },
+          {
+            "node": "Backend",
+            "caption": "The backend acknowledges the new connection.",
+            "tone": "allowed",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_01_4",
+              "match": "synAck"
+            }
+          },
+          {
+            "node": "Gateway",
+            "caption": "The gateway completes its own handshake.",
+            "tone": "allowed",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_01_4",
+              "match": "ack"
+            }
+          },
+          {
+            "node": "Backend",
+            "caption": "The gateway forwards the request with the same request ID.",
+            "tone": "allowed",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_01_4",
+              "match": "method"
+            }
+          },
+          {
+            "node": "Gateway",
+            "caption": "The backend returns an HTTP response.",
+            "tone": "allowed",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_01_4",
+              "match": "status"
+            }
+          },
+          {
+            "node": "Client",
+            "caption": "The gateway sends the response back to the client.",
+            "tone": "allowed",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_01_1",
+              "match": "status"
+            }
+          }
+        ],
+        "sources": [
+          "frames_01_1",
+          "frames_01_2",
+          "frames_01_3",
+          "frames_01_4"
+        ]
+      },
+      "proxy": {
+        "title": "Why the backend sees the gateway",
+        "badge": "Replay of recorded capture",
+        "nodes": [
+          "Client",
+          "R1",
+          "R2",
+          "Gateway",
+          "Backend"
+        ],
+        "links": [
+          [
+            "Client",
+            "R1"
+          ],
+          [
+            "R1",
+            "R2"
+          ],
+          [
+            "R2",
+            "Gateway"
+          ],
+          [
+            "Gateway",
+            "Backend"
+          ]
+        ],
+        "steps": [
+          {
+            "node": "Client",
+            "caption": "The client sends the API request.",
+            "tone": "info",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_01_1",
+              "match": "method"
+            }
+          },
+          {
+            "node": "Gateway",
+            "caption": "The client connection ends at the gateway.",
+            "tone": "info",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_01_3",
+              "match": "method"
+            }
+          },
+          {
+            "node": "Backend",
+            "caption": "A new connection carries the original client address in X-Forwarded-For.",
+            "tone": "allowed",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_01_4",
+              "match": "method"
+            }
+          }
+        ],
+        "sources": [
+          "frames_01_1",
+          "frames_01_3",
+          "frames_01_4"
+        ]
+      },
+      "direct": {
+        "title": "Can the client reach the backend directly?",
+        "badge": "Replay of recorded capture",
+        "nodes": [
+          "Client",
+          "R1",
+          "R2",
+          "Gateway",
+          "Backend"
+        ],
+        "links": [
+          [
+            "Client",
+            "R1"
+          ],
+          [
+            "R1",
+            "R2"
+          ],
+          [
+            "R2",
+            "Gateway"
+          ],
+          [
+            "Gateway",
+            "Backend"
+          ]
+        ],
+        "steps": [
+          {
+            "node": "Client",
+            "caption": "The client attempts a direct connection.",
+            "tone": "info",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_09_1",
+              "match": "syn"
+            }
+          },
+          {
+            "node": "R1",
+            "caption": "The first router has no route to the backend.",
+            "tone": "rejected",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_09_1",
+              "match": "unreachable"
+            }
+          },
+          {
+            "node": "Client",
+            "caption": "The router returns an ICMP destination-unreachable message.",
+            "tone": "info",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_09_1",
+              "match": "unreachable"
+            }
+          }
+        ],
+        "sources": [
+          "frames_09_1",
+          "frames_09_2",
+          "frames_09_3",
+          "frames_09_4"
+        ]
+      },
+      "ban": {
+        "title": "Too many requests, then a ban",
+        "badge": "Illustration",
+        "nodes": [
+          "Client",
+          "R1",
+          "R2",
+          "Gateway",
+          "Backend"
+        ],
+        "links": [
+          [
+            "Client",
+            "R1"
+          ],
+          [
+            "R1",
+            "R2"
+          ],
+          [
+            "R2",
+            "Gateway"
+          ],
+          [
+            "Gateway",
+            "Backend"
+          ]
+        ],
+        "steps": [
+          {
+            "node": "Client",
+            "caption": "The client begins sending a burst.",
+            "tone": "info",
+            "duration": 1250,
+            "gauge": "Available",
+            "bind": [
+              "control_thresholds",
+              "bucket_capacity"
+            ]
+          },
+          {
+            "node": "Gateway",
+            "caption": "Each request consumes a token.",
+            "tone": "info",
+            "duration": 1250,
+            "gauge": "Falling"
+          },
+          {
+            "node": "Gateway",
+            "caption": "The bucket empties. The gateway responds with a rate-limit status and a Retry-After header.",
+            "tone": "limited",
+            "duration": 1250,
+            "gauge": "Empty"
+          },
+          {
+            "node": "Gateway",
+            "caption": "Repeated violations raise the risk score.",
+            "tone": "info",
+            "duration": 1250,
+            "bind": [
+              "control_thresholds",
+              "ban_threshold"
+            ]
+          },
+          {
+            "node": "Gateway",
+            "caption": "The client is temporarily banned.",
+            "tone": "rejected",
+            "duration": 1250,
+            "bind": [
+              "control_thresholds",
+              "ban_base_seconds"
+            ]
+          },
+          {
+            "node": "Gateway",
+            "caption": "The ban expires and the client returns at its probation score.",
+            "tone": "info",
+            "duration": 1250,
+            "bind": [
+              "control_thresholds",
+              "probation_score"
+            ]
+          },
+          {
+            "node": "Backend",
+            "caption": "A valid request can pass again.",
+            "tone": "allowed",
+            "duration": 1250
+          }
+        ],
+        "sources": [
+          "control_thresholds"
+        ]
+      },
+      "loss": {
+        "title": "What packet loss does",
+        "badge": "Illustration",
+        "nodes": [
+          "Client",
+          "R1",
+          "R2",
+          "Gateway",
+          "Backend"
+        ],
+        "links": [
+          [
+            "Client",
+            "R1"
+          ],
+          [
+            "R1",
+            "R2"
+          ],
+          [
+            "R2",
+            "Gateway"
+          ],
+          [
+            "Gateway",
+            "Backend"
+          ]
+        ],
+        "steps": [
+          {
+            "node": "Client",
+            "caption": "The client starts a request.",
+            "tone": "info",
+            "duration": 1250
+          },
+          {
+            "node": "R1",
+            "caption": "A packet leaves the first router.",
+            "tone": "info",
+            "duration": 1250
+          },
+          {
+            "node": "R2",
+            "caption": "A packet is lost on the link between the routers.",
+            "tone": "dropped",
+            "duration": 1250
+          },
+          {
+            "node": "R1",
+            "caption": "TCP waits for a response before retransmitting.",
+            "tone": "info",
+            "duration": 1250,
+            "gauge": "Waiting for timeout"
+          },
+          {
+            "node": "R2",
+            "caption": "TCP sends a fresh copy of the missing packet.",
+            "tone": "allowed",
+            "duration": 1250
+          },
+          {
+            "node": "Backend",
+            "caption": "The recovered request completes after extra delay.",
+            "tone": "allowed",
+            "duration": 1250
+          }
+        ],
+        "sources": [
+          "summary",
+          "runs"
+        ]
+      },
+      "architecture": {
+        "title": "A request across the lab",
+        "badge": "Illustration",
+        "nodes": [
+          "Client",
+          "R1",
+          "R2",
+          "Gateway",
+          "Backend"
+        ],
+        "links": [
+          [
+            "Client",
+            "R1"
+          ],
+          [
+            "R1",
+            "R2"
+          ],
+          [
+            "R2",
+            "Gateway"
+          ],
+          [
+            "Gateway",
+            "Backend"
+          ]
+        ],
+        "steps": [
+          {
+            "node": "Client",
+            "caption": "The client starts a request.",
+            "tone": "info",
+            "duration": 1250
+          },
+          {
+            "node": "R1",
+            "caption": "The first router passes it on.",
+            "tone": "info",
+            "duration": 1250
+          },
+          {
+            "node": "R2",
+            "caption": "The second router delivers it to the gateway.",
+            "tone": "info",
+            "duration": 1250
+          },
+          {
+            "node": "Gateway",
+            "caption": "SentinelGate checks the request.",
+            "tone": "info",
+            "duration": 1250
+          },
+          {
+            "node": "Backend",
+            "caption": "The backend receives the accepted request.",
+            "tone": "allowed",
+            "duration": 1250
+          }
+        ],
+        "sources": []
+      },
+      "pipeline": {
+        "title": "One request, five checks",
+        "badge": "Illustration",
+        "nodes": [
+          "Client",
+          "R1",
+          "R2",
+          "Gateway",
+          "Backend"
+        ],
+        "links": [
+          [
+            "Client",
+            "R1"
+          ],
+          [
+            "R1",
+            "R2"
+          ],
+          [
+            "R2",
+            "Gateway"
+          ],
+          [
+            "Gateway",
+            "Backend"
+          ]
+        ],
+        "steps": [
+          {
+            "node": "Gateway",
+            "caption": "Check whether the client is temporarily banned.",
+            "tone": "allowed",
+            "duration": 1250,
+            "check": 0
+          },
+          {
+            "node": "Gateway",
+            "caption": "Apply the request-rate limit before doing more work.",
+            "tone": "allowed",
+            "duration": 1250,
+            "check": 1
+          },
+          {
+            "node": "Gateway",
+            "caption": "Validate the request structure before checking credentials.",
+            "tone": "allowed",
+            "duration": 1250,
+            "check": 2
+          },
+          {
+            "node": "Gateway",
+            "caption": "Check the token and permissions before talking to the server.",
+            "tone": "allowed",
+            "duration": 1250,
+            "check": 3
+          },
+          {
+            "node": "Gateway",
+            "caption": "Forward the request only after it passes the earlier checks.",
+            "tone": "allowed",
+            "duration": 1250,
+            "check": 4
+          }
+        ],
+        "sources": [
+          "control_thresholds"
+        ]
+      },
+      "reject-03": {
+        "title": "Blocked at the gateway",
+        "badge": "Replay of recorded capture",
+        "nodes": [
+          "Client",
+          "R1",
+          "R2",
+          "Gateway",
+          "Backend"
+        ],
+        "links": [
+          [
+            "Client",
+            "R1"
+          ],
+          [
+            "R1",
+            "R2"
+          ],
+          [
+            "R2",
+            "Gateway"
+          ],
+          [
+            "Gateway",
+            "Backend"
+          ]
+        ],
+        "steps": [
+          {
+            "node": "Client",
+            "caption": "The client sends a request.",
+            "tone": "info",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_03_1",
+              "match": "method"
+            }
+          },
+          {
+            "node": "R1",
+            "caption": "The first router forwards it.",
+            "tone": "info",
+            "duration": 1250
+          },
+          {
+            "node": "R2",
+            "caption": "The second router forwards it to SentinelGate.",
+            "tone": "info",
+            "duration": 1250
+          },
+          {
+            "node": "Gateway",
+            "caption": "The token or its permissions fail the gateway check.",
+            "tone": "rejected",
+            "duration": 1250,
+            "bind": [
+              "reason_03"
+            ],
+            "checkLabel": "Token and permissions",
+            "frame": {
+              "key": "frames_03_3",
+              "match": "method"
+            }
+          },
+          {
+            "node": "Client",
+            "caption": "The gateway returns the rejection. The backend capture shows no request.",
+            "tone": "rejected",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_03_1",
+              "match": "status"
+            }
+          }
+        ],
+        "sources": [
+          "frames_03_1",
+          "frames_03_3",
+          "frames_03_4",
+          "reason_03"
+        ]
+      },
+      "reject-04": {
+        "title": "Blocked at the gateway",
+        "badge": "Replay of recorded capture",
+        "nodes": [
+          "Client",
+          "R1",
+          "R2",
+          "Gateway",
+          "Backend"
+        ],
+        "links": [
+          [
+            "Client",
+            "R1"
+          ],
+          [
+            "R1",
+            "R2"
+          ],
+          [
+            "R2",
+            "Gateway"
+          ],
+          [
+            "Gateway",
+            "Backend"
+          ]
+        ],
+        "steps": [
+          {
+            "node": "Client",
+            "caption": "The client sends a request.",
+            "tone": "info",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_04_1",
+              "match": "method"
+            }
+          },
+          {
+            "node": "R1",
+            "caption": "The first router forwards it.",
+            "tone": "info",
+            "duration": 1250
+          },
+          {
+            "node": "R2",
+            "caption": "The second router forwards it to SentinelGate.",
+            "tone": "info",
+            "duration": 1250
+          },
+          {
+            "node": "Gateway",
+            "caption": "The token or its permissions fail the gateway check.",
+            "tone": "rejected",
+            "duration": 1250,
+            "bind": [
+              "reason_04"
+            ],
+            "checkLabel": "Token and permissions",
+            "frame": {
+              "key": "frames_04_3",
+              "match": "method"
+            }
+          },
+          {
+            "node": "Client",
+            "caption": "The gateway returns the rejection. The backend capture shows no request.",
+            "tone": "rejected",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_04_1",
+              "match": "status"
+            }
+          }
+        ],
+        "sources": [
+          "frames_04_1",
+          "frames_04_3",
+          "frames_04_4",
+          "reason_04"
+        ]
+      },
+      "reject-05": {
+        "title": "Blocked at the gateway",
+        "badge": "Replay of recorded capture",
+        "nodes": [
+          "Client",
+          "R1",
+          "R2",
+          "Gateway",
+          "Backend"
+        ],
+        "links": [
+          [
+            "Client",
+            "R1"
+          ],
+          [
+            "R1",
+            "R2"
+          ],
+          [
+            "R2",
+            "Gateway"
+          ],
+          [
+            "Gateway",
+            "Backend"
+          ]
+        ],
+        "steps": [
+          {
+            "node": "Client",
+            "caption": "The client sends a request.",
+            "tone": "info",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_05_1",
+              "match": "method"
+            }
+          },
+          {
+            "node": "R1",
+            "caption": "The first router forwards it.",
+            "tone": "info",
+            "duration": 1250
+          },
+          {
+            "node": "R2",
+            "caption": "The second router forwards it to SentinelGate.",
+            "tone": "info",
+            "duration": 1250
+          },
+          {
+            "node": "Gateway",
+            "caption": "The token or its permissions fail the gateway check.",
+            "tone": "rejected",
+            "duration": 1250,
+            "bind": [
+              "reason_05"
+            ],
+            "checkLabel": "Token and permissions",
+            "frame": {
+              "key": "frames_05_3",
+              "match": "method"
+            }
+          },
+          {
+            "node": "Client",
+            "caption": "The gateway returns the rejection. The backend capture shows no request.",
+            "tone": "rejected",
+            "duration": 1250,
+            "frame": {
+              "key": "frames_05_1",
+              "match": "status"
+            }
+          }
+        ],
+        "sources": [
+          "frames_05_1",
+          "frames_05_3",
+          "frames_05_4",
+          "reason_05"
+        ]
+      }
+    }
+  }
+}

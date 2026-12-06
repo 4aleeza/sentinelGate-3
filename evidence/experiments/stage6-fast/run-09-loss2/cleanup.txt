@@ -1,0 +1,15 @@
+Mon Nov 23 18:52:23 UTC 2026
+COMMAND: bash -e -c $'\n    ip netns list; ip -o link show; ip -o addr show; tc -s qdisc show; ps -eo pid,comm\n    [[ -z $(ip netns list) ]]\n    [[ -z $(ip -o link show | grep -vE "^[0-9]+: lo:") ]]\n    [[ -z $(ip -o addr show | grep -vE "^[0-9]+: lo[[:space:]]+inet(6)? (127\\.0\\.0\\.1/8|::1/128) ") ]]\n    [[ -z $(tc qdisc show | grep "^qdisc " | grep -v "qdisc noqueue .* dev lo ") ]]\n    [[ -z $(pgrep -x "dumpcap|tshark|tcpdump") ]]\n  '
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+1: lo    inet6 ::1/128 scope host \       valid_lft forever preferred_lft forever
+qdisc noqueue 0: dev lo root refcnt 2 
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+    PID COMMAND
+      1 bash
+     11 bash
+     17 bash
+   1047 bash
+   1530 bash
+   1535 ps

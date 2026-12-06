@@ -1,0 +1,6 @@
+Mon Nov 23 18:52:24 UTC 2026
+COMMAND: bash scripts/stage6_block.sh 3 6306 10 115 1795460320 deadline-aware
+COMMAND: python - 6306 (seeded shuffle of baseline, loss2, loss5)
+loss5
+loss2
+baseline

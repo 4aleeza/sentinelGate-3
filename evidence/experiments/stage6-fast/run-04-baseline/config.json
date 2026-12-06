@@ -1,0 +1,12 @@
+{
+  "condition": "baseline",
+  "configured_loss_percent": 0,
+  "interface": "sg-r11",
+  "direction": "R1 egress toward R2, client to gateway",
+  "netem_command": "ip netns exec sg-r1 tc qdisc add dev sg-r11 root netem loss 0%",
+  "netem_seed": "unsupported",
+  "netem_seed_error": "What is \"seed\"?",
+  "offload": "unavailable",
+  "offload_error": "exec of \"ethtool\" failed: No such file or directory",
+  "utc": "Mon Nov 23 18:41:17 UTC 2026"
+}

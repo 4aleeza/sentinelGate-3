@@ -1,0 +1,3 @@
+run_id,condition,sequence,utc_start,monotonic_start_ns,monotonic_end_ns,request_id,outcome,http_status,total_ms,connect_ms,ttfb_ms,response_bytes,error
+smoke,baseline,1,2026-11-23T18:27:23.895978+00:00,47807120968272,47812547363709,smoke-0001,success,200,5426.395437,1.934,142.398,8375,
+smoke,baseline,2,2026-11-23T18:27:29.326489+00:00,47812554970463,47817664866596,smoke-0002,success,200,5109.896133,0.88,60.142,8375,

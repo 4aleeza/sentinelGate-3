@@ -1,0 +1,4 @@
++ date -u
+Mon Nov 23 18:26:51 UTC 2026
++ cat
++ python -m py_compile scripts/stage6_workload.py

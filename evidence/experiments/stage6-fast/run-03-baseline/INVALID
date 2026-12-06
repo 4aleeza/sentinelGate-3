@@ -1,0 +1,3 @@
+Mon Nov 23 18:40:34 UTC 2026
+COMMAND: bash scripts/stage6_run.sh baseline 03
+exit=1 wall_seconds=1

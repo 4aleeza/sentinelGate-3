@@ -1,0 +1,80 @@
+Mon Nov 23 18:40:33 UTC 2026
++ set +x
++ trap finish EXIT
++ trap 'exit 130' INT TERM
++ topology=1
++ record topology.txt bash scripts/topo_up.sh
++ local file=topology.txt
++ shift
++ date -u
++ printf COMMAND:
++ printf ' %q' bash scripts/topo_up.sh
++ printf '\n'
++ bash scripts/topo_up.sh
++ record address.txt bash scripts/sg-stage6-address.sh up
++ local file=address.txt
++ shift
++ date -u
++ printf COMMAND:
++ printf ' %q' bash scripts/sg-stage6-address.sh up
++ printf '\n'
++ bash scripts/sg-stage6-address.sh up
++ record netem_apply.txt bash scripts/sg-stage6-netem.sh apply 0
++ local file=netem_apply.txt
++ shift
++ date -u
++ printf COMMAND:
++ printf ' %q' bash scripts/sg-stage6-netem.sh apply 0
++ printf '\n'
++ bash scripts/sg-stage6-netem.sh apply 0
++ qdisc=1
++ record qdisc_before.txt ip netns exec sg-r1 tc -s qdisc show dev sg-r11
++ local file=qdisc_before.txt
++ shift
++ date -u
++ printf COMMAND:
++ printf ' %q' ip netns exec sg-r1 tc -s qdisc show dev sg-r11
++ printf '\n'
++ ip netns exec sg-r1 tc -s qdisc show dev sg-r11
++ grep -q 'qdisc netem ' evidence/experiments/stage6-fast/run-03-baseline/qdisc_before.txt
++ grep -q 'Sent 0 bytes 0 pkt (dropped 0,' evidence/experiments/stage6-fast/run-03-baseline/qdisc_before.txt
++ finish
++ local status=1
++ trap - EXIT
++ set +e
++ [[ -n 1 ]]
++ [[ -n 1 ]]
++ bash scripts/sg-stage6-netem.sh remove
++ [[ -n '' ]]
++ bash scripts/sg-stage6-address.sh down
++ bash scripts/topo_down.sh
++ record cleanup.txt bash -e -c '
+    ip netns list; ip -o link show; ip -o addr show; tc -s qdisc show; ps -eo pid,comm
+    [[ -z $(ip netns list) ]]
+    ! ip -o link show | grep -vE "^[0-9]+: lo:"
+    ! ip -o addr show | grep -vE "^[0-9]+: lo[[:space:]]+inet(6)? (127\.0\.0\.1/8|::1/128) "
+    ! tc qdisc show | grep -v "qdisc noqueue .* dev lo "
+    ! pgrep -x "dumpcap|tshark|tcpdump"
+  '
++ local file=cleanup.txt
++ shift
++ date -u
++ printf COMMAND:
++ printf ' %q' bash -e -c '
+    ip netns list; ip -o link show; ip -o addr show; tc -s qdisc show; ps -eo pid,comm
+    [[ -z $(ip netns list) ]]
+    ! ip -o link show | grep -vE "^[0-9]+: lo:"
+    ! ip -o addr show | grep -vE "^[0-9]+: lo[[:space:]]+inet(6)? (127\.0\.0\.1/8|::1/128) "
+    ! tc qdisc show | grep -v "qdisc noqueue .* dev lo "
+    ! pgrep -x "dumpcap|tshark|tcpdump"
+  '
++ printf '\n'
++ bash -e -c '
+    ip netns list; ip -o link show; ip -o addr show; tc -s qdisc show; ps -eo pid,comm
+    [[ -z $(ip netns list) ]]
+    ! ip -o link show | grep -vE "^[0-9]+: lo:"
+    ! ip -o addr show | grep -vE "^[0-9]+: lo[[:space:]]+inet(6)? (127\.0\.0\.1/8|::1/128) "
+    ! tc qdisc show | grep -v "qdisc noqueue .* dev lo "
+    ! pgrep -x "dumpcap|tshark|tcpdump"
+  '
++ set +x

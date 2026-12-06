@@ -1,0 +1,194 @@
+Mon Nov 23 18:32:37 UTC 2026
++ set +x
++ trap finish EXIT
++ trap 'exit 130' INT TERM
++ record topology.txt bash scripts/topo_up.sh
++ local file=topology.txt
++ shift
++ date -u
++ printf COMMAND:
++ printf ' %q' bash scripts/topo_up.sh
++ printf '\n'
++ bash scripts/topo_up.sh
++ topology=1
++ record address.txt bash scripts/sg-stage6-address.sh up
++ local file=address.txt
++ shift
++ date -u
++ printf COMMAND:
++ printf ' %q' bash scripts/sg-stage6-address.sh up
++ printf '\n'
++ bash scripts/sg-stage6-address.sh up
++ record netem_apply.txt bash scripts/sg-stage6-netem.sh apply 0
++ local file=netem_apply.txt
++ shift
++ date -u
++ printf COMMAND:
++ printf ' %q' bash scripts/sg-stage6-netem.sh apply 0
++ printf '\n'
++ bash scripts/sg-stage6-netem.sh apply 0
++ qdisc=1
++ record qdisc_before.txt ip netns exec sg-r1 tc -s qdisc show dev sg-r11
++ local file=qdisc_before.txt
++ shift
++ date -u
++ printf COMMAND:
++ printf ' %q' ip netns exec sg-r1 tc -s qdisc show dev sg-r11
++ printf '\n'
++ ip netns exec sg-r1 tc -s qdisc show dev sg-r11
++ grep -q 'qdisc netem ' evidence/experiments/stage6-fast/run-01-baseline/qdisc_before.txt
++ grep -q 'Sent 0 bytes 0 pkt (dropped 0,' evidence/experiments/stage6-fast/run-01-baseline/qdisc_before.txt
++ ((  loss  ))
++ grep -q 'loss ' evidence/experiments/stage6-fast/run-01-baseline/qdisc_before.txt
++ python - baseline 0 evidence/experiments/stage6-fast/run-01-baseline
++ capture sg-client sg-c0 P1
++ local ns=sg-client iface=sg-c0 name=P1
++ cmd=('ip' 'netns' 'exec' 'sg-client' 'dumpcap' '-i' 'sg-c0' '-s' '96' '-f' 'host 10.10.1.200 and tcp port 8000' '-w' 'evidence/experiments/stage6-fast/run-01-baseline/P1.pcapng')
++ local cmd
++ date -u
++ printf COMMAND:
++ printf ' %q' ip netns exec sg-client dumpcap -i sg-c0 -s 96 -f 'host 10.10.1.200 and tcp port 8000' -w evidence/experiments/stage6-fast/run-01-baseline/P1.pcapng
++ printf '\n'
++ p1=104
++ ip netns exec sg-client dumpcap -i sg-c0 -s 96 -f 'host 10.10.1.200 and tcp port 8000' -w evidence/experiments/stage6-fast/run-01-baseline/P1.pcapng
++ capture sg-r2 sg-r20 P2
++ local ns=sg-r2 iface=sg-r20 name=P2
++ cmd=('ip' 'netns' 'exec' 'sg-r2' 'dumpcap' '-i' 'sg-r20' '-s' '96' '-f' 'host 10.10.1.200 and tcp port 8000' '-w' 'evidence/experiments/stage6-fast/run-01-baseline/P2.pcapng')
++ local cmd
++ date -u
++ printf COMMAND:
++ printf ' %q' ip netns exec sg-r2 dumpcap -i sg-r20 -s 96 -f 'host 10.10.1.200 and tcp port 8000' -w evidence/experiments/stage6-fast/run-01-baseline/P2.pcapng
++ printf '\n'
++ p2=106
++ ip netns exec sg-r2 dumpcap -i sg-r20 -s 96 -f 'host 10.10.1.200 and tcp port 8000' -w evidence/experiments/stage6-fast/run-01-baseline/P2.pcapng
++ for name in P1 P2
++ (( i=0 ))
++ (( i<50 ))
++ grep -q File: evidence/experiments/stage6-fast/run-01-baseline/P1.txt
++ sleep .1
++ (( i++ ))
++ (( i<50 ))
++ grep -q File: evidence/experiments/stage6-fast/run-01-baseline/P1.txt
++ sleep .1
++ (( i++ ))
++ (( i<50 ))
++ grep -q File: evidence/experiments/stage6-fast/run-01-baseline/P1.txt
++ break
++ ((  i < 50  ))
++ for name in P1 P2
++ (( i=0 ))
++ (( i<50 ))
++ grep -q File: evidence/experiments/stage6-fast/run-01-baseline/P2.txt
++ break
++ ((  i < 50  ))
++ start sg-backend backend.app:app 10.10.4.10 9000 backend
++ local ns=sg-backend module=backend.app:app host=10.10.4.10 port=9000 name=backend
++ cmd=('ip' 'netns' 'exec' 'sg-backend' '/opt/venv/bin/uvicorn' 'backend.app:app' '--host' '10.10.4.10' '--port' '9000' '--no-proxy-headers' '--workers' '1')
++ local cmd
++ date -u
++ printf COMMAND:
++ printf ' %q' ip netns exec sg-backend /opt/venv/bin/uvicorn backend.app:app --host 10.10.4.10 --port 9000 --no-proxy-headers --workers 1
++ printf '\n'
++ backend=114
++ ip netns exec sg-backend /opt/venv/bin/uvicorn backend.app:app --host 10.10.4.10 --port 9000 --no-proxy-headers --workers 1
++ start sg-gateway gateway.app:app 10.10.3.10 8000 gateway
++ local ns=sg-gateway module=gateway.app:app host=10.10.3.10 port=8000 name=gateway
++ cmd=('ip' 'netns' 'exec' 'sg-gateway' '/opt/venv/bin/uvicorn' 'gateway.app:app' '--host' '10.10.3.10' '--port' '8000' '--no-proxy-headers' '--workers' '1')
++ local cmd
++ date -u
++ printf COMMAND:
++ printf ' %q' ip netns exec sg-gateway /opt/venv/bin/uvicorn gateway.app:app --host 10.10.3.10 --port 8000 --no-proxy-headers --workers 1
++ printf '\n'
++ gateway=116
++ ip netns exec sg-gateway /opt/venv/bin/uvicorn gateway.app:app --host 10.10.3.10 --port 8000 --no-proxy-headers --workers 1
++ (( i=0 ))
++ (( i<50 ))
++ health
++ ip netns exec sg-backend curl -fsS --max-time 2 http://10.10.4.10:9000/health
++ ip netns exec sg-gateway curl -fsS --max-time 2 http://10.10.3.10:8000/health
++ sleep .2
++ (( i++ ))
++ (( i<50 ))
++ health
++ ip netns exec sg-backend curl -fsS --max-time 2 http://10.10.4.10:9000/health
++ ip netns exec sg-gateway curl -fsS --max-time 2 http://10.10.3.10:8000/health
++ sleep .2
++ (( i++ ))
++ (( i<50 ))
++ health
++ ip netns exec sg-backend curl -fsS --max-time 2 http://10.10.4.10:9000/health
++ ip netns exec sg-gateway curl -fsS --max-time 2 http://10.10.3.10:8000/health
++ sleep .2
++ (( i++ ))
++ (( i<50 ))
++ health
++ ip netns exec sg-backend curl -fsS --max-time 2 http://10.10.4.10:9000/health
++ ip netns exec sg-gateway curl -fsS --max-time 2 http://10.10.3.10:8000/health
++ sleep .2
++ (( i++ ))
++ (( i<50 ))
++ health
++ ip netns exec sg-backend curl -fsS --max-time 2 http://10.10.4.10:9000/health
++ ip netns exec sg-gateway curl -fsS --max-time 2 http://10.10.3.10:8000/health
++ break
++ ((  i < 50  ))
++ record monitor_before.txt monitor
++ local file=monitor_before.txt
++ shift
++ date -u
++ printf COMMAND:
++ printf ' %q' monitor
++ printf '\n'
++ monitor
++ ip netns exec sg-gateway python -c 'import os, sys, urllib.request; sys.path.insert(0,"scripts"); from mint_token import mint; token=mint("monitor",os.environ["SENTINELGATE_JWT_SECRET"]); print(urllib.request.urlopen(urllib.request.Request("http://10.10.3.10:8000/monitor/summary",headers={"Authorization":"Bearer "+token}),timeout=5).read().decode())'
++ for ns in sg-client sg-gateway
++ record sg-client-nstat-before.txt ip netns exec sg-client nstat -asz TcpRetransSegs TcpExtTCPTimeouts
++ local file=sg-client-nstat-before.txt
++ shift
++ date -u
++ printf COMMAND:
++ printf ' %q' ip netns exec sg-client nstat -asz TcpRetransSegs TcpExtTCPTimeouts
++ printf '\n'
++ ip netns exec sg-client nstat -asz TcpRetransSegs TcpExtTCPTimeouts
++ for ns in sg-client sg-gateway
++ record sg-gateway-nstat-before.txt ip netns exec sg-gateway nstat -asz TcpRetransSegs TcpExtTCPTimeouts
++ local file=sg-gateway-nstat-before.txt
++ shift
++ date -u
++ printf COMMAND:
++ printf ' %q' ip netns exec sg-gateway nstat -asz TcpRetransSegs TcpExtTCPTimeouts
++ printf '\n'
++ ip netns exec sg-gateway nstat -asz TcpRetransSegs TcpExtTCPTimeouts
++ ip netns exec sg-client python scripts/stage6_workload.py run-01-baseline baseline evidence/experiments/stage6-fast/run-01-baseline/raw_requests.csv
+++ exit 130
++ finish
++ local status=130
++ trap - EXIT
++ set +e
++ for pid in ${p1:-} ${p2:-}
++ kill -INT 104
++ wait 104
++ for pid in ${p1:-} ${p2:-}
++ kill -INT 106
++ wait 106
++ for pid in ${gateway:-} ${backend:-}
++ kill 116
++ wait 116
++ for pid in ${gateway:-} ${backend:-}
++ kill 114
++ wait 114
++ [[ -n 1 ]]
++ [[ -n 1 ]]
++ bash scripts/sg-stage6-netem.sh remove
++ bash scripts/sg-stage6-address.sh down
++ bash scripts/topo_down.sh
++ status=1
++ record cleanup.txt bash -c 'ip netns list; ip -o link show; ip -o addr show; tc -s qdisc show; ps -eo pid,comm'
++ local file=cleanup.txt
++ shift
++ date -u
++ printf COMMAND:
++ printf ' %q' bash -c 'ip netns list; ip -o link show; ip -o addr show; tc -s qdisc show; ps -eo pid,comm'
++ printf '\n'
++ bash -c 'ip netns list; ip -o link show; ip -o addr show; tc -s qdisc show; ps -eo pid,comm'
++ set +x

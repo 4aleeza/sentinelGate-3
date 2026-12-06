@@ -1,0 +1,64 @@
+Mon Nov 23 18:47:48 UTC 2026
+COMMAND: ip netns exec sg-backend /opt/venv/bin/uvicorn backend.app:app --host 10.10.4.10 --port 9000 --no-proxy-headers --workers 1
+INFO:     Started server process [320]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://10.10.4.10:9000 (Press CTRL+C to quit)
+{"request_id": null, "peer": "10.10.4.10", "method": "GET", "path": "/health", "status": 200, "duration_ms": 0.563602996408008}
+INFO:     10.10.4.10:47552 - "GET /health HTTP/1.1" 200 OK
+{"request_id": null, "peer": "10.10.4.10", "method": "GET", "path": "/health", "status": 200, "duration_ms": 1.2633299993467517}
+INFO:     10.10.4.10:47568 - "GET /health HTTP/1.1" 200 OK
+{"request_id": "2d8c2ea927854699aa19fb9d59e81a6c", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 0.46608500269940123}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "08006ca35d7747749b0913aeddb71d05", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 0.35276400012662634}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "4545f04aeec44f1ca52fb3f12ee39846", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 0.34676300128921866}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "bcd240a129954cbbbca808988ebf5fee", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 0.34506300289649516}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "3f1ac678a95d4760b7b67c7659269841", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 0.3301600008853711}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "06741f14a2a94e54a42d75ff004904de", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 1.2049169963574968}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "da10ee2372414b5ea58e3441a9964e9f", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 0.600507999479305}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "b22edb6a123b431d9b575f56ddb430ea", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 0.3426609982852824}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "a9bba4bbfee44879b1ec24fcd26f3b31", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 0.6691210001008585}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "3df845a1d4894562ae0645add3f1cea9", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 0.7596370051032864}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "4c0449be91dd4dd3841a21542bf7822b", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 0.5225940039963461}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "d5f031d370f9464fa37605c80aab039d", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 0.35146300069754943}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "311d82a6801b4d8cbce21610c1fc2929", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 0.4016719976789318}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "fd5ce54b35c34a80aacebb0683852cda", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 1.1944149955525063}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "293141984a5c4304813c87c2dcb48242", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 1.8327300058444962}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "536e589295e74ea498725b94747e88ea", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 1.7781200003810227}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "5aa2da743ef84438a8573b48e7680242", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 1.0078819977934472}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "73282590843f41d6a4c28c6db2fae1fa", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 0.6691199960187078}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "334c72c3f9ba45b79c47dd3bb16c8a42", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 0.6119110039435327}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "2d0aa9e82cc6487f8ab79e86fea0ace3", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 0.6791220002924092}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "f2ab33c070124e778c85d7c335011976", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 0.4921889994875528}
+INFO:     10.10.4.1:37793 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "670bcd096c09444cac2b90b69b8f40d0", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 0.4324789988459088}
+INFO:     10.10.4.1:35243 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "0eb1cc4bec2148e9b7d9710fee8aa2f6", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 0.32225700124399737}
+INFO:     10.10.4.1:52221 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": "6590cc7651e84208aea1eafba0e77f43", "peer": "10.10.4.1", "method": "GET", "path": "/api/info", "status": 200, "duration_ms": 0.5981070062262006}
+INFO:     10.10.4.1:52221 - "GET /api/info HTTP/1.1" 200 OK
+{"request_id": null, "peer": "10.10.4.10", "method": "GET", "path": "/health", "status": 200, "duration_ms": 0.5441969988169149}
+INFO:     10.10.4.10:39374 - "GET /health HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [320]

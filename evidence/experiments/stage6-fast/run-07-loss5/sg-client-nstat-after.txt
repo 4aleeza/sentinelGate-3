@@ -1,0 +1,5 @@
+Mon Nov 23 18:47:46 UTC 2026
+COMMAND: ip netns exec sg-client nstat -asz TcpRetransSegs TcpExtTCPTimeouts
+#kernel
+TcpRetransSegs                  23                 0.0
+TcpExtTCPTimeouts               5                  0.0

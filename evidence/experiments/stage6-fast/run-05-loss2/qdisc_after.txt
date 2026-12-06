@@ -1,0 +1,5 @@
+Mon Nov 23 18:43:56 UTC 2026
+COMMAND: ip netns exec sg-r1 tc -s qdisc show dev sg-r11
+qdisc netem 800e: root refcnt 9 limit 1000 loss 2%
+ Sent 952680 bytes 1294 pkt (dropped 14, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0

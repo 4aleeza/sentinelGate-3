@@ -1,0 +1,216 @@
+Mon Nov 23 18:50:43 UTC 2026
+COMMAND: ip netns exec sg-backend /opt/venv/bin/uvicorn backend.app:app --host 10.10.4.10 --port 9000 --no-proxy-headers --workers 1
+INFO:     Started server process [1150]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://10.10.4.10:9000 (Press CTRL+C to quit)
+{"request_id": null, "peer": "10.10.4.10", "method": "GET", "path": "/health", "status": 200, "duration_ms": 0.5159930005902424}
+INFO:     10.10.4.10:47508 - "GET /health HTTP/1.1" 200 OK
+{"request_id": null, "peer": "10.10.4.10", "method": "GET", "path": "/health", "status": 200, "duration_ms": 0.9476709965383634}
+INFO:     10.10.4.10:47510 - "GET /health HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0001", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.1428060024627484}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0002", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 0.903063002624549}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0003", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.6965059985523112}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0004", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.2460860020364635}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0005", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 4.340284001955297}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0006", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.4265189970028587}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0007", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 5.168532996322028}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0008", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.1391660013468936}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0009", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.866398001264315}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0010", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.97213600424584}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0011", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.7327930001774803}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0012", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.8727190001518466}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0013", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.7134900010423735}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0014", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.9081450009252876}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0015", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 8.79694300238043}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0016", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 0.6676170014543459}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0017", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.254470997489989}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0018", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.3342850001645274}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0019", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 4.630611998436507}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0020", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.409098004340194}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0021", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.757407997502014}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0022", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.8688029997283593}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0023", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.5983310008305125}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0024", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.5796519985306077}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0025", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.665667998371646}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0026", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.6287859980366193}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0027", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.272574002039619}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0028", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.1204469996737316}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0029", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.6766940025263466}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0030", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 4.118122000363655}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0031", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.532044003601186}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0032", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.266322004084941}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0033", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.6676439995062537}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0034", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.7147519979043864}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0035", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.363815001444891}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0036", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.8838820037199184}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0037", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.849975000775885}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0038", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.92058800207451}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0039", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.729678999457974}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0040", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.417248000507243}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0041", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.6718929982744157}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0042", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.637063000292983}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0043", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.9487179999705404}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0044", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.586529004678596}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0045", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.875904996471945}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0046", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.8066929953638464}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0047", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.1930410041240975}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0048", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 4.2408180015627295}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0049", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.8774870006600395}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0050", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.8159459945745766}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0051", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.1055260042194277}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0052", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.4746500019100495}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0053", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.7809710009023547}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0054", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 4.063988002599217}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0055", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 4.00457700015977}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0056", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.000507000251673}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0057", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.514393996738363}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0058", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.199241000402253}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0059", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.9839739984017797}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0060", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.4852509993943386}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0061", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.8790869982913136}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0062", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 0.8183379977708682}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0063", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 0.9439599962206557}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0064", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.5027539993752725}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0065", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.1864390039118007}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0066", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 4.217713998514228}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0067", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.968532997125294}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0068", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.397074993699789}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0069", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.279254997323733}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0070", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 4.703895996499341}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0071", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.03911399532808}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0072", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.1783379963599145}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0073", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.081421004026197}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0074", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.7743380016763695}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0075", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.3161660030600615}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0076", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.401182999368757}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0077", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.559115000825841}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0078", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.697042000363581}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0079", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.1943409994710237}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0080", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.1558339978801087}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0081", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 5.033110996009782}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0082", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.9278890035348013}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0083", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.1390299953054637}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0084", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.8402709978981875}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0085", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.656133998243604}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0086", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.1689360039308667}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0087", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.9906999989179894}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0088", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.707342998997774}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0089", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.7544539954978973}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0090", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.9631950019393116}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0091", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 4.902383996522985}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0092", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 4.3185670001548715}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0093", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.098921002470888}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0094", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.682238999113906}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0095", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.8934809961356223}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0096", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.8839780022972263}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0097", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 1.7623539970372804}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0098", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.6969419996021315}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0099", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 2.953993003757205}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": "run-09-loss2-0100", "peer": "10.10.4.1", "method": "POST", "path": "/api/echo", "status": 200, "duration_ms": 3.5266080012661405}
+INFO:     10.10.4.1:42535 - "POST /api/echo HTTP/1.1" 200 OK
+{"request_id": null, "peer": "10.10.4.10", "method": "GET", "path": "/health", "status": 200, "duration_ms": 0.35427100374363363}
+INFO:     10.10.4.10:41618 - "GET /health HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [1150]

@@ -1,0 +1,2 @@
+sent,dropped,p1_forward,p2_forward,p1_retrans_data,p1_data,sg-client_TcpRetransSegs,sg-client_TcpExtTCPTimeouts,sg-gateway_TcpRetransSegs,sg-gateway_TcpExtTCPTimeouts
+1288,37,931,894,15,515,27,2,9,1

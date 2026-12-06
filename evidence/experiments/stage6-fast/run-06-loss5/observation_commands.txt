@@ -1,0 +1,7 @@
+COMMAND: date -u
+Mon Nov 23 18:46:50 UTC 2026
+COMMAND: python scripts/stage6_aggregate.py --observe evidence/experiments/stage6-fast/run-06-loss5
+tshark -r evidence/experiments/stage6-fast/run-06-loss5/P1.pcapng -Y 'ip.src == 10.10.1.200 && tcp.dstport == 8000' -T fields -e frame.number
+tshark -r evidence/experiments/stage6-fast/run-06-loss5/P2.pcapng -Y 'ip.src == 10.10.1.200 && tcp.dstport == 8000' -T fields -e frame.number
+tshark -r evidence/experiments/stage6-fast/run-06-loss5/P1.pcapng -Y 'ip.addr == 10.10.1.200 && tcp.port == 8000 && tcp.len > 0 && (tcp.analysis.retransmission || tcp.analysis.fast_retransmission || tcp.analysis.spurious_retransmission)' -T fields -e frame.number
+tshark -r evidence/experiments/stage6-fast/run-06-loss5/P1.pcapng -Y 'ip.addr == 10.10.1.200 && tcp.port == 8000 && tcp.len > 0' -T fields -e frame.number

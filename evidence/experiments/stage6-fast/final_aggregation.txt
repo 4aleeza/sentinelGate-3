@@ -1,0 +1,3 @@
+Mon Nov 23 18:57:34 UTC 2026
+COMMAND: python scripts/stage6_aggregate.py evidence/experiments/stage6-fast
+COMMAND: python scripts/stage6_report.py evidence/experiments/stage6-fast results

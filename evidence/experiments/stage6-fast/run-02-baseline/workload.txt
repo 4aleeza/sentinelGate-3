@@ -1,0 +1,5 @@
+Mon Nov 23 18:38:20 UTC 2026
+COMMAND: ip netns exec sg-client python scripts/stage6_workload.py run-02-baseline baseline evidence/experiments/stage6-fast/run-02-baseline/raw_requests.csv
+Terminated
+Processes still running in sg-client; stop them first.
+2026-11-23T18:40:21Z run-02-baseline INVALID wall_seconds=124 manifest_exit=0

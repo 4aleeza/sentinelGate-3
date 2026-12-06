@@ -1,0 +1,3 @@
+Mon Nov 23 18:47:47 UTC 2026
+COMMAND: health
+{"status":"ok","service":"backend"}{"status":"ok","service":"gateway"}

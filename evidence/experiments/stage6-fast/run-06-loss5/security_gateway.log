@@ -1,0 +1,161 @@
+Mon Nov 23 18:45:41 UTC 2026
+COMMAND: ip netns exec sg-gateway /opt/venv/bin/uvicorn gateway.app:app --host 10.10.3.10 --port 8000 --no-proxy-headers --workers 1
+INFO:     Started server process [832]
+INFO:     Waiting for application startup.
+{"event": "security_config", "config": {"bucket_capacity": 20.0, "bucket_refill_per_second": 0.001, "elevated_factor": 0.5, "elevated_threshold": 40.0, "ban_threshold": 70.0, "score_max": 100.0, "decay_per_second": 0.5, "ban_base_seconds": 10.0, "ban_max_seconds": 240.0, "offence_memory_seconds": 600.0, "probation_score": 30.0, "max_ips": 10000, "idle_seconds": 900.0, "max_token_bytes": 4096, "max_claim_bytes": 256, "max_path_bytes": 256, "max_query_bytes": 512, "max_query_params": 20, "max_headers": 50, "max_header_value_bytes": 2048, "max_body_bytes": 65536, "max_path_pattern_chars": 200, "jwt_leeway_seconds": 5.0, "issuer": "sentinelgate-lab", "audience": "sentinelgate-api", "points_rate_limited": 5.0, "points_missing_token": 5.0, "points_malformed_token": 10.0, "points_expired_token": 5.0, "points_bad_claims": 10.0, "points_insufficient_scope": 5.0, "points_bad_request": 10.0, "points_bad_method": 10.0, "points_bad_path": 10.0, "points_bad_content_type": 10.0, "points_body_too_large": 10.0, "points_suspicious_pattern": 15.0, "points_bad_signature": 20.0, "points_bad_algorithm": 40.0}, "secret": "[redacted]"}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://10.10.3.10:8000 (Press CTRL+C to quit)
+{"timestamp": "2026-11-23T18:45:42.466324+00:00", "request_id": "681e616b9aac442e93c7a82780ee5a18", "client_ip": "10.10.3.10", "method": "GET", "path": "/health", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "681e616b9aac442e93c7a82780ee5a18", "client_ip": "10.10.3.10", "method": "GET", "path": "/health", "status": 200, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.3.10:53348 - "GET /health HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:43.028584+00:00", "request_id": "dd2229bb5f824fd9a8b2e9ab4814c1f8", "client_ip": "10.10.1.11", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "dd2229bb5f824fd9a8b2e9ab4814c1f8", "client_ip": "10.10.1.11", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 14.70614000572823}
+INFO:     10.10.1.11:34921 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:43.237088+00:00", "request_id": "32d1524c88ee419dbcd97455277c3a72", "client_ip": "10.10.1.12", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "missing_token", "status": 401, "score_before": 0.0, "score_after": 5.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "32d1524c88ee419dbcd97455277c3a72", "client_ip": "10.10.1.12", "method": "GET", "path": "/api/info", "status": 401, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.12:46567 - "GET /api/info HTTP/1.1" 401 Unauthorized
+{"timestamp": "2026-11-23T18:45:43.420522+00:00", "request_id": "063bc51b7bcd4e18b010c76a423d794c", "client_ip": "10.10.1.13", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "expired_token", "status": 401, "score_before": 0.0, "score_after": 5.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "063bc51b7bcd4e18b010c76a423d794c", "client_ip": "10.10.1.13", "method": "GET", "path": "/api/info", "status": 401, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.13:55663 - "GET /api/info HTTP/1.1" 401 Unauthorized
+{"timestamp": "2026-11-23T18:45:43.600993+00:00", "request_id": "b6d725ef1c4c4065bccd32f0231edafa", "client_ip": "10.10.1.14", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "bad_signature", "status": 401, "score_before": 0.0, "score_after": 20.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "b6d725ef1c4c4065bccd32f0231edafa", "client_ip": "10.10.1.14", "method": "GET", "path": "/api/info", "status": 401, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.14:37669 - "GET /api/info HTTP/1.1" 401 Unauthorized
+{"timestamp": "2026-11-23T18:45:43.781441+00:00", "request_id": "2fb937391565487db7bd12284575ec36", "client_ip": "10.10.1.15", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "bad_algorithm", "status": 401, "score_before": 0.0, "score_after": 40.0, "tier": "elevated", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "2fb937391565487db7bd12284575ec36", "client_ip": "10.10.1.15", "method": "GET", "path": "/api/info", "status": 401, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.15:42751 - "GET /api/info HTTP/1.1" 401 Unauthorized
+{"timestamp": "2026-11-23T18:45:43.877983+00:00", "request_id": "595eb92e2823484dbecc724f0c512f10", "client_ip": "10.10.1.16", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "bad_claims", "status": 401, "score_before": 0.0, "score_after": 10.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "595eb92e2823484dbecc724f0c512f10", "client_ip": "10.10.1.16", "method": "GET", "path": "/api/info", "status": 401, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.16:45797 - "GET /api/info HTTP/1.1" 401 Unauthorized
+{"timestamp": "2026-11-23T18:45:44.045655+00:00", "request_id": "fd8c5099878f43bf900435bd8e968ad9", "client_ip": "10.10.1.17", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "insufficient_scope", "status": 403, "score_before": 0.0, "score_after": 5.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "fd8c5099878f43bf900435bd8e968ad9", "client_ip": "10.10.1.17", "method": "GET", "path": "/api/info", "status": 403, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.17:52775 - "GET /api/info HTTP/1.1" 403 Forbidden
+{"timestamp": "2026-11-23T18:45:44.251988+00:00", "request_id": "df8b590fbaf24257a343682c2093605c", "client_ip": "10.10.1.18", "method": "GET", "path": "/api/../info", "decision": "reject", "reason": "bad_path", "status": 400, "score_before": 0.0, "score_after": 10.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "df8b590fbaf24257a343682c2093605c", "client_ip": "10.10.1.18", "method": "GET", "path": "/[redacted]", "status": 400, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.18:51881 - "GET /api/../info HTTP/1.1" 400 Bad Request
+{"timestamp": "2026-11-23T18:45:44.869369+00:00", "request_id": "1b1606a0922c447886f59424b823eebc", "client_ip": "10.10.1.19", "method": "POST", "path": "/api/info", "decision": "reject", "reason": "bad_content_type", "status": 415, "score_before": 0.0, "score_after": 10.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "1b1606a0922c447886f59424b823eebc", "client_ip": "10.10.1.19", "method": "POST", "path": "/api/info", "status": 415, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.19:38361 - "POST /api/info HTTP/1.1" 415 Unsupported Media Type
+{"timestamp": "2026-11-23T18:45:45.063697+00:00", "request_id": "04bfcbc2161e47eb9dc8627f5f13b126", "client_ip": "10.10.1.20", "method": "POST", "path": "/api/info", "decision": "reject", "reason": "body_too_large", "status": 413, "score_before": 0.0, "score_after": 10.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "04bfcbc2161e47eb9dc8627f5f13b126", "client_ip": "10.10.1.20", "method": "POST", "path": "/api/info", "status": 413, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.20:59981 - "POST /api/info HTTP/1.1" 413 Request Entity Too Large
+{"timestamp": "2026-11-23T18:45:45.249935+00:00", "request_id": "e6338162dbb44aa589963d4f9f06f067", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "e6338162dbb44aa589963d4f9f06f067", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 8.500272997480351}
+INFO:     10.10.1.21:49553 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:45.450125+00:00", "request_id": "11c7fdb63f6b41088d9544d48e584cbe", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "11c7fdb63f6b41088d9544d48e584cbe", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 11.997677996987477}
+INFO:     10.10.1.21:59087 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:45.820840+00:00", "request_id": "840a5e67cec54b2b9b1dee47443e521e", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "840a5e67cec54b2b9b1dee47443e521e", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 5.434940998384263}
+INFO:     10.10.1.21:35249 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:45.918101+00:00", "request_id": "4a90b7118ad24ec3bf58b40c07ced086", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "4a90b7118ad24ec3bf58b40c07ced086", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 7.005612998909783}
+INFO:     10.10.1.21:48293 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:46.020127+00:00", "request_id": "45f079c709484e93b39b7c7cd096141b", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "45f079c709484e93b39b7c7cd096141b", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 8.784821002336685}
+INFO:     10.10.1.21:57489 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:46.160668+00:00", "request_id": "1042f9ff05784ee5b9a2d0d02ebc17e2", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "1042f9ff05784ee5b9a2d0d02ebc17e2", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 9.087775004445575}
+INFO:     10.10.1.21:37975 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:46.321064+00:00", "request_id": "16c45963f81b4df082dbbfc2e4919abe", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "16c45963f81b4df082dbbfc2e4919abe", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 11.027110005670693}
+INFO:     10.10.1.21:34535 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:46.510986+00:00", "request_id": "4941b75c76f740e0a4b8ebaa0c254de7", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "4941b75c76f740e0a4b8ebaa0c254de7", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 13.172981998650357}
+INFO:     10.10.1.21:53305 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:46.717870+00:00", "request_id": "84186abfed2b4e34a9f2d6568c67a4ee", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "84186abfed2b4e34a9f2d6568c67a4ee", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 16.39814100053627}
+INFO:     10.10.1.21:41471 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:46.872231+00:00", "request_id": "66d8183b809d443d92e3b383fe692fe7", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "66d8183b809d443d92e3b383fe692fe7", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 8.151412002916913}
+INFO:     10.10.1.21:39725 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:48.090298+00:00", "request_id": "b331f5ed31c44bea949ec1993432cbe7", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "b331f5ed31c44bea949ec1993432cbe7", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 25.177962001180276}
+INFO:     10.10.1.21:55943 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:48.300603+00:00", "request_id": "6631920c967b47a594cb7ce0ad3d5b38", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "6631920c967b47a594cb7ce0ad3d5b38", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 9.820100996876135}
+INFO:     10.10.1.21:43599 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:48.426792+00:00", "request_id": "4c921d502fcc49a69dc25886871039f6", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "4c921d502fcc49a69dc25886871039f6", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 7.151838995923754}
+INFO:     10.10.1.21:49807 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:48.611516+00:00", "request_id": "93d14bd0d7f648dea5a43720deae3c66", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "93d14bd0d7f648dea5a43720deae3c66", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 7.301365003513638}
+INFO:     10.10.1.21:45861 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:48.782285+00:00", "request_id": "4d51d4b9cb8a4c4c9ddc46783e48110f", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "4d51d4b9cb8a4c4c9ddc46783e48110f", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 10.674748999008443}
+INFO:     10.10.1.21:34687 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:49.155351+00:00", "request_id": "17ca885d2b634052b8a612ba4de4bd86", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "17ca885d2b634052b8a612ba4de4bd86", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 25.693550996948034}
+INFO:     10.10.1.21:34083 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:49.360519+00:00", "request_id": "c36fc301f0eb47cfb2806ed3ecf5e68c", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "c36fc301f0eb47cfb2806ed3ecf5e68c", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 9.348318999400362}
+INFO:     10.10.1.21:48429 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:49.538075+00:00", "request_id": "0161b0667cdb4c5b987e1dfa54712db7", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "0161b0667cdb4c5b987e1dfa54712db7", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 10.868882003705949}
+INFO:     10.10.1.21:40315 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:49.716928+00:00", "request_id": "24c1eca05e144e42a162d4bb9db6869e", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "24c1eca05e144e42a162d4bb9db6869e", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 10.676449004677124}
+INFO:     10.10.1.21:48691 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:49.894449+00:00", "request_id": "b67d6f4b993e4d47a8e4f03455047bd8", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "b67d6f4b993e4d47a8e4f03455047bd8", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 12.73380600468954}
+INFO:     10.10.1.21:38463 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:45:50.082254+00:00", "request_id": "d7385c11ac8046f186cef0778ec99415", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "rate_limited", "status": 429, "score_before": 0.0, "score_after": 5.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "d7385c11ac8046f186cef0778ec99415", "client_ip": "10.10.1.21", "method": "GET", "path": "/api/info", "status": 429, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.21:41799 - "GET /api/info HTTP/1.1" 429 Too Many Requests
+{"timestamp": "2026-11-23T18:45:50.262150+00:00", "request_id": "70491c92d6d44ad49f71d986cc98d2b6", "client_ip": "10.10.1.22", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "bad_signature", "status": 401, "score_before": 0.0, "score_after": 20.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "70491c92d6d44ad49f71d986cc98d2b6", "client_ip": "10.10.1.22", "method": "GET", "path": "/api/info", "status": 401, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.22:36795 - "GET /api/info HTTP/1.1" 401 Unauthorized
+{"timestamp": "2026-11-23T18:45:50.434210+00:00", "request_id": "e86aaaf99ddc4d3d9e72fe6e66a6f1f8", "client_ip": "10.10.1.22", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "bad_signature", "status": 401, "score_before": 19.91412002350262, "score_after": 39.91412002350262, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "e86aaaf99ddc4d3d9e72fe6e66a6f1f8", "client_ip": "10.10.1.22", "method": "GET", "path": "/api/info", "status": 401, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.22:58895 - "GET /api/info HTTP/1.1" 401 Unauthorized
+{"timestamp": "2026-11-23T18:45:50.616134+00:00", "request_id": "676767a8dd864b26af4f087911a7bd7a", "client_ip": "10.10.1.22", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "bad_signature", "status": 401, "score_before": 39.82327168650227, "score_after": 59.82327168650227, "tier": "elevated", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "676767a8dd864b26af4f087911a7bd7a", "client_ip": "10.10.1.22", "method": "GET", "path": "/api/info", "status": 401, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.22:48889 - "GET /api/info HTTP/1.1" 401 Unauthorized
+{"timestamp": "2026-11-23T18:45:50.806151+00:00", "request_id": "1273d05a65b2430f9d36657a842aad5a", "client_ip": "10.10.1.22", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "banned", "status": 403, "score_before": 59.72842690700054, "score_after": 79.72842690700054, "tier": "banned", "ban_remaining": 10}
+{"event": "final_outcome", "request_id": "1273d05a65b2430f9d36657a842aad5a", "client_ip": "10.10.1.22", "method": "GET", "path": "/api/info", "status": 403, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.22:46909 - "GET /api/info HTTP/1.1" 403 Forbidden
+{"timestamp": "2026-11-23T18:45:50.971413+00:00", "request_id": "eaac27c996da45b18b12c470b7d9afbe", "client_ip": "10.10.1.22", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "banned", "status": 403, "score_before": 79.72842690700054, "score_after": 79.72842690700054, "tier": "banned", "ban_remaining": 10}
+{"event": "final_outcome", "request_id": "eaac27c996da45b18b12c470b7d9afbe", "client_ip": "10.10.1.22", "method": "GET", "path": "/api/info", "status": 403, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.22:58001 - "GET /api/info HTTP/1.1" 403 Forbidden
+{"timestamp": "2026-11-23T18:45:51.147613+00:00", "request_id": "cff84e4414de4e21a486328628daec4d", "client_ip": "10.10.1.23", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "bad_signature", "status": 401, "score_before": 0.0, "score_after": 20.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "cff84e4414de4e21a486328628daec4d", "client_ip": "10.10.1.23", "method": "GET", "path": "/api/info", "status": 401, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.23:44309 - "GET /api/info HTTP/1.1" 401 Unauthorized
+{"timestamp": "2026-11-23T18:45:51.326486+00:00", "request_id": "e982fb50ca70441ab2252417de8c97a1", "client_ip": "10.10.1.23", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "bad_signature", "status": 401, "score_before": 19.910726635502215, "score_after": 39.910726635502215, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "e982fb50ca70441ab2252417de8c97a1", "client_ip": "10.10.1.23", "method": "GET", "path": "/api/info", "status": 401, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.23:43065 - "GET /api/info HTTP/1.1" 401 Unauthorized
+{"timestamp": "2026-11-23T18:45:51.516813+00:00", "request_id": "c44056e1629641e0b6d21b816b352605", "client_ip": "10.10.1.23", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "bad_signature", "status": 401, "score_before": 39.8157286295027, "score_after": 59.8157286295027, "tier": "elevated", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "c44056e1629641e0b6d21b816b352605", "client_ip": "10.10.1.23", "method": "GET", "path": "/api/info", "status": 401, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.23:41127 - "GET /api/info HTTP/1.1" 401 Unauthorized
+{"timestamp": "2026-11-23T18:45:51.654907+00:00", "request_id": "912dfb16be3a4072a03f6700fe8d5e5c", "client_ip": "10.10.1.23", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "banned", "status": 403, "score_before": 59.74680949100366, "score_after": 79.74680949100366, "tier": "banned", "ban_remaining": 10}
+{"event": "final_outcome", "request_id": "912dfb16be3a4072a03f6700fe8d5e5c", "client_ip": "10.10.1.23", "method": "GET", "path": "/api/info", "status": 403, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.23:46595 - "GET /api/info HTTP/1.1" 403 Forbidden
+{"timestamp": "2026-11-23T18:45:51.833724+00:00", "request_id": "64f9e065c7244c6eab83b1b5155b4d5c", "client_ip": "10.10.1.23", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "banned", "status": 403, "score_before": 79.74680949100366, "score_after": 79.74680949100366, "tier": "banned", "ban_remaining": 10}
+{"event": "final_outcome", "request_id": "64f9e065c7244c6eab83b1b5155b4d5c", "client_ip": "10.10.1.23", "method": "GET", "path": "/api/info", "status": 403, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.23:39979 - "GET /api/info HTTP/1.1" 403 Forbidden
+{"timestamp": "2026-11-23T18:46:02.992491+00:00", "request_id": "c050d07a96a54b9eb95ff5d752f5b13b", "client_ip": "10.10.1.23", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 29.328694532003283, "score_after": 29.328694532003283, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "c050d07a96a54b9eb95ff5d752f5b13b", "client_ip": "10.10.1.23", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 13.104564000968821}
+INFO:     10.10.1.23:47325 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:46:03.139969+00:00", "request_id": "491e5052b76247b58eca9885ab8ce947", "client_ip": "10.10.1.24", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "bad_signature", "status": 401, "score_before": 0.0, "score_after": 20.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "491e5052b76247b58eca9885ab8ce947", "client_ip": "10.10.1.24", "method": "GET", "path": "/api/info", "status": 401, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.24:59605 - "GET /api/info HTTP/1.1" 401 Unauthorized
+{"timestamp": "2026-11-23T18:46:04.320016+00:00", "request_id": "f78264b107574dab875a87def6f38182", "client_ip": "10.10.1.24", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "bad_signature", "status": 401, "score_before": 19.410061224996753, "score_after": 39.41006122499675, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "f78264b107574dab875a87def6f38182", "client_ip": "10.10.1.24", "method": "GET", "path": "/api/info", "status": 401, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.24:60471 - "GET /api/info HTTP/1.1" 401 Unauthorized
+{"timestamp": "2026-11-23T18:46:04.418507+00:00", "request_id": "0a6192f9276a438d84b452baf5ebbf8d", "client_ip": "10.10.1.24", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "bad_signature", "status": 401, "score_before": 39.36091768449842, "score_after": 59.36091768449842, "tier": "elevated", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "0a6192f9276a438d84b452baf5ebbf8d", "client_ip": "10.10.1.24", "method": "GET", "path": "/api/info", "status": 401, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.24:35401 - "GET /api/info HTTP/1.1" 401 Unauthorized
+{"timestamp": "2026-11-23T18:46:49.572033+00:00", "request_id": "20cb75a17f3140b489bc4583f4ccaef2", "client_ip": "10.10.1.24", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 36.7813283664982, "score_after": 36.7813283664982, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "20cb75a17f3140b489bc4583f4ccaef2", "client_ip": "10.10.1.24", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 12.809559004381299}
+INFO:     10.10.1.24:48487 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:46:49.780588+00:00", "request_id": "cdf7d13e2f3d4678a60576eefb520158", "client_ip": "10.10.1.25", "method": "GET", "path": "/api/info", "decision": "reject", "reason": "missing_token", "status": 401, "score_before": 0.0, "score_after": 5.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "cdf7d13e2f3d4678a60576eefb520158", "client_ip": "10.10.1.25", "method": "GET", "path": "/api/info", "status": 401, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.1.25:46661 - "GET /api/info HTTP/1.1" 401 Unauthorized
+{"timestamp": "2026-11-23T18:46:49.999243+00:00", "request_id": "f92c5545fcb141459e81c32d85e56410", "client_ip": "10.10.1.25", "method": "GET", "path": "/api/info", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 4.89083284300068, "score_after": 4.89083284300068, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "f92c5545fcb141459e81c32d85e56410", "client_ip": "10.10.1.25", "method": "GET", "path": "/api/info", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 10.024069000792224}
+INFO:     10.10.1.25:55759 - "GET /api/info HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:46:50.271049+00:00", "request_id": "39da7a92082a48478eb7504c25c286da", "client_ip": "10.10.3.10", "method": "GET", "path": "/health", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "39da7a92082a48478eb7504c25c286da", "client_ip": "10.10.3.10", "method": "GET", "path": "/health", "status": 200, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.3.10:35768 - "GET /health HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [832]

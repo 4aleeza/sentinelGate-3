@@ -1,0 +1,10 @@
++ date -u
+Mon Nov 23 18:25:30 UTC 2026
++ ip netns list
++ bash scripts/topo_up.sh
+Topology created.
++ trap 'bash scripts/topo_down.sh' EXIT
++ bash scripts/sg-stage6-address.sh up
+scripts/sg-stage6-address.sh: line 9: syntax error near unexpected token `newline'
++ bash scripts/topo_down.sh
+Project namespaces removed or already absent.

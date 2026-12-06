@@ -1,0 +1,432 @@
+{
+  "id": "f4",
+  "timestamp": "2026-12-06T11:35:57.337047+00:00",
+  "mode": "LIVE",
+  "exchanges": [
+    {
+      "request_id": "fca820d29ccb4c71b7dbaf99ba691d1f",
+      "client": {
+        "request_id": "fca820d29ccb4c71b7dbaf99ba691d1f",
+        "case": "SC-09",
+        "address": "10.10.1.17",
+        "sent": "2026-12-06T11:35:58.183+00:00",
+        "received": "2026-12-06T11:35:58.186+00:00",
+        "started_monotonic": 297288.68222283,
+        "finished_monotonic": 297288.685283854,
+        "latency_ms": 3.0610240064561367,
+        "request_line": "POST /api/info",
+        "request_headers": {
+          "host": "10.10.3.10:8000",
+          "accept": "*/*",
+          "accept-encoding": "gzip, deflate",
+          "connection": "keep-alive",
+          "user-agent": "python-httpx/0.28.1",
+          "x-request-id": "fca820d29ccb4c71b7dbaf99ba691d1f",
+          "authorization": "[masked]",
+          "content-type": "text/plain",
+          "content-length": "2"
+        },
+        "request_body_bytes": 2,
+        "status": 415,
+        "response_headers": {
+          "date": "Sun, 06 Dec 2026 11:35:58 GMT",
+          "server": "uvicorn",
+          "content-length": "76",
+          "content-type": "application/json",
+          "x-request-id": "fca820d29ccb4c71b7dbaf99ba691d1f"
+        },
+        "response_body": {
+          "error": "bad_content_type",
+          "request_id": "fca820d29ccb4c71b7dbaf99ba691d1f"
+        },
+        "token": {
+          "header": {
+            "alg": "HS256",
+            "typ": "JWT"
+          },
+          "payload": {
+            "sub": "lab-user",
+            "iat": 1796556958,
+            "exp": 1796557258,
+            "iss": "sentinelgate-lab",
+            "aud": "sentinelgate-api",
+            "scope": "api:read api:write"
+          },
+          "signature": "[masked]"
+        },
+        "socket": [
+          "10.10.1.17",
+          41481
+        ],
+        "destination": [
+          "10.10.3.10",
+          8000
+        ]
+      },
+      "decision": {
+        "timestamp": "2026-12-06T11:35:58.185780+00:00",
+        "request_id": "fca820d29ccb4c71b7dbaf99ba691d1f",
+        "client_ip": "10.10.1.17",
+        "method": "POST",
+        "path": "/api/info",
+        "decision": "reject",
+        "reason": "bad_content_type",
+        "status": 415,
+        "score_before": 0.0,
+        "score_after": 10.0,
+        "tier": "normal",
+        "ban_remaining": 0
+      },
+      "final_outcome": {
+        "event": "final_outcome",
+        "request_id": "fca820d29ccb4c71b7dbaf99ba691d1f",
+        "client_ip": "10.10.1.17",
+        "method": "POST",
+        "path": "/api/info",
+        "status": 415,
+        "upstream_result": "not_forwarded",
+        "upstream_latency_ms": null
+      },
+      "backend": null,
+      "backend_reached": false,
+      "sources": {
+        "client": "demo_ui/feature_client.py",
+        "decision": "evidence/logs/gateway.log",
+        "final_outcome": "evidence/logs/gateway.log",
+        "backend": "evidence/logs/backend.log"
+      }
+    },
+    {
+      "request_id": "e86477b58b9f47b194db849231e38e01",
+      "client": {
+        "request_id": "e86477b58b9f47b194db849231e38e01",
+        "case": "SC-10",
+        "address": "10.10.1.18",
+        "sent": "2026-12-06T11:35:58.235+00:00",
+        "received": "2026-12-06T11:35:58.241+00:00",
+        "started_monotonic": 297288.73417722,
+        "finished_monotonic": 297288.740030721,
+        "latency_ms": 5.853501032106578,
+        "request_line": "POST /api/info",
+        "request_headers": {
+          "host": "10.10.3.10:8000",
+          "accept": "*/*",
+          "accept-encoding": "gzip, deflate",
+          "connection": "keep-alive",
+          "user-agent": "python-httpx/0.28.1",
+          "x-request-id": "e86477b58b9f47b194db849231e38e01",
+          "authorization": "[masked]",
+          "content-type": "application/json",
+          "content-length": "65537"
+        },
+        "request_body_bytes": 65537,
+        "status": 413,
+        "response_headers": {
+          "date": "Sun, 06 Dec 2026 11:35:58 GMT",
+          "server": "uvicorn",
+          "content-length": "74",
+          "content-type": "application/json",
+          "x-request-id": "e86477b58b9f47b194db849231e38e01"
+        },
+        "response_body": {
+          "error": "body_too_large",
+          "request_id": "e86477b58b9f47b194db849231e38e01"
+        },
+        "token": {
+          "header": {
+            "alg": "HS256",
+            "typ": "JWT"
+          },
+          "payload": {
+            "sub": "lab-user",
+            "iat": 1796556958,
+            "exp": 1796557258,
+            "iss": "sentinelgate-lab",
+            "aud": "sentinelgate-api",
+            "scope": "api:read api:write"
+          },
+          "signature": "[masked]"
+        },
+        "socket": [
+          "10.10.1.18",
+          42997
+        ],
+        "destination": [
+          "10.10.3.10",
+          8000
+        ]
+      },
+      "decision": {
+        "timestamp": "2026-12-06T11:35:58.240730+00:00",
+        "request_id": "e86477b58b9f47b194db849231e38e01",
+        "client_ip": "10.10.1.18",
+        "method": "POST",
+        "path": "/api/info",
+        "decision": "reject",
+        "reason": "body_too_large",
+        "status": 413,
+        "score_before": 0.0,
+        "score_after": 10.0,
+        "tier": "normal",
+        "ban_remaining": 0
+      },
+      "final_outcome": {
+        "event": "final_outcome",
+        "request_id": "e86477b58b9f47b194db849231e38e01",
+        "client_ip": "10.10.1.18",
+        "method": "POST",
+        "path": "/api/info",
+        "status": 413,
+        "upstream_result": "not_forwarded",
+        "upstream_latency_ms": null
+      },
+      "backend": null,
+      "backend_reached": false,
+      "sources": {
+        "client": "demo_ui/feature_client.py",
+        "decision": "evidence/logs/gateway.log",
+        "final_outcome": "evidence/logs/gateway.log",
+        "backend": "evidence/logs/backend.log"
+      }
+    }
+  ],
+  "before": {
+    "summary": {
+      "notice": "Lab POC: deterministic rules, in-memory state, lost on restart",
+      "start_time": "2026-12-06T11:35:57.088644+00:00",
+      "uptime_seconds": 1.0385805150144733,
+      "total_requests": 1,
+      "monitor_requests": 0,
+      "api_requests": 0,
+      "allowed": 1,
+      "rejected": 0,
+      "reasons": {
+        "allowed": 1
+      },
+      "statuses": {
+        "200": 1
+      },
+      "upstream_errors": 0,
+      "active_bans": 0,
+      "bans_issued": 0,
+      "ban_expiries": 0,
+      "rate_limited": 0,
+      "latency_ms": {
+        "count": 1,
+        "sum": 2.3962099803611636,
+        "max": 2.3962099803611636,
+        "buckets": {
+          "10": 1,
+          "25": 1,
+          "50": 1,
+          "100": 1,
+          "250": 1,
+          "500": 1,
+          "1000": 1,
+          "2500": 1,
+          "+Inf": 1
+        }
+      },
+      "api_latency_ms": {
+        "count": 0,
+        "sum": 0.0,
+        "max": 0.0,
+        "buckets": {
+          "10": 0,
+          "25": 0,
+          "50": 0,
+          "100": 0,
+          "250": 0,
+          "500": 0,
+          "1000": 0,
+          "2500": 0,
+          "+Inf": 0
+        }
+      },
+      "thresholds": {
+        "bucket_capacity": 20.0,
+        "bucket_refill_per_second": 10.0,
+        "elevated_factor": 0.5,
+        "elevated_threshold": 40.0,
+        "ban_threshold": 70.0,
+        "score_max": 100.0,
+        "decay_per_second": 0.5,
+        "ban_base_seconds": 10.0,
+        "ban_max_seconds": 20.0,
+        "offence_memory_seconds": 600.0,
+        "probation_score": 30.0,
+        "max_ips": 10000,
+        "idle_seconds": 900.0,
+        "max_token_bytes": 4096,
+        "max_claim_bytes": 256,
+        "max_path_bytes": 256,
+        "max_query_bytes": 512,
+        "max_query_params": 20,
+        "max_headers": 50,
+        "max_header_value_bytes": 2048,
+        "max_body_bytes": 65536,
+        "max_path_pattern_chars": 200,
+        "jwt_leeway_seconds": 5.0,
+        "issuer": "sentinelgate-lab",
+        "audience": "sentinelgate-api",
+        "points_rate_limited": 5.0,
+        "points_missing_token": 5.0,
+        "points_malformed_token": 10.0,
+        "points_expired_token": 5.0,
+        "points_bad_claims": 10.0,
+        "points_insufficient_scope": 5.0,
+        "points_bad_request": 10.0,
+        "points_bad_method": 10.0,
+        "points_bad_path": 10.0,
+        "points_bad_content_type": 10.0,
+        "points_body_too_large": 10.0,
+        "points_suspicious_pattern": 15.0,
+        "points_bad_signature": 20.0,
+        "points_bad_algorithm": 40.0
+      }
+    },
+    "ips": {
+      "notice": "Lab POC: deterministic rules, in-memory state, lost on restart",
+      "start_time": "2026-12-06T11:35:57.088644+00:00",
+      "uptime_seconds": 1.0438163109938614,
+      "ips": [
+        {
+          "ip": "10.10.1.250",
+          "score": 0.0,
+          "tier": "normal",
+          "ban_remaining": 0
+        }
+      ]
+    }
+  },
+  "after": {
+    "summary": {
+      "notice": "Lab POC: deterministic rules, in-memory state, lost on restart",
+      "start_time": "2026-12-06T11:35:57.088644+00:00",
+      "uptime_seconds": 1.1828604029724374,
+      "total_requests": 5,
+      "monitor_requests": 2,
+      "api_requests": 2,
+      "allowed": 3,
+      "rejected": 2,
+      "reasons": {
+        "allowed": 3,
+        "bad_content_type": 1,
+        "body_too_large": 1
+      },
+      "statuses": {
+        "200": 3,
+        "415": 1,
+        "413": 1
+      },
+      "upstream_errors": 0,
+      "active_bans": 0,
+      "bans_issued": 0,
+      "ban_expiries": 0,
+      "rate_limited": 0,
+      "latency_ms": {
+        "count": 5,
+        "sum": 5.537545890547335,
+        "max": 2.3962099803611636,
+        "buckets": {
+          "10": 5,
+          "25": 5,
+          "50": 5,
+          "100": 5,
+          "250": 5,
+          "500": 5,
+          "1000": 5,
+          "2500": 5,
+          "+Inf": 5
+        }
+      },
+      "api_latency_ms": {
+        "count": 2,
+        "sum": 1.0070709395222366,
+        "max": 0.5825989646837115,
+        "buckets": {
+          "10": 2,
+          "25": 2,
+          "50": 2,
+          "100": 2,
+          "250": 2,
+          "500": 2,
+          "1000": 2,
+          "2500": 2,
+          "+Inf": 2
+        }
+      },
+      "thresholds": {
+        "bucket_capacity": 20.0,
+        "bucket_refill_per_second": 10.0,
+        "elevated_factor": 0.5,
+        "elevated_threshold": 40.0,
+        "ban_threshold": 70.0,
+        "score_max": 100.0,
+        "decay_per_second": 0.5,
+        "ban_base_seconds": 10.0,
+        "ban_max_seconds": 20.0,
+        "offence_memory_seconds": 600.0,
+        "probation_score": 30.0,
+        "max_ips": 10000,
+        "idle_seconds": 900.0,
+        "max_token_bytes": 4096,
+        "max_claim_bytes": 256,
+        "max_path_bytes": 256,
+        "max_query_bytes": 512,
+        "max_query_params": 20,
+        "max_headers": 50,
+        "max_header_value_bytes": 2048,
+        "max_body_bytes": 65536,
+        "max_path_pattern_chars": 200,
+        "jwt_leeway_seconds": 5.0,
+        "issuer": "sentinelgate-lab",
+        "audience": "sentinelgate-api",
+        "points_rate_limited": 5.0,
+        "points_missing_token": 5.0,
+        "points_malformed_token": 10.0,
+        "points_expired_token": 5.0,
+        "points_bad_claims": 10.0,
+        "points_insufficient_scope": 5.0,
+        "points_bad_request": 10.0,
+        "points_bad_method": 10.0,
+        "points_bad_path": 10.0,
+        "points_bad_content_type": 10.0,
+        "points_body_too_large": 10.0,
+        "points_suspicious_pattern": 15.0,
+        "points_bad_signature": 20.0,
+        "points_bad_algorithm": 40.0
+      }
+    },
+    "ips": {
+      "notice": "Lab POC: deterministic rules, in-memory state, lost on restart",
+      "start_time": "2026-12-06T11:35:57.088644+00:00",
+      "uptime_seconds": 1.185879919969011,
+      "ips": [
+        {
+          "ip": "10.10.1.18",
+          "score": 9.983107009495143,
+          "tier": "normal",
+          "ban_remaining": 0
+        },
+        {
+          "ip": "10.10.1.17",
+          "score": 9.955625556991436,
+          "tier": "normal",
+          "ban_remaining": 0
+        },
+        {
+          "ip": "10.10.1.250",
+          "score": 0.0,
+          "tier": "normal",
+          "ban_remaining": 0
+        }
+      ]
+    }
+  },
+  "clients": [
+    "10.10.1.17",
+    "10.10.1.18"
+  ],
+  "metrics": {}
+}

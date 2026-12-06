@@ -1,0 +1,6 @@
+Mon Nov 23 18:38:18 UTC 2026
+COMMAND: ip netns exec sg-r2 dumpcap -i sg-r20 -s 96 -f host\ 10.10.1.200\ and\ tcp\ port\ 8000 -w evidence/experiments/stage6-fast/run-02-baseline/P2.pcapng
+Capturing on 'sg-r20'
+File: evidence/experiments/stage6-fast/run-02-baseline/P2.pcapng
+Packets: 1 Packets: 16 Packets: 17 Packets: 32 Packets: 33 Packets: 48 Packets: 49 Packets: 64 Packets: 65 Packets: 72 Packets: 80 Packets: 81 Packets: 96 Packets: 97 Packets: 112 Packets: 113 Packets: 120 Packets: 128 Packets: 129 Packets: 144 Packets: 145 Packets: 160 Packets: 161 Packets: 176 Packets: 177 Packets: 192 Packets: 193 Packets: 208 Packets: 209 Packets: 224 Packets: 225 Packets: 240 Packets: 241 Packets: 248 Packets: 256 Packets: 257 Packets: 272 Packets: 273 Packets: 288 Packets: 289 Packets: 304 Packets: 305 Packets: 315 Packets: 320 Packets: 321 Packets: 336 Packets: 337 Packets: 352 Packets: 353 Packets: 368 Packets: 369 Packets: 384 Packets captured: 384
+Packets received/dropped on interface 'sg-r20': 384/0 (pcap:0/dumpcap:0/flushed:0/ps_ifdrop:0) (100.0%)

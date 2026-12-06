@@ -1,0 +1,12 @@
+Mon Nov 23 18:57:53 UTC 2026
+COMMAND: python - evidence/experiments/stage6-fast results/per_run.csv (verify SHA-256, membership and workload validity)
+run-04-baseline 37 hashes matched; validity evidence verified
+run-05-loss2 37 hashes matched; validity evidence verified
+run-06-loss5 37 hashes matched; validity evidence verified
+run-07-loss5 37 hashes matched; validity evidence verified
+run-08-baseline 37 hashes matched; validity evidence verified
+run-09-loss2 37 hashes matched; validity evidence verified
+run-10-loss5 37 hashes matched; validity evidence verified
+run-11-loss2 37 hashes matched; validity evidence verified
+run-12-baseline 37 hashes matched; validity evidence verified
+PASS: 9 valid runs match the aggregated dataset.

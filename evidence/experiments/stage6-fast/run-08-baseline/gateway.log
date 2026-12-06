@@ -1,0 +1,323 @@
+Mon Nov 23 18:49:02 UTC 2026
+COMMAND: ip netns exec sg-gateway /opt/venv/bin/uvicorn gateway.app:app --host 10.10.3.10 --port 8000 --no-proxy-headers --workers 1
+INFO:     Started server process [641]
+INFO:     Waiting for application startup.
+{"event": "security_config", "config": {"bucket_capacity": 20.0, "bucket_refill_per_second": 10.0, "elevated_factor": 0.5, "elevated_threshold": 40.0, "ban_threshold": 70.0, "score_max": 100.0, "decay_per_second": 0.5, "ban_base_seconds": 30.0, "ban_max_seconds": 240.0, "offence_memory_seconds": 600.0, "probation_score": 30.0, "max_ips": 10000, "idle_seconds": 900.0, "max_token_bytes": 4096, "max_claim_bytes": 256, "max_path_bytes": 256, "max_query_bytes": 512, "max_query_params": 20, "max_headers": 50, "max_header_value_bytes": 2048, "max_body_bytes": 65536, "max_path_pattern_chars": 200, "jwt_leeway_seconds": 5.0, "issuer": "sentinelgate-lab", "audience": "sentinelgate-api", "points_rate_limited": 5.0, "points_missing_token": 5.0, "points_malformed_token": 10.0, "points_expired_token": 5.0, "points_bad_claims": 10.0, "points_insufficient_scope": 5.0, "points_bad_request": 10.0, "points_bad_method": 10.0, "points_bad_path": 10.0, "points_bad_content_type": 10.0, "points_body_too_large": 10.0, "points_suspicious_pattern": 15.0, "points_bad_signature": 20.0, "points_bad_algorithm": 40.0}, "secret": "[redacted]"}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://10.10.3.10:8000 (Press CTRL+C to quit)
+{"timestamp": "2026-11-23T18:49:03.222427+00:00", "request_id": "912e0f26f242426a84db300e7b25a6db", "client_ip": "10.10.3.10", "method": "GET", "path": "/health", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "912e0f26f242426a84db300e7b25a6db", "client_ip": "10.10.3.10", "method": "GET", "path": "/health", "status": 200, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.3.10:42290 - "GET /health HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:03.621696+00:00", "request_id": "5115012c3d29454ea6152b6839bde131", "client_ip": "10.10.3.10", "method": "GET", "path": "/monitor/summary", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "5115012c3d29454ea6152b6839bde131", "client_ip": "10.10.3.10", "method": "GET", "path": "/monitor/summary", "status": 200, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.3.10:42306 - "GET /monitor/summary HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:04.055179+00:00", "request_id": "run-08-baseline-0001", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0001", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 22.819093996076845}
+INFO:     10.10.1.200:43078 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:04.320758+00:00", "request_id": "run-08-baseline-0002", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0002", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 27.20809300080873}
+INFO:     10.10.1.200:43094 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:04.572916+00:00", "request_id": "run-08-baseline-0003", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0003", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 26.583822000247892}
+INFO:     10.10.1.200:43098 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:04.824882+00:00", "request_id": "run-08-baseline-0004", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0004", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 28.397884998412337}
+INFO:     10.10.1.200:43110 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:05.064594+00:00", "request_id": "run-08-baseline-0005", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0005", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 15.007387002697214}
+INFO:     10.10.1.200:43124 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:05.327318+00:00", "request_id": "run-08-baseline-0006", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0006", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 24.835346994223073}
+INFO:     10.10.1.200:43134 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:05.581568+00:00", "request_id": "run-08-baseline-0007", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0007", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 26.4269309991505}
+INFO:     10.10.1.200:43142 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:05.839495+00:00", "request_id": "run-08-baseline-0008", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0008", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 16.642180002236273}
+INFO:     10.10.1.200:43146 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:06.058079+00:00", "request_id": "run-08-baseline-0009", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0009", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 10.203926998656243}
+INFO:     10.10.1.200:43160 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:06.316264+00:00", "request_id": "run-08-baseline-0010", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0010", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 11.323028003971558}
+INFO:     10.10.1.200:43166 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:06.585891+00:00", "request_id": "run-08-baseline-0011", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0011", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 26.477440995222423}
+INFO:     10.10.1.200:43182 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:06.837100+00:00", "request_id": "run-08-baseline-0012", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0012", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 26.05686499737203}
+INFO:     10.10.1.200:43188 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:07.088980+00:00", "request_id": "run-08-baseline-0013", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0013", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 14.754440999240614}
+INFO:     10.10.1.200:43204 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:07.338664+00:00", "request_id": "run-08-baseline-0014", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0014", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 26.113774998520967}
+INFO:     10.10.1.200:43206 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:07.590534+00:00", "request_id": "run-08-baseline-0015", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0015", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 37.01952799747232}
+INFO:     10.10.1.200:43210 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:07.844627+00:00", "request_id": "run-08-baseline-0016", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0016", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 24.817643999995198}
+INFO:     10.10.1.200:43218 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:08.093496+00:00", "request_id": "run-08-baseline-0017", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0017", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 25.44805700017605}
+INFO:     10.10.1.200:41194 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:08.346701+00:00", "request_id": "run-08-baseline-0018", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0018", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 24.903358993469737}
+INFO:     10.10.1.200:41204 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:08.592848+00:00", "request_id": "run-08-baseline-0019", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0019", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 16.680685999745037}
+INFO:     10.10.1.200:41218 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:08.855179+00:00", "request_id": "run-08-baseline-0020", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0020", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 26.57055699819466}
+INFO:     10.10.1.200:41230 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:09.098595+00:00", "request_id": "run-08-baseline-0021", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0021", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 27.4842209983035}
+INFO:     10.10.1.200:41238 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:09.353595+00:00", "request_id": "run-08-baseline-0022", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0022", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 27.17236500029685}
+INFO:     10.10.1.200:41240 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:09.604981+00:00", "request_id": "run-08-baseline-0023", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0023", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 25.084790999244433}
+INFO:     10.10.1.200:41248 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:09.858101+00:00", "request_id": "run-08-baseline-0024", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0024", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 27.484821002872195}
+INFO:     10.10.1.200:41256 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:10.105505+00:00", "request_id": "run-08-baseline-0025", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0025", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 24.764334004430566}
+INFO:     10.10.1.200:41260 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:10.365935+00:00", "request_id": "run-08-baseline-0026", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0026", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 29.62830400065286}
+INFO:     10.10.1.200:41268 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:10.610407+00:00", "request_id": "run-08-baseline-0027", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0027", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 26.519047998590395}
+INFO:     10.10.1.200:41270 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:10.863367+00:00", "request_id": "run-08-baseline-0028", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0028", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 28.044220998708624}
+INFO:     10.10.1.200:41272 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:11.112945+00:00", "request_id": "run-08-baseline-0029", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0029", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 24.631510001199786}
+INFO:     10.10.1.200:41274 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:11.365166+00:00", "request_id": "run-08-baseline-0030", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0030", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 25.496865004242864}
+INFO:     10.10.1.200:41276 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:11.613278+00:00", "request_id": "run-08-baseline-0031", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0031", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 24.527991998184007}
+INFO:     10.10.1.200:41280 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:11.866876+00:00", "request_id": "run-08-baseline-0032", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0032", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 25.337537001178134}
+INFO:     10.10.1.200:41282 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:12.119565+00:00", "request_id": "run-08-baseline-0033", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0033", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 24.463980000291485}
+INFO:     10.10.1.200:41284 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:12.369948+00:00", "request_id": "run-08-baseline-0034", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0034", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 25.276526001107413}
+INFO:     10.10.1.200:41286 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:12.621030+00:00", "request_id": "run-08-baseline-0035", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0035", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 39.06544400524581}
+INFO:     10.10.1.200:41292 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:12.864881+00:00", "request_id": "run-08-baseline-0036", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0036", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 16.151020005054306}
+INFO:     10.10.1.200:41298 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:13.119550+00:00", "request_id": "run-08-baseline-0037", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0037", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 16.069507000793237}
+INFO:     10.10.1.200:41300 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:13.373898+00:00", "request_id": "run-08-baseline-0038", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0038", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 25.930106996383984}
+INFO:     10.10.1.200:41304 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:13.628132+00:00", "request_id": "run-08-baseline-0039", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0039", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 15.976991002389695}
+INFO:     10.10.1.200:41312 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:13.885366+00:00", "request_id": "run-08-baseline-0040", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0040", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 28.389204999257345}
+INFO:     10.10.1.200:41316 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:14.129971+00:00", "request_id": "run-08-baseline-0041", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0041", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 23.99989299738081}
+INFO:     10.10.1.200:41322 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:14.370094+00:00", "request_id": "run-08-baseline-0042", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0042", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 18.063129995425697}
+INFO:     10.10.1.200:41330 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:14.636386+00:00", "request_id": "run-08-baseline-0043", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0043", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 27.990640002826694}
+INFO:     10.10.1.200:41334 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:14.886530+00:00", "request_id": "run-08-baseline-0044", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0044", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 29.221939999843016}
+INFO:     10.10.1.200:41344 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:15.125675+00:00", "request_id": "run-08-baseline-0045", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0045", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 8.715512994967867}
+INFO:     10.10.1.200:41358 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:15.390627+00:00", "request_id": "run-08-baseline-0046", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0046", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 24.41415999783203}
+INFO:     10.10.1.200:41360 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:15.640339+00:00", "request_id": "run-08-baseline-0047", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0047", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 29.598101005831268}
+INFO:     10.10.1.200:41364 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:15.894571+00:00", "request_id": "run-08-baseline-0048", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0048", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 27.01608200004557}
+INFO:     10.10.1.200:41374 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:16.124126+00:00", "request_id": "run-08-baseline-0049", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0049", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 11.951337997743394}
+INFO:     10.10.1.200:41384 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:16.399055+00:00", "request_id": "run-08-baseline-0050", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0050", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 14.721888001076877}
+INFO:     10.10.1.200:41388 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:16.620105+00:00", "request_id": "run-08-baseline-0051", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0051", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 7.973394000146072}
+INFO:     10.10.1.200:41396 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:16.877740+00:00", "request_id": "run-08-baseline-0052", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0052", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 12.05255500099156}
+INFO:     10.10.1.200:41398 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:17.147955+00:00", "request_id": "run-08-baseline-0053", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0053", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 26.80134799447842}
+INFO:     10.10.1.200:41402 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:17.400147+00:00", "request_id": "run-08-baseline-0054", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0054", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 24.557782999181654}
+INFO:     10.10.1.200:41418 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:17.647586+00:00", "request_id": "run-08-baseline-0055", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0055", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 25.705669999297243}
+INFO:     10.10.1.200:41426 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:17.900120+00:00", "request_id": "run-08-baseline-0056", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0056", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 26.83465400332352}
+INFO:     10.10.1.200:41428 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:18.150522+00:00", "request_id": "run-08-baseline-0057", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0057", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 24.99425499991048}
+INFO:     10.10.1.200:44274 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:18.406514+00:00", "request_id": "run-08-baseline-0058", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0058", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 27.12249999603955}
+INFO:     10.10.1.200:44288 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:18.656960+00:00", "request_id": "run-08-baseline-0059", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0059", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 27.63848299946403}
+INFO:     10.10.1.200:44290 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:18.908391+00:00", "request_id": "run-08-baseline-0060", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0060", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 28.374602996336762}
+INFO:     10.10.1.200:44294 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:19.158457+00:00", "request_id": "run-08-baseline-0061", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0061", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 27.239918999839574}
+INFO:     10.10.1.200:44308 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:19.410734+00:00", "request_id": "run-08-baseline-0062", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0062", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 27.321431996824685}
+INFO:     10.10.1.200:44312 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:19.662359+00:00", "request_id": "run-08-baseline-0063", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0063", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 28.184071998111904}
+INFO:     10.10.1.200:44322 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:19.919637+00:00", "request_id": "run-08-baseline-0064", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0064", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 34.3885779948323}
+INFO:     10.10.1.200:44332 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:20.161613+00:00", "request_id": "run-08-baseline-0065", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0065", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 25.607554001908284}
+INFO:     10.10.1.200:44340 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:20.421599+00:00", "request_id": "run-08-baseline-0066", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0066", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 26.46839400404133}
+INFO:     10.10.1.200:44344 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:20.668808+00:00", "request_id": "run-08-baseline-0067", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0067", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 25.47270099603338}
+INFO:     10.10.1.200:44354 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:20.919310+00:00", "request_id": "run-08-baseline-0068", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0068", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 22.23224800400203}
+INFO:     10.10.1.200:44368 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:21.173954+00:00", "request_id": "run-08-baseline-0069", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0069", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 26.720459005446173}
+INFO:     10.10.1.200:44372 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:21.425775+00:00", "request_id": "run-08-baseline-0070", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0070", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 26.096429995959625}
+INFO:     10.10.1.200:44378 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:21.678831+00:00", "request_id": "run-08-baseline-0071", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0071", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 23.96842999587534}
+INFO:     10.10.1.200:44392 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:21.929066+00:00", "request_id": "run-08-baseline-0072", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0072", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 24.200740997912362}
+INFO:     10.10.1.200:44394 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:22.181695+00:00", "request_id": "run-08-baseline-0073", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0073", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 18.285161997482646}
+INFO:     10.10.1.200:44410 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:22.435886+00:00", "request_id": "run-08-baseline-0074", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0074", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 32.20491799584124}
+INFO:     10.10.1.200:44426 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:22.690529+00:00", "request_id": "run-08-baseline-0075", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0075", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 36.82043500157306}
+INFO:     10.10.1.200:44428 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:22.927959+00:00", "request_id": "run-08-baseline-0076", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0076", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 20.66107399878092}
+INFO:     10.10.1.200:44438 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:23.167642+00:00", "request_id": "run-08-baseline-0077", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0077", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 12.281879004149232}
+INFO:     10.10.1.200:44442 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:23.426285+00:00", "request_id": "run-08-baseline-0078", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0078", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 25.04638100072043}
+INFO:     10.10.1.200:44450 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:23.689557+00:00", "request_id": "run-08-baseline-0079", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0079", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 23.73221900052158}
+INFO:     10.10.1.200:44460 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:23.941518+00:00", "request_id": "run-08-baseline-0080", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0080", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 24.262943996291142}
+INFO:     10.10.1.200:44464 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:24.188656+00:00", "request_id": "run-08-baseline-0081", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0081", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 24.401349997788202}
+INFO:     10.10.1.200:44474 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:24.442644+00:00", "request_id": "run-08-baseline-0082", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0082", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 25.43319899996277}
+INFO:     10.10.1.200:44488 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:24.696040+00:00", "request_id": "run-08-baseline-0083", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0083", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 25.039979998837225}
+INFO:     10.10.1.200:44502 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:24.955110+00:00", "request_id": "run-08-baseline-0084", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0084", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 27.374290002626367}
+INFO:     10.10.1.200:44506 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:25.206802+00:00", "request_id": "run-08-baseline-0085", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0085", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 21.974535993649624}
+INFO:     10.10.1.200:44512 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:25.448071+00:00", "request_id": "run-08-baseline-0086", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0086", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 26.62815499934368}
+INFO:     10.10.1.200:44516 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:25.693710+00:00", "request_id": "run-08-baseline-0087", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0087", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 34.71793599601369}
+INFO:     10.10.1.200:44528 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:25.950350+00:00", "request_id": "run-08-baseline-0088", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0088", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 26.894166992860846}
+INFO:     10.10.1.200:44538 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:26.197740+00:00", "request_id": "run-08-baseline-0089", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0089", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 29.58459399815183}
+INFO:     10.10.1.200:44544 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:26.451935+00:00", "request_id": "run-08-baseline-0090", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0090", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 28.715389998978935}
+INFO:     10.10.1.200:44556 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:26.700458+00:00", "request_id": "run-08-baseline-0091", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0091", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 28.51827600534307}
+INFO:     10.10.1.200:44568 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:26.939717+00:00", "request_id": "run-08-baseline-0092", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0092", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 16.27433999965433}
+INFO:     10.10.1.200:44578 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:27.177350+00:00", "request_id": "run-08-baseline-0093", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0093", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 9.222609995049424}
+INFO:     10.10.1.200:44590 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:27.434973+00:00", "request_id": "run-08-baseline-0094", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0094", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 12.11951499863062}
+INFO:     10.10.1.200:44602 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:27.703210+00:00", "request_id": "run-08-baseline-0095", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0095", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 26.141562004340813}
+INFO:     10.10.1.200:44616 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:27.956548+00:00", "request_id": "run-08-baseline-0096", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0096", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 26.760170003399253}
+INFO:     10.10.1.200:54832 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:28.207122+00:00", "request_id": "run-08-baseline-0097", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0097", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 25.38703099708073}
+INFO:     10.10.1.200:54842 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:28.458928+00:00", "request_id": "run-08-baseline-0098", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0098", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 25.180593998811673}
+INFO:     10.10.1.200:54856 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:28.709961+00:00", "request_id": "run-08-baseline-0099", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0099", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 25.624055000662338}
+INFO:     10.10.1.200:54866 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:28.959602+00:00", "request_id": "run-08-baseline-0100", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "run-08-baseline-0100", "client_ip": "10.10.1.200", "method": "POST", "path": "/api/echo", "status": 200, "upstream_result": "ok", "upstream_latency_ms": 16.941045003477484}
+INFO:     10.10.1.200:54872 - "POST /api/echo HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:29.519203+00:00", "request_id": "518f969b39194a9e9eefbfb27bbfff82", "client_ip": "10.10.3.10", "method": "GET", "path": "/monitor/summary", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "518f969b39194a9e9eefbfb27bbfff82", "client_ip": "10.10.3.10", "method": "GET", "path": "/monitor/summary", "status": 200, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.3.10:58858 - "GET /monitor/summary HTTP/1.1" 200 OK
+{"timestamp": "2026-11-23T18:49:29.657221+00:00", "request_id": "5bd7a49905ba4179bde8be89e8b6569b", "client_ip": "10.10.3.10", "method": "GET", "path": "/health", "decision": "allow", "reason": "allowed", "status": 200, "score_before": 0.0, "score_after": 0.0, "tier": "normal", "ban_remaining": 0}
+{"event": "final_outcome", "request_id": "5bd7a49905ba4179bde8be89e8b6569b", "client_ip": "10.10.3.10", "method": "GET", "path": "/health", "status": 200, "upstream_result": "not_forwarded", "upstream_latency_ms": null}
+INFO:     10.10.3.10:58872 - "GET /health HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [641]

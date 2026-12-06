@@ -1,0 +1,2 @@
+Mon Nov 23 18:40:34 UTC 2026
+COMMAND: bash scripts/sg-stage6-netem.sh apply 0

@@ -1,0 +1,6 @@
+Mon Nov 23 18:43:26 UTC 2026
+COMMAND: bash scripts/stage6_block.sh 1 6102 05 140 1795460280
+COMMAND: python - 6102 (seeded shuffle of baseline, loss2, loss5)
+baseline
+loss2
+loss5

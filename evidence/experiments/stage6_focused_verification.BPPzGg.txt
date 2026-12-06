@@ -1,0 +1,6 @@
++ date -u
+Mon Nov 23 18:28:41 UTC 2026
++ python -
++ python -m pytest -q tests/test_stage6_metrics.py
+..........                                                               [100%]
+10 passed in 0.38s

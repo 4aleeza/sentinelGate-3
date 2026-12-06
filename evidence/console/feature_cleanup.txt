@@ -1,0 +1,24 @@
+COMMAND: date -u
+Sun Dec  6 11:40:42 UTC 2026
+COMMAND: bash scripts/stage2_down.sh
+sg-gateway port 8000 free
+sg-backend port 9000 free
+COMMAND: bash scripts/topo_down.sh
+Project namespaces removed or already absent.
+COMMAND: ip netns list
+COMMAND: ip -br link
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eth0@if119       UP             a2:32:95:c7:cf:20 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+COMMAND: ip -br address
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0@if119       UP             172.17.0.2/16 
+COMMAND: tc qdisc show
+qdisc noqueue 0: dev lo root refcnt 2 
+qdisc noqueue 0: dev eth0 root refcnt 2 
+COMMAND: ps -eo comm
+COMMAND
+bash
+python
+bash
+ps
+sentinelgate-console

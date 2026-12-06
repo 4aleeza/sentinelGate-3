@@ -1,0 +1,2 @@
+Mon Nov 23 18:49:30 UTC 2026
+COMMAND: bash scripts/sg-case-addresses.sh up

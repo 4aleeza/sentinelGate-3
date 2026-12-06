@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SentinelGate · Secure API gateway lab</title>
+<style>
+:root{color-scheme:light dark;--paper:#f6f5f0;--surface:#fffefa;--text:#171b26;--muted:#505b70;--line:#cbd0d8;--brand:#323da3;--good:#146345;--bad:#a4253a;--focus:#323da3;font:16px/1.55 system-ui,sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--paper:#101421;--surface:#1a2030;--text:#f2f4fb;--muted:#bbc5d9;--line:#495267;--brand:#b7c0ff;--good:#87e4bd;--bad:#ffadb6;--focus:#bcc6ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--paper:#101421;--surface:#1a2030;--text:#f2f4fb;--muted:#bbc5d9;--line:#495267;--brand:#b7c0ff;--good:#87e4bd;--bad:#ffadb6;--focus:#bcc6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text)}button,a{color:var(--brand)}button{font:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 16px;cursor:pointer}button:hover,button[aria-current=page]{border-color:var(--brand)}:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+header{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;gap:16px;padding:16px 24px;z-index:2}.wordmark{display:flex;align-items:center;gap:12px}.wordmark svg{color:var(--brand);width:32px}.wordmark strong{display:block;font-size:1.18rem}.wordmark small{display:block;color:var(--muted)}#health{margin-left:auto;color:var(--good)}.layout{display:grid;grid-template-columns:208px minmax(0,1fr);max-width:1600px;margin:auto}nav{padding:24px 16px;display:flex;align-items:stretch;flex-direction:column;gap:8px}nav button{text-align:left}main{padding:24px 32px 48px;max-width:1224px}h1{font-size:clamp(2rem,4vw,3.3rem);line-height:1.1;margin:16px 0}h2{margin:0 0 8px;font-size:1.25rem}p{margin:8px 0 16px}.muted{color:var(--muted)}.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(208px,1fr));gap:16px}.grid .card{margin:0}.tag{font:inherit;font-size:.83rem;padding:4px 8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0 0;font:14px/1.55 ui-monospace,monospace}.diagram{width:100%;height:auto;color:var(--brand)}.diagram rect{fill:var(--surface);stroke:currentColor}.diagram text{fill:var(--text);font:15px system-ui}.diagram path{stroke:currentColor;stroke-width:2;fill:none}.diagram .signal{stroke-dasharray:6 12;animation:flow 2s linear infinite}@keyframes flow{to{stroke-dashoffset:-36}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}dialog{max-width:min(620px,90vw);border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);padding:24px}dialog::backdrop{background:#101421aa}dl{margin:0}dt{font-weight:700}dd{margin:0 0 8px} .controls{display:flex;flex-wrap:wrap;gap:8px} @media(max-width:700px){.layout{display:block}nav{flex-direction:row;flex-wrap:wrap}main{padding:16px}#health{margin-left:0}}
+.decided{color:var(--brand);font-weight:700}#try[data-outcome=allowed] .signal{stroke:var(--good)}#try[data-outcome=rejected] .signal{stroke:var(--bad);clip-path:inset(0 26% 0 0)}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{text-align:left;border-bottom:1px solid var(--line);padding:8px;vertical-align:top}th{color:var(--muted)}.table-wrap{overflow:auto;margin:12px 0}select{color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px}.chart{width:100%;max-height:240px;color:var(--brand)}.chart text{fill:var(--text);font:13px system-ui}.chart line{stroke:currentColor}.chart circle{fill:currentColor}#recorded{color:var(--brand);font-weight:700}main:has(#tour:not([hidden])) section:not([hidden]){outline:2px solid var(--brand);outline-offset:8px;border-radius:12px}.layout{display:block;max-width:none}main{max-width:1008px;margin:auto;padding:24px 24px 48px}.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}.home-card{text-align:left;min-height:160px;padding:18px 24px;color:var(--text);border-radius:16px}.home-card:hover{background:color-mix(in srgb,var(--brand) 6%,var(--surface))}.home-card strong{display:block;font-size:1.35rem}.home-card span{display:block;color:var(--muted);margin:8px 0}.home-card svg{width:32px;height:32px;color:var(--brand);margin-bottom:8px}.home-card small{color:var(--brand)}.utility{display:flex;gap:8px;flex-wrap:wrap}.section-bar{display:flex;flex-direction:row;align-items:center;gap:8px;margin-bottom:24px;flex-wrap:wrap;padding:0}.section-bar .progress{margin-left:auto}.redesign-details{margin:20px 0;padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.redesign-details summary{cursor:pointer;font-weight:650}.redesign-details summary:focus-visible{outline:2px solid var(--focus)}.redesign-screen h1{font-size:clamp(1.7rem,4vw,2.7rem)}.redesign-screen h1:focus{outline:none}.redesign-screen .card{padding:16px}.redesign-screen p{max-width:74ch}.redesign-screen:has(+ .tour-active){outline:2px solid var(--brand)}.redesign-monitor{margin-top:16px}.scene-svg{display:block;width:100%;height:auto;color:var(--brand)}.scene-svg .node{fill:var(--paper);stroke:var(--line)}.scene-svg .node.active{stroke:var(--brand);stroke-width:3}.scene-svg .edge{stroke:var(--line);stroke-width:3}.scene-svg text{fill:var(--text);font:16px system-ui}.scene-svg .packet{fill:var(--brand);stroke:var(--surface);stroke-width:3;cursor:pointer}.scene-svg .allowed{fill:var(--good)}.scene-svg .rejected,.scene-svg .dropped{fill:var(--bad)}.scene-svg .limited{fill:#a66a13}.scene-svg .dropped{opacity:.45}.scene-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.scene-controls input[type=range]{flex:1;min-width:100px;accent-color:var(--brand)}.scene-caption{min-height:3em;margin-top:12px}.scene-fields{margin:8px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px}.scene-badge{color:var(--brand);font-size:.85rem;font-weight:650}.scenario-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.chart-enter{animation:chart-in 200ms ease-out}@keyframes chart-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(max-width:640px){.home-grid{grid-template-columns:1fr}main{padding:24px 16px}.home-card{min-height:0}}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0 16px}.case-grid span{border:1px solid var(--line);border-radius:8px;padding:8px}.case-pass{color:var(--good)}.case-review{color:var(--bad)}.scene-cross{fill:var(--bad)!important;font-size:30px!important;font-weight:700}.scene-fields dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px}.scene-fields dd{margin:0;overflow-wrap:anywhere}.scene-gauge{margin:8px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden}.scene-gauge span{display:block;background:color-mix(in srgb,var(--brand) 14%,var(--surface));padding:4px 8px;transition:width 200ms ease;min-width:max-content}.scene-gauge[data-gauge="Falling"] span{width:50%}.scene-gauge[data-gauge="Empty"] span{width:0;background:transparent}.scene-gauge[data-gauge="Waiting for timeout"] span{animation:timeout-fill 1.2s linear}@keyframes timeout-fill{from{width:0}to{width:100%}}.feature-grid[hidden]{display:none}.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 28px}.feature-grid .home-card{min-height:112px;padding:16px}.feature-grid .home-card strong{font-size:1rem}.feature-grid .home-card span{font-size:.88rem}.exchange-lane{display:grid;grid-template-columns:minmax(0,1fr) minmax(136px,.52fr) minmax(0,1fr);gap:12px;align-items:start}.exchange-lane .card{min-width:0;margin:12px 0}.feature-terminal{max-height:18rem;overflow:auto;font-size:.79rem}.feature-wire{text-align:center;color:var(--brand)}.feature-wire pre{text-align:left}.wire-icon{width:100%;height:auto}.wire-icon g{cursor:pointer}.feature-reject{color:var(--bad);font-weight:650}.feature-server .card{margin-top:12px}.features-screen .scene-controls{margin-top:12px}.timeline-row{height:24px;margin:4px 0;border-radius:4px;background:var(--paper)}.timeline-row span{display:block;height:100%;border-radius:4px;background:color-mix(in srgb,var(--brand) 18%,var(--surface));padding-left:5px;white-space:nowrap;font-size:.8rem}@media(max-width:730px){.exchange-lane,.feature-grid{grid-template-columns:1fr}.wire-icon{max-width:180px}}</style></head><body>
+<header><div class="wordmark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 7v8c0 6-5 11-12 15C9 26 4 21 4 15V7zM11 22V11h10v11m-5-11v11" fill="none" stroke="currentColor" stroke-width="2"/></svg><div><strong>SentinelGate</strong><small>Secure API gateway lab</small></div></div><span id="health">LIVE · Connecting</span><button id="theme" type="button">Switch theme</button></header>
+<div class="layout"><nav aria-label="Console pages"><button data-page="overview" aria-current="page">Overview</button><button data-page="network">Network</button><button data-page="try">Try It</button><button data-page="controls">Security Controls</button><button data-page="monitor">Live Monitoring</button><button data-page="packets">Packet Evidence</button><button data-page="resilience">Resilience</button><button data-page="verification">Verification</button></nav>
+<main>
+<p id="recorded" class="card" hidden></p><aside id="tour" class="card" hidden><h2>Guided tour</h2><p id="tour-copy"></p><button id="tour-next">Next</button> <button id="tour-skip">End tour</button></aside><p class="muted">Lab proof of concept: deterministic rules, in-memory state</p>
+<section id="overview"><h1>Security at the API gateway</h1><p>A client sends requests across a routed Linux network. SentinelGate checks each API request before forwarding it to the protected backend.</p><button id="tour-start">Start guided tour</button>
+<div class="card"><h2>Follow a request</h2><p>The two routers move traffic between networks. The <button class="tag term" data-term="Reverse proxy">reverse proxy</button> makes a separate connection to the backend after the request passes its rules.</p><div class="topology"></div></div>
+<div class="grid"><article class="card"><h2>Separate networks</h2><p>The client reaches the gateway through two routers. The backend lives on its own network.</p><button class="tag source" data-source="verification">Source</button></article><article class="card"><h2>Network resilience</h2><p id="loss">Loading recorded loss conditions…</p><button class="tag source" data-source="summary">Source</button></article></div>
+<div class="card"><h2>Startup checklist</h2><pre id="checks" aria-live="polite">Connecting…</pre></div></section>
+<section id="network" hidden><h1>Network path</h1><p>Trace the route from the client to the gateway and check that the backend is isolated from the client network.</p><div class="card"><div class="topology"></div><div id="address-map"></div><p>Traffic changes connections at SentinelGate. A direct backend probe should fail. The route trace should show both routers before the gateway.</p></div>
+<div class="card"><h2>Verify live</h2><div class="controls" id="commands"></div><pre id="output" aria-live="polite">Choose a check to run it inside the lab.</pre></div></section>
+<section id="try" hidden><h1>Try a request</h1><p>Choose a fixed request and see how the gateway handles it.</p><div class="controls" id="scenarios">Loading scenarios…</div><div class="card"><div class="topology"></div><pre id="result" aria-live="polite">Choose a scenario.</pre></div><button id="reset">Reset demo state and clear counters</button></section>
+<section id="controls" hidden><h1>Security controls</h1><p>Each request goes through the same checks in order.</p><ol id="pipeline">
+<li data-control="ban">Check for a temporary ban</li><li data-control="rate">Check how fast the client is sending requests</li><li data-control="validate">Validate the request</li><li data-control="auth">Check the token and its permissions</li><li data-control="forward">Forward the request</li></ol>
+<div class="card"><h2>Live thresholds</h2><pre id="thresholds">Waiting for the gateway…</pre></div>
+<div class="card"><h2>Design decisions</h2><ul><li>A token bucket permits brief bursts and limits the sustained request rate.</li><li>Accepted requests earn no risk-score credit, so mixing in valid traffic cannot cancel a violation.</li><li>Requests sent during a ban do not extend its expiry.</li><li>The gateway uses the connecting client address when it writes X-Forwarded-For.</li></ul></div></section>
+<section id="monitor" hidden><h1>Live monitoring</h1><p>See which requests passed, why requests were rejected, and which clients are temporarily blocked.</p><div class="grid"><article class="card"><h2>Counters and latency</h2><pre id="counters">Waiting for the gateway…</pre></article><article class="card"><h2>Clients</h2><pre id="clients">Waiting for the gateway…</pre></article></div><div class="card"><h2>Recent API decisions</h2><pre id="events">Waiting for the gateway…</pre></div></section>
+<section id="packets" hidden><h1>Packet evidence</h1><p>Recorded packet summaries show how requests crossed the routed network and where rejected requests stopped.</p>
+<div class="card"><h2>Capture points and packet lifetime</h2><p>Captures were taken at the client, between routers, at the gateway entrance, and on the backend link. <button class="tag term" data-term="TTL">TTL</button> falls at each router. The backend connection starts with its own TTL.</p><div class="topology"></div><div id="packet-table"></div></div>
+<div class="card"><h2>Connection and rejection checks</h2><p>Captures contain plain HTTP with disposable lab tokens and are kept private.</p><div id="packet-checks"></div></div></section>
+<section id="resilience" hidden><h1>Resilience under packet loss</h1><p>Compare the measured response times when Linux <button class="tag term" data-term="netem">netem</button> injects packet loss on the router link.</p>
+<div class="card"><h2>Response time by run</h2><p>Dots represent individual runs. Horizontal marks show the mean of each group.</p><div id="charts"></div><button class="tag source" data-source="runs">Source</button></div>
+<div class="card"><h2>Measured results</h2><p>TCP retries kept success near 100%, so the effect showed up in the slowest requests. Request pacing limits <button class="tag term" data-term="Goodput">goodput</button>. With three runs per condition, the statistics describe these runs. The three loss estimates count different things.</p><div id="metrics"></div><button class="tag source" data-source="summary">Source</button></div>
+<div class="card"><h2>Security results by run</h2><p>Each row shows the outcome the client saw and whether the backend received the request.</p><label for="run-cases">Experiment run</label> <select id="run-cases"></select><div id="matrix"></div></div></section>
+<section id="verification" hidden><h1>Verification and reproducibility</h1><p>Review the saved test results and check the evidence against its stored SHA-256 hashes.</p>
+<div class="grid"><div class="card"><h2>Saved tests</h2><pre id="test-report">Loading…</pre><button class="tag source" data-source="tests">Source</button></div><div class="card"><h2>Saved coverage</h2><pre id="coverage-report">Loading…</pre><button class="tag source" data-source="coverage">Source</button></div></div>
+<div class="card"><h2>File integrity</h2><button id="integrity">Recompute evidence hashes</button><div id="integrity-report" aria-live="polite"></div></div>
+<div class="card"><h2>Reproduce the demo</h2><p>Start Docker Desktop or a Linux Docker engine, then run the launcher from the project folder.</p><div id="reproduce"></div><p>The demo uses a single worker and temporary in-memory state. Results were collected on a shared host. Packet loss was unseeded, and offload aggregation affects the loss estimates.</p><p><a href="/api/documents/ai-disclosure">AI-use disclosure</a> · <a href="/api/documents/contributions">Submission and contribution documents</a></p></div></section>
+</main></div>
+<dialog id="drawer" aria-labelledby="drawer-title"><h2 id="drawer-title"></h2><pre id="drawer-content"></pre><form method="dialog"><button>Close</button></form></dialog>
+<script>
+const $ = (selector) => document.querySelector(selector);
+const diagram = '<svg class="diagram" role="img" aria-label="Client, first router, second router, gateway, and protected backend" viewBox="0 0 790 102"><path d="M52 44H738"/><path class="signal" d="M54 44H737"/>' +
+  ["Client","Router 1","Router 2","SentinelGate","Backend"].map((name,i)=>'<g transform="translate('+ (i*160+14) +' 23)"><rect width="120" height="42" rx="10"/><text x="60" y="26" text-anchor="middle">'+name+'</text></g>').join("") + '</svg>';
+for (const target of document.querySelectorAll(".topology")) target.innerHTML = diagram;
+const theme = $("#theme");
+theme.onclick = () => {
+  const dark = document.documentElement.dataset.theme === "dark" ||
+    (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme = dark ? "light" : "dark";
+};
+for (const button of document.querySelectorAll("[data-page]")) button.onclick = () => {
+  for (const item of document.querySelectorAll("[data-page]")) {
+    const current = item === button;
+    $("#" + item.dataset.page).hidden = !current;
+    if (current) item.setAttribute("aria-current","page");
+    else item.removeAttribute("aria-current");
+  }
+};
+let snapshot = {};
+const offlineData = $("#recording") ? JSON.parse($("#recording").textContent) : null;
+const terms = {"Reverse proxy":"A service that receives a client request and makes its own request to the backend.",TTL:"Time to live. A counter called a hop limit that drops by one at each router.",netem:"A Linux tool that can simulate network conditions such as packet loss.",Goodput:"The useful response data delivered per second.",p99:"The time within which 99% of the measured requests completed.",JWT:"A signed access token that carries information about what the caller may do."};
+async function get(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error("HTTP " + response.status);
+  return response.json();
+}
+async function refresh() {
+  try {
+    const state = await get("/api/state");
+    $("#health").textContent = state.mode + (state.ready ? " · Lab ready" : " · Check startup") + " · " + state.uptime_seconds + " s";
+    const text = Object.entries(state.checks).map(([name, check]) => name + " — " + check.outcome).join("\n") || "Waiting for lab checks";
+    if (text !== $("#checks").textContent) $("#checks").textContent = text;
+  } catch (error) { $("#health").textContent = "LIVE · Unavailable"; $("#checks").textContent = error.message; }
+}
+async function loadEvidence() {
+  try {
+    snapshot = offlineData ? offlineData.evidence : await get("/api/evidence");
+    renderEvidence();
+    const rows = snapshot.summary?.value || [];
+    const rates = rows.filter(row => row.metric === "configured_loss_percent").map(row => row.mean + "%");
+    $("#loss").textContent = rates.length ? "Measured under configured packet loss of " + rates.join(", ") + "." : "Not available";
+  } catch (error) { $("#loss").textContent = "Not available (" + error.message + ")"; }
+}
+document.addEventListener("click", event => {
+  const button = event.target.closest(".source,.term");
+  if (!button) return;
+  const item = snapshot[button.dataset.source];
+  $("#drawer-title").textContent = button.dataset.term || "Sources";
+  $("#drawer-content").textContent = button.dataset.term ?
+    terms[button.dataset.term] :
+    item ? item.source + "\nSource modified " + (item.timestamp || "not available") : "Not available";
+  $("#drawer").showModal();
+});
+const checks = {addresses:"Client addresses",routes:"Client routes","gateway-route":"Trace the gateway","backend-isolation":"Probe direct access","client-forwarding":"Client forwarding","r1-forwarding":"Router 1 forwarding","r2-forwarding":"Router 2 forwarding","gateway-forwarding":"Gateway forwarding","backend-forwarding":"Backend forwarding"};
+for (const [id,label] of Object.entries(checks)) {
+  const button = document.createElement("button");
+  button.textContent = label;
+  button.onclick = async () => {
+    button.disabled = true;
+    $("#output").textContent = "Running " + label + "…";
+    try {
+      const result = await get("/api/verify/" + id);
+      $("#output").textContent = "$ " + result.command.join(" ") + "\n" + result.stdout + result.stderr + "\nExit code " + result.exit_code;
+    } catch (error) { $("#output").textContent = error.message; }
+    finally { button.disabled = false; }
+  };
+  $("#commands").append(button);
+}
+async function post(path) {
+  const response = await fetch(path, {method: "POST"});
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.detail || "HTTP " + response.status);
+  return data;
+}
+const show = (selector, data) => { $(selector).textContent = JSON.stringify(data, null, 2); };
+async function loadScenarios() {
+  try {
+    const scenarios = offlineData ? Object.fromEntries(Object.keys(offlineData.session?.scenarios || {}).map(key => [key, key.replaceAll("-", " ")])) : await get("/api/scenarios");
+    $("#scenarios").replaceChildren();
+    if (!Object.keys(scenarios).length) $("#scenarios").textContent = "No recorded scenarios are available.";
+    for (const [name, label] of Object.entries(scenarios)) {
+      const button = document.createElement("button");
+      button.textContent = label;
+      button.dataset.scenario = name;
+      button.onclick = async () => {
+        button.disabled = true;
+        $("#result").textContent = "Running " + label + "…";
+        try {
+          const records = offlineData?.session?.scenarios?.[name];
+          const result = offlineData ? records.at(-1) : await post("/api/scenario/" + name);
+          $("#try").dataset.outcome = result.backend_reached === true ? "allowed" : result.backend_reached === false ? "rejected" : "unknown";
+          show("#result", result);
+          document.dispatchEvent(new CustomEvent("scenario-result",{detail:{name,result}}));
+          const reason = result.reason || "";
+          const control = reason === "allowed" ? "forward" : reason === "banned" ? "ban" : reason === "rate_limited" ? "rate" : /token|signature|claims|scope|algorithm/.test(reason) ? "auth" : "validate";
+          for (const step of document.querySelectorAll("[data-control]")) step.classList.toggle("decided", step.dataset.control === control);
+        } catch (error) { $("#result").textContent = error.message; }
+        finally { button.disabled = false; document.dispatchEvent(new CustomEvent("scenario-finished",{detail:name})); }
+      };
+      $("#scenarios").append(button);
+    }
+  } catch (error) { $("#scenarios").textContent = error.message; }
+}
+$("#reset").onclick = async () => {
+  $("#reset").disabled = true;
+  $("#result").textContent = "Restarting services…";
+  try {
+    await post("/api/reset");
+    $("#result").textContent = "Demo state cleared.";
+    delete $("#try").dataset.outcome;
+    for (const step of document.querySelectorAll(".decided")) step.classList.remove("decided");
+  } catch (error) { $("#result").textContent = error.message; }
+  finally { $("#reset").disabled = false; }
+};
+let readingMonitor = false;
+async function loadMonitor() {
+  if (readingMonitor || ($("#monitor").hidden && $("#controls").hidden)) return;
+  readingMonitor = true;
+  try {
+    const {summary, ips, events} = await get("/api/monitor");
+    const {allowed, rejected, reasons, statuses, upstream_errors, api_latency_ms} = summary;
+    show("#thresholds", summary.thresholds);
+    document.dispatchEvent(new CustomEvent("monitor-summary",{detail:summary}));
+    show("#counters", {allowed, rejected, reasons, statuses, upstream_errors, api_latency_ms});
+    const clients = ips.ips.filter(client => client.ip !== "10.10.1.250");
+    const decisions = events.events.filter(event => !event.path.startsWith("/monitor/")).slice(-12).reverse();
+    if (clients.length) show("#clients", clients);
+    else $("#clients").textContent = "No clients yet.";
+    if (decisions.length) show("#events", decisions);
+    else $("#events").textContent = "No decisions yet.";
+  } catch (error) {
+    for (const id of ["thresholds", "counters", "clients", "events"]) $("#" + id).textContent = error.message;
+  } finally { readingMonitor = false; }
+}
+function renderTable(target, headings, rows) {
+  const host = $(target);
+  host.replaceChildren();
+  if (!rows.length) { host.textContent = "Not available"; return; }
+  const wrapper = document.createElement("div");
+  wrapper.className = "table-wrap";
+  const table = document.createElement("table");
+  const header = table.createTHead().insertRow();
+  for (const title of headings) {
+    const th = document.createElement("th");
+    th.scope = "col"; th.textContent = title; header.append(th);
+  }
+  const body = table.createTBody();
+  for (const values of rows) {
+    const row = body.insertRow();
+    for (const value of values) {
+      const cell = row.insertCell();
+      if (value instanceof Node) cell.append(value);
+      else cell.textContent = value ?? "Not available";
+    }
+  }
+  wrapper.append(table); host.append(wrapper);
+}
+function chip(key) {
+  const button = document.createElement("button");
+  button.className = "tag source"; button.dataset.source = key; button.textContent = "Source";
+  return button;
+}
+function charts(runs, summary) {
+  const host = $("#charts");
+  host.replaceChildren();
+  if (!runs.length) { host.textContent = "Not available"; return; }
+  const conditions = [...new Set(runs.map(row => row.condition))];
+  for (const [key,title] of [["latency_median_ms","Median"],["latency_p95_ms","95th percentile"],["latency_p99_ms","99th percentile"]]) {
+    const heading = document.createElement("h3"); heading.textContent = title + " (ms)";
+    const width = 720, left = 120, scale = Math.max(...runs.map(row => Number(row[key])));
+    const svg = document.createElementNS("http:" + "//www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox","0 0 " + width + " 114");
+    svg.setAttribute("class","chart");
+    svg.setAttribute("role","img");
+    svg.setAttribute("aria-label",title + " by configured loss condition");
+    function draw(name, attributes, content) {
+      const item = document.createElementNS(svg.namespaceURI,name);
+      for (const [key,value] of Object.entries(attributes)) item.setAttribute(key,value);
+      if (content) item.textContent = content;
+      svg.append(item); return item;
+    }
+    const x = value => left + (width-left-60)*Number(value)/scale;
+    conditions.forEach((condition,i) => {
+      const members = runs.filter(row => row.condition === condition), y = 20+i*36;
+      draw("text",{x:0,y:y+5},members[0].configured_loss_percent+"% loss");
+      members.forEach((run,j) => {
+        const dot = draw("circle",{cx:x(run[key]),cy:y-4+j*4,r:4});
+        const caption = document.createElementNS(svg.namespaceURI,"title");
+        caption.textContent = run.run + " · " + run[key] + " ms"; dot.append(caption);
+      });
+      const mean = summary.find(row => row.condition === condition && row.metric === key);
+      if (mean) draw("line",{x1:x(mean.mean)-6,x2:x(mean.mean)+6,y1:y+10,y2:y+10,"stroke-width":3});
+    });
+    host.append(heading,svg);
+  }
+}
+function renderEvidence() {
+  const summary = snapshot.summary?.value || [], runs = snapshot.runs?.value || [];
+  renderTable("#address-map",["Namespace","Interfaces and addresses","Routes","IPv4 forwarding","Source"],(snapshot.topology?.value || []).map(row => [...row, chip("topology")]));
+  const points = ["Client link","Between the routers","Gateway entrance","Gateway to backend"];
+  renderTable("#packet-table",["Capture point","TTL","TCP source","TCP destination","Stream","Request ID","Forwarded client","Source"],points.map((name,index) => {
+    const key = "packet_" + (index+1), row = snapshot[key]?.value;
+    return [name,row?.["ip.ttl"],row && row["ip.src"]+":"+row["tcp.srcport"], row && row["ip.dst"]+":"+row["tcp.dstport"],row?.["tcp.stream"],row?.["X-Request-ID"],row?.["X-Forwarded-For"],chip(key)];
+  }));
+  renderTable("#packet-checks",["Check","Result","Evidence","Source"],(snapshot.verification?.value || []).map(row => [row.check,row.result,row.details,chip("verification")]));
+  charts(runs, summary);
+  renderTable("#metrics",["Condition","Measure","Mean","Sample SD","Minimum","Maximum"],summary.map(row => [row.condition,row.metric.replaceAll("_"," "),row.mean,row.sample_sd,row.min,row.max]));
+  $("#test-report").textContent = (snapshot.tests?.value || []).join("\n") || "Not available";
+  $("#coverage-report").textContent = (snapshot.coverage?.value || []).join("\n") || "Not available";
+  const select = $("#run-cases");
+  const keys = Object.keys(snapshot).filter(key => key.startsWith("cases_"));
+  select.replaceChildren(...keys.map(key => new Option(key.slice(6),key)));
+  select.onchange = () => renderTable("#matrix",["Case","Client status","Reason","Backend reached","Client outcome","Classification","Source"],(snapshot[select.value]?.value || []).map(row => [row.case,row.status,row.reason,row.backend_reached,row.client_outcome,row.classification,chip(select.value)]));
+  select.onchange();
+}
+$("#integrity").onclick = async () => {
+  $("#integrity-report").textContent = "Computing hashes…";
+  try {
+    const manifests = await get("/api/integrity");
+    renderTable("#integrity-report",["File","Result"],manifests.flatMap(item => item.files?.map(file => [file.file.split("/").at(-1),file.status]) || [["Manifest","Not available"]]));
+  } catch (error) { $("#integrity-report").textContent = error.message; }
+};
+for (const command of ["run_demo.bat","bash run_demo.sh","stop_demo.bat","bash stop_demo.sh"]) {
+  const row = document.createElement("p"), code = document.createElement("code"), copy = document.createElement("button");
+  code.textContent = command; copy.textContent = "Copy";
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText(command); copy.textContent = "Copied"; }
+    catch (error) { copy.textContent = "Copy failed"; }
+  };
+  row.append(code," ",copy); $("#reproduce").append(row);
+}
+const tourPages = [
+  ["overview","Start with the gateway’s role. It checks requests before the backend sees them."],
+  ["network","Follow the client route through both routers."],
+  ["try","Compare an accepted request with a request that has no token."],
+  ["controls","Follow the rules in their decision order."],
+  ["monitor","Watch decisions and client risk change."],
+  ["packets","See the original client connection and the separate backend connection."],
+  ["resilience","Compare the recorded response times under packet loss. The verification page lists sources and launch commands."]
+];
+let tourIndex = 0;
+function tourStep() {
+  const [page,text] = tourPages[tourIndex];
+  $("[data-page="+page+"]").click();
+  $("#tour-copy").textContent = text;
+  $("#tour-next").textContent = tourIndex === tourPages.length-1 ? "Finish" : "Next";
+  $("#tour-next").focus();
+}
+function endTour() { $("#tour").hidden = true; $("[aria-current=page]").focus(); }
+$("#tour-start").onclick = () => { $("#tour").hidden = false; tourIndex = 0; tourStep(); };
+$("#tour-next").onclick = () => { tourIndex++; if (tourIndex === tourPages.length) endTour(); else tourStep(); };
+$("#tour-skip").onclick = endTour;
+
+if (offlineData) {
+  $("#health").textContent = "RECORDED";
+  $("#recorded").hidden = false;
+  $("#recorded").textContent = "RECORDED SESSION · " + (offlineData.session?.timestamp || "No live session available");
+  $("#checks").textContent = "Live startup checks are unavailable in the offline console.";
+  $("#commands").replaceChildren();
+  $("#output").textContent = "Live verification is unavailable in the offline console.";
+  for (const id of ["reset","integrity"]) $("#" + id).disabled = true;
+  for (const id of ["thresholds","counters","clients","events"]) $("#" + id).textContent = "Live monitoring is unavailable in the offline console.";
+  for (const link of document.querySelectorAll("a[href^='/api/']")) link.removeAttribute("href");
+} else {
+  refresh();
+  setInterval(loadMonitor,1000);
+  setInterval(refresh,1000);
+}
+// The original console keeps its renderers, data sources and controller calls.
+const element = (tag, text, cls) => {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+};
+const action = (label, handler, cls) => {
+  const button = element("button", label, cls);
+  button.type = "button";
+  button.onclick = handler;
+  return button;
+};
+const details = (label, ...contents) => {
+  const block = element("details", "", "redesign-details");
+  block.append(element("summary", label), ...contents);
+  return block;
+};
+const sections = [
+  {name:"How it works", time:"About 2 min", description:"See where SentinelGate sits and how it checks a request.", icon:"M4 16h24M7 11v10m9-14v18m9-14v10"},
+  {name:"Try it live", time:"About 2 min", description:"Send a request and watch the gateway decide what to do.", icon:"M11 6l15 10-15 10z"},
+  {name:"Follow a packet", time:"About 3 min", description:"Follow packets through the routers, the gateway and the backend.", icon:"M4 9h24M4 16h24M4 23h24m-8-18l5 4-5 4"},
+  {name:"Proof and results", time:"About 1 min", description:"Inspect the measurements, tests and steps to reproduce the lab.", icon:"M7 25V7m0 18h20m-15-5l5-5 4 2 5-8"}
+];
+const main = $("main");
+const home = element("section");
+const hero = element("h1","SentinelGate checks every API request before it reaches your server.");
+hero.tabIndex = -1;
+const homeGrid = element("div","","home-grid");
+const utilities = element("div","","utility");
+home.append(hero, homeGrid, utilities);
+const bar = element("nav","","section-bar");
+bar.setAttribute("aria-label","Section navigation");
+const homeLink = action("Home",()=>navigate(-1));
+const sectionLabel = element("strong");
+const progress = element("span","","progress");
+const prevScreen = action("Previous",()=>navigate(currentSection,currentScreen-1));
+const nextScreen = action("Next",()=>navigate(currentSection,currentScreen+1));
+bar.append(homeLink, sectionLabel, progress, prevScreen, nextScreen);
+main.prepend(home, bar);
+$(".layout > nav").hidden = true;
+$(".layout > nav").style.display = "none";
+const screens = [[],[],[],[]];
+let currentSection = -1, currentScreen = 0, tourPosition = -1;
+const liveScenes = new Map();
+function newScreen(group, title, explanation, content, extra) {
+  const section = element("section","","redesign-screen");
+  const heading = element("h1",title);
+  heading.tabIndex = -1;
+  section.append(heading, ...content, element("p",explanation));
+  if (extra) section.append(extra);
+  section.hidden = true;
+  main.append(section);
+  screens[group].push(section);
+  return section;
+}
+function navigate(group, index=0, focus=true) {
+  if (group >= 0 && !screens[group][index]) return;
+  for (const list of screens) for (const screen of list) screen.hidden = true;
+  for (const scene of liveScenes.values()) scene.pause();
+  currentSection = group;
+  currentScreen = index;
+  home.hidden = group >= 0;
+  bar.hidden = group < 0;
+  bar.style.display = group < 0 ? "none" : "";
+  $("#monitor").hidden = group !== 1;
+  if (group < 0) {
+    if (focus) hero.focus();
+    return;
+  }
+  const screen = screens[group][index];
+  screen.hidden = false;
+  sectionLabel.textContent = "/ " + sections[group].name;
+  progress.textContent = (index+1) + " of " + screens[group].length;
+  prevScreen.disabled = index === 0;
+  nextScreen.disabled = index === screens[group].length-1;
+  if (focus) screen.querySelector("h1").focus();
+  if (group === 1 && !offlineData) loadMonitor();
+  if (group === 3 && index === 0) screen.querySelector(".chart-enter")?.animate([{opacity:0},{opacity:1}],{duration:reducedMotion.matches?0:200});
+}
+for (const [index,item] of sections.entries()) {
+  const button = action("",()=>navigate(index), "home-card");
+  const svg = document.createElementNS("http:"+"//www.w3.org/2000/svg","svg");
+  svg.setAttribute("viewBox","0 0 32 32"); svg.setAttribute("aria-hidden","true");
+  const path = document.createElementNS(svg.namespaceURI,"path");
+  path.setAttribute("d",item.icon); path.setAttribute("fill","none"); path.setAttribute("stroke","currentColor"); path.setAttribute("stroke-width","2"); svg.append(path);
+  button.append(svg,element("strong",item.name),element("span",item.description),element("small",item.time));
+  homeGrid.append(button);
+}
+function showIndex(title, text) {
+  $("#drawer-title").textContent = title;
+  $("#drawer-content").textContent = text;
+  $("#drawer").showModal();
+}
+const narration = [
+  "Start with the two-router path and the checks at the gateway.",
+  "Compare a valid request with one that has no token.",
+  "Follow the same request across the proxy boundary.",
+  "Check the measured latency and the recorded verification results."
+];
+function visitTour() {
+  navigate(tourPosition, 0, false);
+  $("#tour-copy").textContent = narration[tourPosition];
+  $("#tour-next").textContent = tourPosition === narration.length-1 ? "Finish" : "Next";
+  $("#tour-next").focus();
+}
+function closeTour() {
+  tourPosition = -1;
+  $("#tour").hidden = true;
+  if (currentSection >= 0) screens[currentSection][currentScreen].querySelector("h1").focus();
+  else hero.focus();
+}
+utilities.append(
+  action("Guided tour",()=>{tourPosition=0; $("#tour").hidden=false; visitTour();}),
+  action("Glossary",()=>showIndex("Glossary",Object.entries(terms).map(([key,value])=>key+" — "+value).join("\n\n"))),
+  action("Sources",()=>showIndex("Sources",Object.values(snapshot).filter(item=>item.source).map(item=>item.source).join("\n")))
+);
+$("#tour-next").onclick = () => {tourPosition++; if(tourPosition===narration.length) closeTour(); else visitTour();};
+$("#tour-skip").onclick = closeTour;
+document.addEventListener("keydown",event=>{if(event.key==="Escape" && tourPosition>=0 && !$("#drawer").open) closeTour();});
+const old = Object.fromEntries(["overview","network","try","controls","monitor","packets","resilience","verification"].map(id=>[id,$("#"+id)]));
+function detach(parent, ...selectors) {
+  return selectors.map(selector=>parent.querySelector(selector)).filter(Boolean);
+}
+function migrate() {
+  const overviewCards = old.overview.querySelectorAll(":scope > div");
+  newScreen(0,"A checkpoint before the server","The gateway checks incoming API requests. It opens its own connection to the backend when a request passes.",[overviewCards[0]],details("Show details",overviewCards[1],overviewCards[2]));
+  const networkCards = old.network.querySelectorAll(".card");
+  newScreen(0,"The network path","Two routers carry traffic to the gateway. The gateway crosses into a separate backend network by opening a new connection.",[networkCards[0].querySelector(".topology")],details("Show details",networkCards[0],networkCards[1]));
+  const security = detach(old.controls,"#pipeline",".card");
+  newScreen(0,"The order of the checks","The gateway first checks bans and request rate. It then validates the request and checks its token before forwarding.",[security[0]],details("Show details",...old.controls.querySelectorAll(".card")));
+  old.try.querySelector("h1").remove(); old.try.querySelector("p").remove();
+  const monitoring = details("Live monitoring",old.monitor);
+  old.monitor.querySelector("h1").remove(); old.monitor.querySelector("p").remove();
+  old.try.hidden = false;
+  newScreen(1,offlineData ? "Replay a recorded request" : "Send a real request","Choose a scenario and follow the outcome. The gateway and backend logs tell us whether it reached the server.",[old.try, monitoring]);
+  const packetCards = [...old.packets.querySelectorAll(".card")];
+  newScreen(2,"Follow the recorded captures","Compare the route on both sides of the gateway. The saved capture summaries show where requests stop.",[packetCards[0].querySelector(".topology")],details("Show details",...packetCards));
+  const measurements = [...old.resilience.querySelectorAll(":scope > .card")];
+  const proof = [...old.verification.querySelectorAll(":scope > div")];
+  newScreen(3,"What packet loss changes","TCP can recover from loss by retransmitting. Delay increases most for the slowest requests.",[measurements[0]],details("Show details",measurements[1]));
+  newScreen(3,"What the tests checked","The saved test and coverage reports describe the verified build. The case grid records what happened under each loss condition.",[proof[0]],details("Show details",measurements[2]));
+  newScreen(3,"Check file integrity","Compare the current files with recorded hashes. The proof of concept uses temporary state and the loss results describe runs on one shared host.",[proof[1]]);
+  newScreen(3,"Reproduce the demo","Use the local launcher to bring up the gateway, backend and routed network. The linked documents describe how the project was produced.",[proof[2]]);
+  for (const [name,section] of Object.entries(old)) if (name!=="try" && name!=="monitor") section.hidden=true;
+  navigate(-1,0,false);
+}
+migrate();
+
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const NS = "http:"+"//www.w3.org/2000/svg";
+const fallbackNodes = ["Client","R1","R2","Gateway","Backend"];
+const fieldNames = {source:"Source address",destination:"Destination address",sourcePort:"Source port",destinationPort:"Destination port",ttl:"TTL",flags:"TCP flags",method:"HTTP method",path:"Path",status:"HTTP status",requestId:"Request ID",forwardedFor:"X-Forwarded-For",frame:"Frame",relativeMs:"Relative time (ms)",icmpType:"ICMP type",icmpCode:"ICMP code",reason:"Reason"};
+function svgElement(name, attributes, text) {
+  const item = document.createElementNS(NS,name);
+  for (const [key,value] of Object.entries(attributes)) item.setAttribute(key,value);
+  if(text) item.textContent=text;
+  return item;
+}
+function selectedFrame(binding) {
+  const frames = snapshot[binding.key]?.value;
+  if(!frames) return null;
+  const matches = {
+    syn: frame=>/S/.test(frame.flags||"") && !/A/.test(frame.flags||""),
+    synAck: frame=>/S/.test(frame.flags||"") && /A/.test(frame.flags||""),
+    ack: frame=>/A/.test(frame.flags||"") && !/[SFP]/.test(frame.flags||""),
+    unreachable: frame=>frame.icmpType?.split(",").includes("3")
+  };
+  return frames.find(matches[binding.match] || (frame=>Boolean(frame[binding.match]))) || null;
+}
+function addScene(host, definition, key) {
+  liveScenes.get(key)?.pause();
+  host.replaceChildren();
+  if(!definition || definition.sources?.some(source=>snapshot[source]?.value == null) ||
+     definition.steps.some(step=>step.frame && !selectedFrame(step.frame))) {
+    host.append(element("p","Not available. A required scene source or frame is missing."));
+    return;
+  }
+  let index=0, timer=null, speed=1, previousNode=definition.steps[0].node;
+  let nextDeadline=0, remaining=0;
+  const tracks = new Map();
+  const band = element("div","","card");
+  band.tabIndex=0; band.setAttribute("aria-label",definition.title+" animation");
+  const badge = element("span",definition.badge,"scene-badge");
+  const svg = svgElement("svg",{viewBox:"0 0 800 130",class:"scene-svg","aria-label":definition.title,role:"group"});
+  const positions = Object.fromEntries(definition.nodes.map((node,i)=>[node,80+i*640/Math.max(1,definition.nodes.length-1)]));
+  for(const [start,end] of definition.links) svg.append(svgElement("line",{x1:positions[start],y1:65,x2:positions[end],y2:65,class:"edge"}));
+  for(const [node,x] of Object.entries(positions)) {
+    const rect=svgElement("rect",{x:x-57,y:42,width:114,height:48,rx:10,class:"node"});
+    tracks.set(node,rect); svg.append(rect,svgElement("text",{x,y:72,"text-anchor":"middle"},node));
+  }
+  const cross=svgElement("text",{y:31,"text-anchor":"middle",class:"scene-cross"},"×");
+  const packet=svgElement("circle",{cx:positions[previousNode],cy:105,r:10,class:"packet",tabindex:"0",role:"button","aria-label":"Packet fields","aria-expanded":"false"});
+  svg.append(cross,packet);
+  const fields=element("div","","scene-fields"); fields.hidden=true;
+  const toggleFields = () => {fields.hidden=!fields.hidden;packet.setAttribute("aria-expanded",String(!fields.hidden));};
+  packet.addEventListener("click",toggleFields);
+  packet.addEventListener("pointerenter",()=>{if(fields.hidden) toggleFields();});
+  packet.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();event.stopPropagation();toggleFields();}});
+  const caption=element("p","","scene-caption");
+  const gauge=element("div","","scene-gauge");
+  const fill=element("span");
+  gauge.append(fill);
+  gauge.hidden=true;
+  caption.setAttribute("aria-live","polite");
+  const controls=element("div","","scene-controls");
+  const play=action("Play",togglePlay);
+  const back=action("Step back",()=>jump(index-1));
+  const forward=action("Step forward",()=>jump(index+1));
+  const replay=action("Replay",()=>{jump(0);if(!reducedMotion.matches) togglePlay();});
+  const rates=element("select"); rates.setAttribute("aria-label","Playback speed");
+  for(const value of [.5,1,2]) rates.append(new Option(value+"×",value,value===1,value===1));
+  rates.onchange=()=>{const wasPlaying=!!timer; pause();speed=Number(rates.value);remaining=0;if(wasPlaying) togglePlay();};
+  const scrub=element("input"); scrub.type="range";scrub.min=0;scrub.max=definition.steps.length-1;
+  scrub.setAttribute("aria-label","Scrub through scene");
+  scrub.oninput=()=>jump(Number(scrub.value));
+  controls.append(play,back,forward,replay,rates,scrub);
+  function pause() {
+    if(timer){remaining=Math.max(0,nextDeadline-performance.now());clearTimeout(timer);}
+    timer=null;play.textContent="Play";
+  }
+  function animate(from,to,tone) {
+    packet.getAnimations().forEach(animation=>animation.cancel());
+    if(reducedMotion.matches) return;
+    const travel=positions[from]-positions[to];
+    const frames=[{transform:"translateX("+travel+"px)"},{transform:"translateX(0px)"}];
+    if(tone==="rejected") frames.push({transform:"translateX(5px)"},{transform:"translateX(-5px)"},{transform:"translateX(0px)"});
+    if(tone==="dropped") frames.push({opacity:.12});
+    packet.animate(frames,{duration:220,easing:"ease-out"});
+  }
+  function paint() {
+    const step = definition.steps[index], frame=step.frame ? selectedFrame(step.frame) : step.fields;
+    const bound=step.bind ? snapshot[step.bind[0]]?.value : null;
+    const value=step.bind?.length===2 ? bound?.[step.bind[1]] : bound;
+    const entries=Object.entries(frame || {}).filter(([field])=>fieldNames[field]);
+    fields.replaceChildren();
+    if(entries.length) {
+      const list=element("dl");
+      for(const [field,fieldValue] of entries) list.append(element("dt",fieldNames[field]),element("dd",String(fieldValue)));
+      fields.append(list);
+    } else fields.append(element("p","No packet fields for this frame."));
+    for(const [node,rect] of tracks) rect.classList.toggle("active",node===step.node);
+    packet.setAttribute("cx",positions[step.node]); packet.setAttribute("class","packet "+step.tone);
+    cross.setAttribute("x",positions[step.node]); cross.style.display=step.tone==="rejected"?"":"none";
+    animate(previousNode,step.node,step.tone); previousNode=step.node;
+    caption.textContent=step.caption + (frame?.ttl ? " TTL "+frame.ttl+"." : "") +
+      (frame?.status ? " HTTP "+frame.status+"." : "") + (step.gauge ? " "+step.gauge+"." : "") +
+      (step.bind ? " "+(value ?? "Not available") : "");
+    if(step.bind) caption.append(" ",chip(step.bind[0]));
+    else if(step.frame) caption.append(" ",chip(step.frame.key));
+    if(Number.isInteger(step.check)) for(const [i,item] of [...$("#pipeline").children].entries()) item.classList.toggle("decided",i===step.check);
+    gauge.hidden=!(step.gauge || step.checkLabel);
+    gauge.dataset.gauge=step.gauge||"";
+    fill.textContent=step.checkLabel||step.gauge||"";
+    scrub.value=index; scrub.setAttribute("aria-valuetext", "Frame "+(index+1)+" of "+definition.steps.length);
+    back.disabled=index===0;forward.disabled=index===definition.steps.length-1;
+  }
+  function jump(next) {
+    pause();remaining=0;index=Math.max(0,Math.min(next,definition.steps.length-1));paint();
+  }
+  function schedule() {
+    const delay=remaining || definition.steps[index].duration/speed;
+    nextDeadline=performance.now()+delay;
+    timer=setTimeout(()=>{
+      timer=null;remaining=0;
+      if(index===definition.steps.length-1){play.textContent="Play";return;}
+      index++;paint();schedule();
+    },delay);
+  }
+  function togglePlay() {
+    if(timer){pause();return;}
+    if(index===definition.steps.length-1) jump(0);
+    play.textContent="Pause";schedule();
+  }
+  band.addEventListener("keydown",event=>{
+    if(event.target!==band && event.target!==svg) return;
+    if(event.key===" "){event.preventDefault();togglePlay();}
+    if(event.key==="ArrowRight"){event.preventDefault();jump(index+1);}
+    if(event.key==="ArrowLeft"){event.preventDefault();jump(index-1);}
+  });
+  band.append(badge,svg,controls,caption,gauge,fields);
+  host.append(band);paint();
+  liveScenes.set(key,{pause,play:()=>{if(!reducedMotion.matches && !timer)togglePlay();}});
+}
+function sceneRows(host, sourceKeys) {
+  host.replaceChildren();
+  const tabs=element("select");tabs.setAttribute("aria-label","Capture point");
+  const grid=element("div"); grid.id="frames-"+Math.random().toString(36).slice(2);
+  const keys=sourceKeys.filter(key=>key.startsWith("frames_"));
+  if(!keys.length)return;
+  keys.forEach((key,i)=>tabs.append(new Option("Capture point "+key.split("_").at(-1),key,i===0,i===0)));
+  const update=()=>{
+    const rows=snapshot[tabs.value]?.value;
+    renderTable("#"+grid.id,["Frame","Time (ms)","Source","Destination","TTL","Flags","Method or status","Request ID"],(rows||[]).map(frame=>[frame.frame,frame.relativeMs,frame.source+(frame.sourcePort?":"+frame.sourcePort:""), frame.destination+(frame.destinationPort?":"+frame.destinationPort:""), frame.ttl,frame.flags,frame.method||frame.status,frame.requestId]));
+    if(rows?.length===0)grid.textContent="No frames recorded at this capture point.";
+    else if(rows)grid.prepend(element("p",rows.length+" recorded frames."));
+    grid.prepend(chip(tabs.value));
+  };
+  tabs.onchange=update;host.append(tabs,grid);update();
+}
+const packetViews = [
+  ["end-to-end","One request, end to end","Follow both TCP handshakes and compare the packet lifetime at each capture point. The request ID links the two connections. Gateway checks are illustrated between captured frames."],
+  ["proxy","Why the backend sees the gateway","The gateway makes its own backend connection. It adds the connecting client’s address in X-Forwarded-For."],
+  ["reject-03","Blocked at the gateway","The gateway returns a rejection when authentication or permissions fail. The backend-side capture shows whether anything arrived."],
+  ["ban","Too many requests, then a ban","A burst uses up the request budget. Repeated violations can temporarily block the client."],
+  ["direct","Can the client reach the backend directly?","The first router has no route to the protected network. It returns an ICMP destination-unreachable message."],
+  ["loss","What packet loss does","This animation is an illustration. The measured runs show how TCP recovery can keep success high while increasing delays for the slowest requests."]
+];
+const priorPacket=screens[2].pop(); priorPacket.remove();
+const presentation = new Map();
+for(const [key,title,explanation] of packetViews){
+  const host=element("div"), table=element("div");
+  const view=newScreen(2,title,explanation,[host],details("Show details",table));
+  const selector=element("select");
+  if(key==="reject-03"){
+    selector.setAttribute("aria-label","Recorded rejection reason");
+    for(const [id,label] of [["reject-03","Missing token"],["reject-04","Bad signature"],["reject-05","Insufficient permissions"]]) selector.append(new Option(label,id));
+    host.before(selector);
+  }
+  presentation.set(key,{host,table,selector,view});
+}
+presentation.get("end-to-end").table.after(details("Capture comparison",priorPacket.querySelector("#packet-table")));
+presentation.get("reject-03").table.after(details("Saved verification checks",priorPacket.querySelector("#packet-checks")));
+const architectureHost=element("div");
+screens[0][0].querySelector(".topology").replaceWith(architectureHost);
+const pipelineHost=element("div");
+$("#pipeline").before(pipelineHost);
+function renderScenes(){
+  const definitions=snapshot.scenes?.value || {};
+  addScene(architectureHost,definitions.architecture,"architecture");
+  addScene(pipelineHost,definitions.pipeline,"pipeline");
+  for(const [key,{host,table,selector}] of presentation){
+    const render=()=>{
+      const definition=definitions[selector.value||key];
+      addScene(host,definition,key);
+      sceneRows(table,definition?.sources||[]);
+    };
+    if(key==="reject-03") selector.onchange=render;
+    render();
+  }
+}
+
+const tryHost=element("div");
+old.try.querySelector(".topology").replaceWith(tryHost);
+const resultWrap=details("Show result fields",$("#result"));
+old.try.querySelector(".card").append(resultWrap);
+const monitorFold=old.monitor.closest("details");
+monitorFold.classList.add("redesign-monitor");
+const monitorLabel=monitorFold.querySelector("summary");
+const primaryNames=["valid","missing-token","bad-signature","request-burst","repeated-violations","forged-forwarded-for"];
+const primaryLabels={"valid":"Valid request","missing-token":"Missing token","bad-signature":"Bad signature","request-burst":"Rate-limit burst","repeated-violations":"Trigger ban","forged-forwarded-for":"Forged forwarding header"};
+function arrangeScenarios() {
+  const host=$("#scenarios");
+  const buttons=[...host.querySelectorAll("button[data-scenario]")];
+  if(!buttons.length)return;
+  const primary=element("div","","scenario-grid"), more=element("div","","scenario-grid");
+  for(const name of primaryNames){
+    const button=buttons.find(item=>item.dataset.scenario===name);
+    if(button){button.textContent=primaryLabels[name];primary.append(button);}
+    else {
+      const placeholder=action(primaryLabels[name],null);
+      placeholder.disabled=true;
+      placeholder.title="Available in recorded evidence";
+      primary.append(placeholder);
+    }
+  }
+  for(const button of buttons.filter(item=>!primaryNames.includes(item.dataset.scenario))) more.append(button);
+  host.className="";
+  host.replaceChildren(primary);
+  if(more.children.length)host.append(details("More scenarios",more));
+}
+function resultScene(result) {
+  const tone=result.backend_reached===true?"allowed":result.reason==="rate_limited"?"limited":result.backend_reached===false?"rejected":"info";
+  const fields={source:result.client_ip,method:result.method,path:result.path,requestId:result.request_id,status:result.status,reason:result.reason};
+  const failedCheck = result.reason==="banned"?"Temporary ban":result.reason==="rate_limited"?"Rate limit":/token|signature|claims|scope|algorithm/.test(result.reason||"")?"Token and permissions":"Request validation";
+  const steps=[
+    {node:"Client",caption:"The client sent the selected request.",tone:"info",duration:700,fields},
+    {node:"R1",caption:"The request travelled through the first router.",tone:"info",duration:700,fields},
+    {node:"R2",caption:"The second router delivered it to SentinelGate.",tone:"info",duration:700,fields},
+    {node:"Gateway",caption:"Gateway decision: "+(result.reason||"Not available")+".",tone,duration:1100,fields,checkLabel:result.backend_reached===true?"Forward to backend":failedCheck}
+  ];
+  if(result.backend_reached===true) {
+    steps.push({node:"Backend",caption:"The request was confirmed at the backend.",tone,duration:950,fields:{...fields,source:result.peer_host,forwardedFor:result.x_forwarded_for}});
+    steps.push({node:"Client",caption:"The client received the response.",tone,duration:950,fields});
+  }
+  return {title:"Request outcome",badge:"Illustration",nodes:fallbackNodes,
+          links:fallbackNodes.slice(1).map((node,index)=>[fallbackNodes[index],node]),steps};
+}
+const liveBan=presentation.get("ban");
+const banButton=action("Run it for real",()=>{
+  const button=$("#scenarios [data-scenario='repeated-violations']");
+  if(button && !button.disabled){banButton.disabled=true; button.click();}
+});
+banButton.disabled=Boolean(offlineData);
+liveBan.host.after(banButton);
+const banOutcome=element("p");banOutcome.setAttribute("aria-live","polite");
+banButton.after(banOutcome);
+const resultSummary=element("p");
+resultWrap.before(resultSummary);
+document.addEventListener("scenario-result", event=>{
+  const {name,result}=event.detail;
+  addScene(tryHost,resultScene(result),"live-request");
+  if(currentSection===1)liveScenes.get("live-request")?.play();
+  resultSummary.textContent="HTTP "+result.status+" · "+(result.reason||"Not available")+" · Backend reached: "+(result.backend_reached===null?"Unknown":result.backend_reached?"Yes":"No")+" · "+result.latency_ms+" ms";
+  if(name==="repeated-violations" && presentation.get("ban").view.hidden===false){
+    addScene(liveBan.host,resultScene(result),"ban");
+    liveScenes.get("ban")?.play();
+    banOutcome.textContent=resultSummary.textContent;
+    if(result.ban_remaining && !offlineData){
+      const end=performance.now()+result.ban_remaining*1000;
+      const update=()=>{
+        const seconds=Math.max(0,Math.ceil((end-performance.now())/1000));
+        banOutcome.textContent=seconds ? "Ban time remaining: about "+seconds+" s." : "The reported ban window has elapsed.";
+        if(seconds)setTimeout(update,1000);
+      };
+      update();
+    }
+  }
+});
+document.addEventListener("scenario-finished",event=>{
+  if(event.detail==="repeated-violations"){banButton.disabled=Boolean(offlineData); if($("#result").textContent && !resultSummary.textContent)banOutcome.textContent=$("#result").textContent;}
+});
+document.addEventListener("monitor-summary",event=>{
+  const {allowed,rejected,active_bans}=event.detail;
+  monitorLabel.textContent="Live monitoring · "+allowed+" allowed · "+rejected+" rejected · "+active_bans+" active bans";
+});
+const lossView=presentation.get("loss");
+const compactMetrics=element("div");
+compactMetrics.id="loss-at-a-glance";
+lossView.view.querySelector("details").append(compactMetrics);
+const lossKeys=["configured_loss_percent","success_rate","latency_p95_ms","latency_p99_ms","qdisc_loss","capture_loss","p1_retransmission_fraction"];
+const rateFields=["qdisc_loss","capture_loss","p1_retransmission_fraction"];
+function renderResilienceSummary(){
+  const rows=snapshot.summary?.value||[];
+  const conditions=[...new Set(rows.map(row=>row.condition))];
+  const values=(condition,key)=>rows.find(row=>row.condition===condition && row.metric===key)?.mean;
+  const ratio=(value)=>value==null?null:(Number(value)*100).toFixed(2)+"%";
+  renderTable("#loss-at-a-glance",["Configured","Success","p95 (ms)","p99 (ms)","Queue drops","Capture difference","Retransmitted data","Source"],conditions.map(condition=>[
+    values(condition,lossKeys[0])+"%",ratio(values(condition,lossKeys[1])),values(condition,lossKeys[2]),values(condition,lossKeys[3]),
+    ...rateFields.map(key=>ratio(values(condition,key))),chip("summary")
+  ]));
+}
+
+function renderCaseGrid() {
+  const firstRun = Object.entries(snapshot).find(([key,item])=>key.startsWith("cases_") && item.value?.length);
+  if(!firstRun)return;
+  const [key,item]=firstRun;
+  const host=element("div","","case-grid");
+  host.setAttribute("aria-label","Recorded security cases");
+  for(const row of item.value){
+    const pass=row.classification==="as expected";
+    const tile=element("span",row.case+" · "+(pass?"Pass":"Review"),pass?"case-pass":"case-review");
+    tile.title=row.classification||"Not available";
+    host.append(tile);
+  }
+  const card=element("div","","card");
+  card.append(element("h2","Recorded security checks"),host,chip(key));
+  screens[3][1].querySelector("details").before(card);
+}
+const chartCard=screens[3][0].querySelector(".card");
+const chartChoice=element("select");
+chartChoice.setAttribute("aria-label","Latency percentile");
+chartCard.querySelector("#charts").before(chartChoice);
+function restrictCharts(){
+  const container=$("#charts");
+  chartChoice.replaceChildren();
+  const pairs=[...container.querySelectorAll("h3")].map(heading=>[heading,heading.nextElementSibling]);
+  for(const [i,[heading]] of pairs.entries()) chartChoice.append(new Option(heading.textContent,i));
+  const update=()=>pairs.forEach(([heading,svg],i)=>{
+    const visible=Number(chartChoice.value)===i;
+    heading.style.display=visible?"":"none";
+    svg.style.display=visible?"":"none";
+    svg.classList.toggle("chart-enter",visible);
+  });
+  chartChoice.onchange=update;
+  update();
+}
+
+loadEvidence().then(()=>{
+  renderScenes();renderResilienceSummary();renderCaseGrid();restrictCharts();
+  if(snapshot.control_thresholds?.value) {
+    show("#thresholds",snapshot.control_thresholds.value);
+    $("#thresholds").after(chip("control_thresholds"));
+  }
+  loadScenarios().then(arrangeScenarios);
+});
+
+</script><script>
+// Keep the four-card home. Feature demos are also available inside Try it live.
+const featureScreen=element("section","","redesign-screen features-screen");
+const featureTitle=element("h1","Feature demos"); featureTitle.tabIndex=-1;
+const featureGrid=element("div","","feature-grid");
+const featureWorkspace=element("div");
+featureScreen.append(featureTitle,featureGrid,featureWorkspace); main.append(featureScreen);
+featureScreen.hidden=true;
+let featureStop=()=>{};
+const closeFeatures=()=>{
+  featureStop();featureScreen.hidden=true;featureGrid.hidden=false;featureWorkspace.replaceChildren();
+};
+for(const button of [homeLink,...homeGrid.querySelectorAll("button"), ...utilities.querySelectorAll("button")]){
+  button.addEventListener("click",closeFeatures,true);
+}
+function openFeatures(){
+  navigate(-1,0,false); home.hidden=true; bar.hidden=false;bar.style.display="";
+  sectionLabel.textContent="/ Feature demos";progress.textContent="";
+  prevScreen.disabled=true;nextScreen.disabled=true;
+  featureScreen.hidden=false;featureGrid.hidden=false;featureWorkspace.replaceChildren();featureTitle.focus();
+}
+utilities.prepend(action("Feature demos",openFeatures));
+screens[1][0].querySelector("h1").after(action("Feature demos",openFeatures));
+const featureNames={
+  f1:["F1 API Gateway / Reverse Proxy","Follow one forwarded request and compare overlapping requests."],
+  f2:["F2 JWT Authentication and Authorization","Compare the gateway’s decisions across the recorded token variants."],
+  f3:["F3 Adaptive Rate Limiting","Compare bursts from a clean and an elevated client."],
+  f4:["F4 Request Validation and Threat Detection","Compare the fixed content-type and body-size checks."],
+  f5:["F5 IP Reputation System","Compare client scores while the gateway applies time decay."],
+  f6:["F6 Dynamic Risk Scoring Engine","Watch rejected requests move a client through the risk tiers."],
+  f7:["F7 Automated IP Blocking and Temporary Bans","Watch a ban start, then check what happens when it expires."],
+  f8:["F8 Real-Time Traffic Monitoring","Compare monitoring counter changes with gateway decisions."],
+  mixed:["Mixed traffic","Compare legitimate traffic with a client that keeps breaking the rules."]
+};
+const noEntry="No entry for this request ID.";
+const pretty=value=>JSON.stringify(value,null,2);
+function terminal(text) {return element("pre",text,"feature-terminal");}
+function renderFeatureRecord(host,record){
+  featureStop();
+  const picker=element("select");
+  picker.setAttribute("aria-label","Request exchange");
+  for(const [index,exchange] of record.exchanges.entries()){
+    const request=exchange.client;
+    const label=(index+1)+" · "+request.address+" · "+request.request_line+" · "+request.status;
+    picker.append(new Option(label,index));
+  }
+  const badge=element("p",(offlineData?"RECORDED: real recorded run":"LIVE: data from this run")+" ("+record.timestamp+")","scene-badge");
+  const liveArea=element("div");
+  const clients=element("p");
+  if(record.clients?.length>1) clients.textContent="Client A · "+record.clients[0]+"    Client B · "+record.clients[1];
+  const metricsPanel=featureMetrics(record);
+  host.replaceChildren(badge,clients,picker,liveArea,metricsPanel);
+  picker.onchange=()=>{featureStop();featureStop=renderExchange(liveArea,record.exchanges[Number(picker.value)], record);};
+  picker.onchange();
+}
+function featureMetrics(record){
+  const metrics=record.metrics||{};
+  const panel=element("div","","card");
+  panel.append(element("h3","Run measurements"));
+  if(metrics.concurrent){
+    const {request_ids,wall_ms,sum_latency_ms}=metrics.concurrent;
+    panel.append(element("p","Wall time "+wall_ms.toFixed(2)+" ms · Sum of latencies "+sum_latency_ms.toFixed(2)+" ms"));
+    const batch=record.exchanges.filter(exchange=>request_ids.includes(exchange.request_id));
+    const t0=Math.min(...batch.map(exchange=>exchange.client.started_monotonic));
+    for(const {client} of batch){
+      const row=element("div","","timeline-row");
+      const line=element("span",client.latency_ms.toFixed(1)+" ms");
+      line.style.marginLeft=((client.started_monotonic-t0)*100000/wall_ms)+"%";
+      line.style.width=(client.latency_ms*100/wall_ms)+"%";
+      line.title=client.sent+" → "+client.received;
+      row.append(line);panel.append(row);
+    }
+  } else if(record.id==="f3"){
+    panel.append(element("p","Bucket model computed from the configured capacity and refill rate. The observed request index comes from this run."));
+    for(const [label,row] of [["Clean client",metrics.clean],["Elevated client",metrics.elevated]]){
+      if(!row)continue;
+      panel.append(element("p",label+" · "+row.source+" · First rate-limit response: "+(row.observed??"not observed")+
+        " · Predicted: "+(row.predicted??"none")+" · Retry-After: "+(row.retry_after??"not present")+" · Match: "+String(row.matches)));
+    }
+  } else if(record.id==="f5"){
+    const samples=metrics.score_samples||[];
+    for(const sample of samples){
+      const scores=record.clients.map(ip=>{
+        const row=sample.clients.find(item=>item.ip===ip);
+        return ip+": "+(row?row.score.toFixed(2)+" ("+row.tier+")":"no entry");
+      });
+      panel.append(element("p",sample.timestamp+" · "+scores.join(" · ")));
+    }
+  } else if(record.id==="f6"){
+    for(const exchange of record.exchanges){
+      const decision=exchange.decision;
+      if(!decision)continue;
+      const points=record.before.summary.thresholds["points_"+decision.reason];
+      panel.append(element("p",decision.reason+" · "+decision.score_before.toFixed(2)+" → "+decision.score_after.toFixed(2)+" · "+decision.tier+
+        (points==null?"":" · Configured points "+points)));
+    }
+  } else if(record.id==="f7"){
+    const thresholds=record.before.summary.thresholds;
+    panel.append(element("p","Configured ban duration: "+thresholds.ban_base_seconds+" s · Probation score: "+thresholds.probation_score));
+    for(const sample of metrics.expiry_samples||[]){
+      panel.append(element("p",sample.timestamp+" · "+(sample.state?sample.state.ban_remaining+" s · "+sample.state.tier:"no IP entry")));
+    }
+  } else if(record.id==="f8"){
+    for(const sample of metrics.monitor_samples||[]){
+      const {allowed,rejected,rate_limited,active_bans,upstream_errors}=sample.monitor.summary;
+      panel.append(element("p",sample.timestamp+" · Allowed "+allowed+" · Rejected "+rejected+" · Rate limited "+rate_limited+" · Active bans "+active_bans+" · Upstream errors "+upstream_errors));
+    }
+    if(metrics.counter_reconciliation)panel.append(terminal(pretty(metrics.counter_reconciliation)));
+  } else if(metrics.clients){
+    for(const [label,value] of Object.entries(metrics.clients))panel.append(element("p",label+" · "+value.source+" · HTTP counts "+pretty(value.statuses)));
+  } else {
+    panel.append(element("p","Select an exchange to compare the client receipt, gateway decision and backend entry."));
+  }
+  return panel;
+}
+function renderExchange(host,exchange,record){
+  if(!exchange)return ()=>{};
+  const {client,decision,backend,final_outcome:outcome}=exchange;
+  const lane=element("div","","exchange-lane");lane.tabIndex=0;lane.setAttribute("aria-label","Exchange playback");
+  const sender=element("article","","card");
+  sender.append(element("h3","CLIENT"),element("p",client.address),terminal(client.sent+"\n"+client.request_line+"\n"+
+    Object.entries(client.request_headers).map(([key,value])=>key+": "+value).join("\n")+
+    (client.request_body_bytes?"\nBody bytes: "+client.request_body_bytes:"")));
+  const reply=terminal(client.received+"\nHTTP "+client.status+"\n"+
+    Object.entries(client.response_headers).map(([key,value])=>key+": "+value).join("\n")+"\n\n"+pretty(client.response_body));
+  sender.append(reply);
+  if(record.id==="f2")sender.append(details("Token inspector",terminal(client.token?pretty(client.token):"No token was sent.")));
+  const wire=element("article","","card feature-wire");
+  wire.append(element("h3","WIRE"));
+  const icon=svgElement("svg",{viewBox:"0 0 150 95",class:"wire-icon",role:"img","aria-label":"Packet position"});
+  const dot=svgElement("g",{tabindex:0,role:"button","aria-label":"Show packet fields"});
+  dot.append(svgElement("rect",{x:9,y:38,width:24,height:16,rx:2,fill:"var(--surface)",stroke:"currentColor","stroke-width":2}),
+    svgElement("path",{d:"M10 40l11 8 11-8",fill:"none",stroke:"currentColor","stroke-width":2}));
+  icon.append(svgElement("path",{d:"M20 65h110",fill:"none",stroke:"var(--line)","stroke-width":3}),dot);
+  const packetFields=terminal("");
+  packetFields.hidden=true;
+  const toggle=()=>{packetFields.hidden=!packetFields.hidden;};
+  dot.addEventListener("click",toggle);
+  dot.addEventListener("pointerenter",()=>packetFields.hidden=false);
+  dot.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.stopPropagation();event.preventDefault();toggle();}});
+  wire.append(icon,packetFields);
+  const server=element("div","","feature-server");
+  const gate=element("article","","card"),back=element("article","","card");
+  gate.append(element("h3","GATEWAY"));
+  const reason=decision?.reason||"";
+  const block=reason==="banned"?"Ban":reason==="rate_limited"?"Rate limit":
+    /token|signature|algorithm|claims|scope/.test(reason)?"JWT and scope":reason==="allowed"?"Forward":"Validation";
+  const pipeline=element("ol");
+  for(const check of ["Ban","Rate limit","Validation","JWT and scope","Forward"]){
+    const item=element("li",check);
+    if(decision && check===block)item.className=decision.decision==="reject"?"feature-reject":"decided";
+    pipeline.append(item);
+  }
+  const gateRecord=terminal(decision?pretty(decision):noEntry);
+  gate.append(pipeline,gateRecord,details("Final outcome",terminal(outcome?pretty(outcome):noEntry)));
+  if(record.id==="f2"){
+    const checks={"bad_algorithm":"Algorithm allowlist","bad_signature":"Signature","bad_claims":"Required claims","expired_token":"Expiry","insufficient_scope":"Scope","missing_token":"Token present","malformed_token":"Token format"};
+    const jwtChecks=element("ul");
+    for(const name of Object.values(checks)){
+      const item=element("li",name);
+      if(checks[reason]===name)item.className="feature-reject";
+      jwtChecks.append(item);
+    }
+    gate.append(details("Token verification checks",jwtChecks));
+  }
+  if(record.id==="f3" && client.case==="SC-01"){
+    const threshold=record.before.summary.thresholds;
+    const multiplier=client.address===record.clients[0]?1:threshold.elevated_factor;
+    const capacity=threshold.bucket_capacity*multiplier, refill=threshold.bucket_refill_per_second*multiplier;
+    const requests=record.exchanges.map(item=>item.client).filter(item=>item.case==="SC-01" && item.address===client.address);
+    let tokens=capacity, previous=requests[0].started_monotonic;
+    for(const item of requests){
+      tokens=Math.min(capacity,tokens+(item.started_monotonic-previous)*refill);
+      if(tokens>=1)tokens--;
+      previous=item.started_monotonic;
+      if(item.request_id===client.request_id)break;
+    }
+    const gauge=element("meter");
+    gauge.min=0;gauge.max=capacity;gauge.value=tokens;gauge.setAttribute("aria-label","Computed request budget");
+    gate.append(element("p","Computed from the configured capacity and refill rate"),gauge,element("p",tokens.toFixed(2)+" / "+capacity));
+  }
+  const backRecord=terminal(backend?pretty(backend):noEntry);
+  back.append(element("h3","BACKEND"),backRecord);
+  if(backend && client.response_body?.x_forwarded_for)back.append(element("p","X-Forwarded-For · "+client.response_body.x_forwarded_for));
+  server.append(gate,back);lane.append(sender,wire,server);
+  const t0=Date.parse(client.sent);
+  const stamps=[{time:t0,point:0,text:"Client sent "+client.request_line}];
+  if(decision?.timestamp)stamps.push({time:Date.parse(decision.timestamp),point:1,text:"Gateway decision · "+decision.reason});
+  const backTimestamp=client.response_body?.timestamp;
+  if(backend && backTimestamp)stamps.push({time:Date.parse(backTimestamp),point:2,text:"Backend handled the correlated request."});
+  stamps.push({time:Date.parse(client.received),point:0,text:"Client received HTTP "+client.status});
+  stamps.sort((a,b)=>a.time-b.time);
+  let cursor=0,timer=null;
+  const caption=element("p","","scene-caption");caption.setAttribute("aria-live","polite");
+  const scrub=element("input");scrub.type="range";scrub.min=0;scrub.max=stamps.length-1;scrub.setAttribute("aria-label","Exchange event");
+  const rate=element("select");rate.setAttribute("aria-label","Playback timing");
+  rate.append(new Option("Real time",1),new Option("Slow motion · 20× slower",20));
+  const play=action("Play",()=>timer?stop():start());
+  function render(){
+    const event=stamps[cursor];
+    scrub.value=cursor;
+    caption.textContent=(event.time-t0)+" ms · "+event.text;
+    dot.style.transition=reducedMotion.matches?"none":"transform 180ms ease";
+    dot.style.transform="translateX("+[0,64,107][event.point]+"px)";
+    wire.classList.toggle("feature-reject",event.point===1 && decision?.decision==="reject");
+    reply.hidden=cursor!==stamps.length-1;
+    gateRecord.hidden=!decision || event.time<Date.parse(decision.timestamp);
+    backRecord.hidden=event.point!==2 && cursor!==stamps.length-1;
+    const point=event.point===2?"backend_link":"inter_router";
+    const capture=exchange.wire?.[point]?.frames?.[0];
+    const values=capture||{source:client.socket||client.address,destination:client.destination,
+      request_id:exchange.request_id,request_line:client.request_line,status:cursor===stamps.length-1?client.status:null};
+    packetFields.textContent=pretty(values);
+  }
+  function stop(){clearTimeout(timer);timer=null;play.textContent="Play";}
+  function step(index){stop();cursor=Math.max(0,Math.min(index,stamps.length-1));render();}
+  function start(){
+    if(cursor===stamps.length-1){cursor=0;render();}
+    play.textContent="Pause";
+    function schedule(){
+      if(cursor===stamps.length-1){stop();return;}
+      const delay=Math.max(0,(stamps[cursor+1].time-stamps[cursor].time)*Number(rate.value));
+      timer=setTimeout(()=>{cursor++;render();schedule();},delay);
+    }
+    schedule();
+  }
+  scrub.oninput=()=>step(Number(scrub.value));rate.onchange=stop;
+  lane.addEventListener("keydown",event=>{
+    if(event.target!==lane)return;
+    if(event.key===" "){event.preventDefault();play.click();}
+    if(event.key==="ArrowRight"){event.preventDefault();step(cursor+1);}
+    if(event.key==="ArrowLeft"){event.preventDefault();step(cursor-1);}
+  });
+  const buttons=element("div","","scene-controls");
+  buttons.append(play,action("Step back",()=>step(cursor-1)),action("Step",()=>step(cursor+1)),
+    action("Replay",()=>{step(0);if(!reducedMotion.matches)start();}),rate,scrub);
+  const raw=details("Show details",terminal(pretty(exchange)));
+  for(const [label,path] of Object.entries(exchange.sources))raw.append(action(label+" source",()=>showIndex("Source",path),"tag"));
+  const extra=details("Monitoring snapshots",terminal(pretty({before:record.before,after:record.after})));
+  host.replaceChildren(lane,buttons,caption,raw,extra);render();
+  return stop;
+}
+for(const [id,[title,goal]] of Object.entries(featureNames)){
+  const button=action("",()=>{
+    featureStop();
+    const heading=element("h2",title), explanation=element("p",goal), result=element("div");
+    const run=action(offlineData?"Replay recorded run":"Run",async()=>{
+      run.disabled=true;result.textContent=offlineData?"Loading recording…":"Running the fixed lab requests…";
+      try{
+        const data=offlineData?offlineData.features?.[id]:await post("/api/features/"+id);
+        if(!data){result.textContent="No recorded run available.";return;}
+        renderFeatureRecord(result,data);
+      }catch(error){result.textContent=error.message;}
+      finally{run.disabled=Boolean(offlineData&&!offlineData.features?.[id]);}
+    });
+    run.disabled=Boolean(offlineData&&!offlineData.features?.[id]);
+    featureGrid.hidden=true;
+    const backToTiles=action("All feature demos",()=>{
+      featureStop();featureGrid.hidden=false;featureWorkspace.replaceChildren();featureTitle.focus();
+    });
+    featureWorkspace.replaceChildren(backToTiles,heading,explanation,run,result);
+    run.focus();
+  },"home-card");
+  button.append(element("strong",title),element("span",goal));
+  featureGrid.append(button);
+}
+const coverage = [
+  ["F1","Forward permitted API traffic","Separate upstream connection, shared request ID and concurrent proxying","Implemented","tests/test_apps.py"],
+  ["F2","Require a signed token and appropriate permission","HS256, required claims and scoped API access","Implemented","tests/test_security.py"],
+  ["F3","Adapt request limits to risk","Per-IP token bucket with stricter limits after elevation","Implemented","tests/test_risk_state.py"],
+  ["F4","Validate requests and detect suspicious input","Deterministic validation and pattern checks; no machine-learning classifier","Implemented","tests/test_security.py"],
+  ["F5","Track reputation by source IP","Per-IP score decays over time and returns to probation after a ban","Implemented","tests/test_risk_state.py"],
+  ["F6","Update risk after violations","Configured risk points, thresholds and score decay","Implemented","tests/test_risk_state.py"],
+  ["F7","Automatically block abusive IPs","Temporary bans with expiry and escalation for repeated violations","Implemented","tests/test_triggering_ban.py"],
+  ["F8","Monitor traffic as it happens","Protected counters, client summaries and recent decisions in memory","Implemented","tests/test_stage4.py"]
+];
+const coverageHost=element("div");coverageHost.id="feature-coverage";
+screens[3][1].append(details("Feature coverage",coverageHost));
+renderTable("#feature-coverage",["Demo","Proposed behaviour","Implementation","Status","Test"],coverage.map(([id,wanted,implemented,status,test])=>
+   [id,wanted,implemented,status,action("Source",()=>showIndex("Source",test),"tag")]));
+</script></body></html>

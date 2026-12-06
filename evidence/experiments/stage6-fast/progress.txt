@@ -1,0 +1,24 @@
+2026-11-23T18:32:37Z run-01-baseline started via bash scripts/stage6_run.sh baseline 01
+2026-11-23T18:38:17Z run-02-baseline started via bash scripts/stage6_run.sh baseline 02
+2026-11-23T18:40:21Z run-02-baseline INVALID wall_seconds=124 manifest_exit=0
+2026-11-23T18:40:22Z run-01-baseline INVALID wall_seconds=465 manifest_exit=0
+2026-11-23T18:40:33Z run-03-baseline started via bash scripts/stage6_run.sh baseline 03
+2026-11-23T18:40:35Z run-03-baseline INVALID wall_seconds=2 manifest_exit=0
+2026-11-23T18:41:16Z run-04-baseline started via bash scripts/stage6_run.sh baseline 04
+2026-11-23T18:42:56Z run-04-baseline VALID wall_seconds=100 manifest_exit=0
+2026-11-23T18:43:26Z run-05-loss2 started via bash scripts/stage6_run.sh loss2 05
+2026-11-23T18:45:09Z run-05-loss2 VALID wall_seconds=103 manifest_exit=0
+2026-11-23T18:45:10Z run-06-loss5 started via bash scripts/stage6_run.sh loss5 06
+2026-11-23T18:46:53Z run-06-loss5 VALID wall_seconds=103 manifest_exit=0
+2026-11-23T18:47:12Z run-07-loss5 started via bash scripts/stage6_run.sh loss5 07 full 
+2026-11-23T18:49:00Z run-07-loss5 VALID wall_seconds=108 manifest_exit=0
+2026-11-23T18:49:00Z run-08-baseline started via bash scripts/stage6_run.sh baseline 08 full 
+2026-11-23T18:50:41Z run-08-baseline VALID wall_seconds=101 manifest_exit=0
+2026-11-23T18:50:41Z run-09-loss2 started via bash scripts/stage6_run.sh loss2 09 full 
+2026-11-23T18:52:24Z run-09-loss2 VALID wall_seconds=103 manifest_exit=0
+2026-11-23T18:52:24Z run-10-loss5 started via bash scripts/stage6_run.sh loss5 10 full 
+2026-11-23T18:54:11Z run-10-loss5 VALID wall_seconds=107 manifest_exit=0
+2026-11-23T18:54:11Z run-11-loss2 started via bash scripts/stage6_run.sh loss2 11 full 
+2026-11-23T18:55:53Z run-11-loss2 VALID wall_seconds=102 manifest_exit=0
+2026-11-23T18:55:53Z run-12-baseline started via bash scripts/stage6_run.sh baseline 12 full 
+2026-11-23T18:57:33Z run-12-baseline VALID wall_seconds=100 manifest_exit=0

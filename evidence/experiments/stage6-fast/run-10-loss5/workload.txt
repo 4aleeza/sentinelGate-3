@@ -1,0 +1,2 @@
+Mon Nov 23 18:52:28 UTC 2026
+COMMAND: ip netns exec sg-client python scripts/stage6_workload.py run-10-loss5 loss5 evidence/experiments/stage6-fast/run-10-loss5/raw_requests.csv

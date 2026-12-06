@@ -1,0 +1,5 @@
+Mon Nov 23 18:57:41 UTC 2026
+COMMAND: python - evidence/experiments/stage6-fast results/per_run.csv (independent Decimal calculation in scripts/stage6_finalize.sh)
+run,independent_success_fraction,aggregated_success_fraction,independent_goodput_Bps,aggregated_goodput_Bps,match
+run-04-baseline,1,1.0,33561.53000610068804311349191,33561.530006100686,True
+run-05-loss2,1,1.0,33446.47262156781931974094242,33446.47262156782,True
